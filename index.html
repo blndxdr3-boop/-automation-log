@@ -17,6 +17,7 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',system-ui,sans-serif}
 body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
 .hidden{display:none!important}
+.auto-dir{unicode-bidi:plaintext;text-align:start}
 #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,rgba(245,158,11,.12),transparent 45%),radial-gradient(circle at bottom left,rgba(6,182,212,.1),transparent 45%),var(--bg)}
 .login-card{position:relative;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .login-lang-row{display:flex;justify-content:flex-end;margin-bottom:10px}
@@ -60,7 +61,6 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .log-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem;color:var(--muted)}
 .meta-pill{background:var(--surface-2);padding:3px 9px;border-radius:6px;border:1px solid var(--border)}
 .log-section{background:rgba(255,255,255,.02);border-right:3px solid var(--border);padding:8px 10px;border-radius:6px;font-size:.87rem;white-space:pre-wrap;word-break:break-word}
-[dir="ltr"] .log-section{border-right:none;border-left:3px solid var(--border)}
 .log-section strong{display:block;font-size:.78rem;color:var(--accent);margin-bottom:2px}
 .log-actions{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
 .empty-state{grid-column:1/-1;text-align:center;padding:50px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted)}
@@ -81,8 +81,10 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .pdf-field{background:#f8fafc;padding:6px 10px;border-radius:6px;border:1px solid #e2e8f0}.pdf-field b{color:#334155;margin-inline-end:4px}
 .pdf-block{margin-top:8px;padding:8px 10px;background:#f8fafc;border-right:3px solid #f59e0b;border-radius:4px;font-size:.85rem;white-space:pre-wrap;word-break:break-word}
 .pdf-block strong{display:block;font-size:.78rem;color:#475569;margin-bottom:3px}
-.pdf-footer{margin-top:18px;padding-top:10px;border-top:1px solid #cbd5e1;text-align:center;font-size:.75rem;color:#64748b}
-@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}.toolbar,.form-grid-2,.pdf-grid{grid-template-columns:1fr}#pdf-paper{padding:16px}}
+.pdf-sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;padding-top:12px;border-top:1px dashed #cbd5e1;font-size:.82rem;color:#334155}
+.pdf-sign-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;min-height:64px}
+.pdf-footer{margin-top:16px;padding-top:10px;border-top:1px solid #cbd5e1;text-align:center;font-size:.75rem;color:#64748b}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}.toolbar,.form-grid-2,.pdf-grid,.pdf-sign-grid{grid-template-columns:1fr}#pdf-paper{padding:16px}}
 @media print{body *{visibility:hidden}#pdf-paper,#pdf-paper *{visibility:visible}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0}}
 </style>
 </head>
@@ -107,7 +109,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 <div id="app-screen" class="hidden">
   <header>
     <div class="header-inner">
-      <div class="header-title"><div class="header-icon">⚙️</div><div><h2 id="app-title">تۆماری کاری ئۆتۆمەیشن</h2><span id="user-email-display"></span></div></div>
+      <div class="header-title"><div class="header-icon">⚙️</div><div><h2 id="app-title">تۆماری کاری ئۆتۆمەیشن</h2><span id="user-email-display" dir="ltr"></span></div></div>
       <div class="header-actions">
         <button type="button" id="btn-lang-app" class="btn btn-lang">🌐 عربي</button>
         <button type="button" id="btn-open-add" class="btn btn-primary">+ تۆماری نوێ</button>
@@ -125,7 +127,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
       <div class="stat-card"><div class="stat-label" id="st-lbl-issue">کێشەی هەیە</div><div class="stat-val" id="stat-issue" style="color:var(--red)">0</div></div>
     </div>
     <div class="toolbar">
-      <input type="text" id="search-input" placeholder="گەڕان بەدوای کارگە، ناونیشان، مۆدێلی PLC، کێشە یان چارەسەر..."/>
+      <input type="text" id="search-input" class="auto-dir" placeholder="گەڕان بەدوای کارگە، ناونیشان، مۆدێلی PLC، کێشە یان چارەسەر..."/>
       <select id="filter-system"></select>
       <select id="filter-status"></select>
       <button type="button" id="btn-clear-filters" class="btn btn-secondary">پاککردنەوە</button>
@@ -140,20 +142,20 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
     <form id="log-form" class="modal-body">
       <input type="hidden" id="edit-id"/>
       <div class="form-grid-2">
-        <div class="form-group"><label id="lbl-f-title" for="f-title">ناونیشانی کار / پڕۆژە *</label><input type="text" id="f-title" placeholder="نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١" required/></div>
-        <div class="form-group"><label id="lbl-f-site" for="f-site">ناوی کارگە / شوێن / کڕیار *</label><input type="text" id="f-site" placeholder="نموونە: کارگەی ئاسن - هەولێر" required/></div>
+        <div class="form-group"><label id="lbl-f-title" for="f-title">ناونیشانی کار / پڕۆژە *</label><input type="text" id="f-title" class="auto-dir" placeholder="نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١" required/></div>
+        <div class="form-group"><label id="lbl-f-site" for="f-site">ناوی کارگە / شوێن / کڕیار *</label><input type="text" id="f-site" class="auto-dir" placeholder="نموونە: کارگەی ئاسن - هەولێر" required/></div>
       </div>
       <div class="form-grid-2">
-        <div class="form-group"><label id="lbl-f-date" for="f-date">بەروار *</label><input type="date" id="f-date" required/></div>
+        <div class="form-group"><label id="lbl-f-date" for="f-date">بەروار *</label><input type="date" id="f-date" dir="ltr" required/></div>
         <div class="form-group"><label id="lbl-f-system" for="f-system">جۆری سیستەم</label><select id="f-system"></select></div>
       </div>
       <div class="form-grid-2">
-        <div class="form-group"><label id="lbl-f-brand" for="f-brand">براند و مۆدێلی ئامێر</label><input type="text" id="f-brand" placeholder="نموونە: Siemens S7-1200 / Delta VFD"/></div>
+        <div class="form-group"><label id="lbl-f-brand" for="f-brand">براند و مۆدێلی ئامێر</label><input type="text" id="f-brand" class="auto-dir" placeholder="نموونە: Siemens S7-1200 / Delta VFD"/></div>
         <div class="form-group"><label id="lbl-f-status" for="f-status">دۆخی کار</label><select id="f-status"></select></div>
       </div>
-      <div class="form-group"><label id="lbl-f-details" for="f-details">وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)</label><textarea id="f-details" placeholder="وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە..."></textarea></div>
-      <div class="form-group"><label id="lbl-f-solution" for="f-solution">چارەسەر و پارچە گۆڕدراوەکان</label><textarea id="f-solution" placeholder="ئەو کارەی ئەنجام دراوە یان ئەو پارچانەی گۆڕدراون..."></textarea></div>
-      <div class="form-group"><label id="lbl-f-notes" for="f-notes">تێبینی و کاری داهاتوو</label><input type="text" id="f-notes" placeholder="نموونە: وەرگرتنی باکئەپ لە سەردانی داهاتوودا..."/></div>
+      <div class="form-group"><label id="lbl-f-details" for="f-details">وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)</label><textarea id="f-details" class="auto-dir" placeholder="وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە..."></textarea></div>
+      <div class="form-group"><label id="lbl-f-solution" for="f-solution">چارەسەر و پارچە گۆڕدراوەکان</label><textarea id="f-solution" class="auto-dir" placeholder="ئەو کارەی ئەنجام دراوە یان ئەو پارچانەی گۆڕدراون..."></textarea></div>
+      <div class="form-group"><label id="lbl-f-notes" for="f-notes">تێبینی و کاری داهاتوو</label><input type="text" id="f-notes" class="auto-dir" placeholder="نموونە: وەرگرتنی باکئەپ لە سەردانی داهاتوودا..."/></div>
       <div class="modal-footer" style="padding:14px 0 0;border-top:1px solid var(--border)">
         <button type="button" id="btn-cancel-modal" class="btn btn-secondary">پاشگەزبوونەوە</button>
         <button type="submit" id="btn-save-log" class="btn btn-primary">خەزنکردن لە هەور</button>
@@ -262,9 +264,8 @@ const I18N={
     pdfDownloading:"⏳ خەریکی دروستکردنی PDFـە...",
     pdfPrint:"🖨️ چاپکردن",
     pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە.",
-    /* Contract / PDF labels */
-    contractSingle:t=>`عەقد و ڕاپۆرتی کاری تەکنیکی - ${t}`,
-    contractAll:"عەقد و ڕاپۆرتی گشتیی کارەکانی ئەندازیاری ئۆتۆمەیشن",
+    contractSingle:t=>`عەقد و ڕاپۆرتی ئەنجامدانی کاری تەکنیکی - ${t}`,
+    contractAll:"عەقد و لیستی گشتیی کارەکانی ئەندازیاری ئۆتۆمەیشن",
     contractSub:"سیستەمی تۆماری کار و عەقدی چاککردنەوە و ئەندازیاریی ئۆتۆمەیشن",
     pdfDate:"بەرواری دەرچوون:",
     pdfCount:"ژمارەی تۆمار:",
@@ -275,8 +276,10 @@ const I18N={
     pdfUnspecified:"دیاری نەکراوە",
     pdfDetails:"وردەکاریی کار و کێشە تەکنیکییەکان:",
     pdfSolution:"چارەسەر و پارچە گۆڕدراوەکان:",
-    pdfNotes:"تێبینی و مەرجەکانی کاری داهاتوو:",
-    pdfFooter:"دروستکراوە لە ڕێگەی سیستەمی تۆماری ئەندازیاری ئۆتۆمەیشن (Automation Log)",
+    pdfNotes:"تێبینی و ڕاسپاردەکانی کاری داهاتوو:",
+    signFirst:"لایەنی یەکەم (ئەندازیاری ئۆتۆمەیشن): واژۆ / مۆر",
+    signSecond:"لایەنی دووەم (کڕیار / نوێنەری کارگە): واژۆ / مۆر",
+    pdfFooter:"ئامادەکراوە لە ڕێگەی سیستەمی تۆماری ئەندازیاری ئۆتۆمەیشن (Automation Log)",
     sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"تابڵۆی کارەبا","هەستەوەر و وایەرینگ":"هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر":"ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس":"چاککردنەوە و سێرڤس","هی تر":"هی تر"},
     stMap:{"تەواوبوو":"تەواوبوو","لە کاردایە":"لە کاردایە","چاوەڕێی پارچە":"چاوەڕێی پارچە","کێشەی هەیە":"کێشەی هەیە"}
   },
@@ -350,9 +353,8 @@ const I18N={
     pdfDownloading:"⏳ جاري إنشاء ملف PDF...",
     pdfPrint:"🖨️ طباعة",
     pdfFallback:"إذا لم يعمل التحميل المباشر في هذا المتصفح، اضغط على زر (طباعة) واختر Save as PDF.",
-    /* Contract / PDF labels in Arabic */
-    contractSingle:t=>`عقد وتقرير العمل الفني - ${t}`,
-    contractAll:"عقد وتقرير عام لأعمال مهندس الأتمتة",
+    contractSingle:t=>`عقد ومحضر إنجاز عمل فني (أتمتة صناعية) - ${t}`,
+    contractAll:"عقد وكشف عام لأعمال هندسة الأتمتة الصناعية",
     contractSub:"نظام توثيق الأعمال وعقد الصيانة والهندسة الصناعية (الأتمتة)",
     pdfDate:"تاريخ الإصدار:",
     pdfCount:"عدد السجلات:",
@@ -363,9 +365,11 @@ const I18N={
     pdfUnspecified:"غير محدد",
     pdfDetails:"تفاصيل العمل والأعطال الفنية:",
     pdfSolution:"الحل والقطع المستبدلة:",
-    pdfNotes:"ملاحظات وشروط العمل القادم:",
+    pdfNotes:"ملاحظات وتوصيات العمل القادم:",
+    signFirst:"الطرف الأول (مهندس الأتمتة): التوقيع / الختم",
+    signSecond:"الطرف الثاني (العميل / ممثل المصنع): التوقيع / الختم",
     pdfFooter:"تم الإنشاء عبر نظام سجل مهندس الأتمتة (Automation Log)",
-    sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"لوحة كهرباء","هەستەوەر و وایەرینگ":"حساسات وتمديدات","ماتۆڕ و ستارتەر":"محرك وستارتر","چاککردنەوە و سێرڤس":"صيانة وخدمة","هی تر":"أخرى"},
+    sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"لوحة تحكم كهربائية","هەستەوەر و وایەرینگ":"حساسات وتمديدات","ماتۆڕ و ستارتەر":"محركات وستارترات","چاککردنەوە و سێرڤس":"صيانة وخدمة","هی تر":"أخرى"},
     stMap:{"تەواوبوو":"مكتمل","لە کاردایە":"قيد التنفيذ","چاوەڕێی پارچە":"بانتظار قطعة","کێشەی هەیە":"يوجد عطل"}
   }
 };
@@ -375,11 +379,12 @@ const t=()=>I18N[lang];
 const trSys=v=>t().sysMap[v]||v||"";
 const trSt=v=>t().stMap[v]||v||"";
 
-let allLogs=[],unsub=null,pdfState=null;
+let allLogs=[],unsub=null,pdfState=null,alertState=null;
 
 function showAlert(msg,type="success"){
+  alertState={msg,type};
   const el=$("app-alert");el.textContent=msg;el.className=`alert alert-${type}`;
-  if(type==="success")setTimeout(()=>el.classList.add("hidden"),3500);
+  if(type==="success")setTimeout(()=>{if(alertState?.msg===msg){el.classList.add("hidden");alertState=null;}},3500);
 }
 
 function populateSelects(){
@@ -428,6 +433,7 @@ function applyLang(){
   $("pdf-modal-title").textContent=d.pdfModalTitle;
   $("btn-download-pdf").textContent=d.pdfDownload;
   $("btn-print-pdf").textContent=d.pdfPrint;
+  if(!$("login-error").classList.contains("hidden"))$("login-error").textContent=d.loginErr;
   populateSelects();
   renderLogs();
   if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
@@ -455,6 +461,7 @@ onAuthStateChanged(auth,user=>{
   if(user){
     $("login-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");
     $("user-email-display").textContent=user.email;
+    $("logs-container").innerHTML=`<div class="empty-state">${esc(t().loading)}</div>`;
     unsub=onSnapshot(query(logsRef,orderBy("createdAt","desc")),snap=>{
       allLogs=snap.docs.map(d=>({id:d.id,...d.data()}));
       $("stat-total").textContent=allLogs.length;
@@ -482,11 +489,11 @@ function renderLogs(){
   const list=getFiltered(),d=t();
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(allLogs.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
   $("logs-container").innerHTML=list.map(l=>`<article class="log-card" data-id="${esc(l.id)}">
-    <div class="log-top"><div class="log-title">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-issue"}">${esc(trSt(l.status))}</span></div>
-    <div class="log-meta"><span class="meta-pill">📍 ${esc(l.site)}</span><span class="meta-pill">📅 ${esc(l.date)}</span><span class="meta-pill">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill">🔧 ${esc(l.brand)}</span>`:""}</div>
-    ${l.details?`<div class="log-section"><strong>${esc(d.lblDetails)}</strong>${esc(l.details)}</div>`:""}
-    ${l.solution?`<div class="log-section" style="border-right-color:var(--green)"><strong style="color:var(--green)">${esc(d.lblSolution)}</strong>${esc(l.solution)}</div>`:""}
-    ${l.notes?`<div class="log-section" style="border-right-color:var(--cyan)"><strong style="color:var(--cyan)">${esc(d.lblNotes)}</strong>${esc(l.notes)}</div>`:""}
+    <div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-issue"}">${esc(trSt(l.status))}</span></div>
+    <div class="log-meta"><span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span><span class="meta-pill">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}</div>
+    ${l.details?`<div class="log-section"><strong>${esc(d.lblDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
+    ${l.solution?`<div class="log-section" style="border-right-color:var(--green)"><strong style="color:var(--green)">${esc(d.lblSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
+    ${l.notes?`<div class="log-section" style="border-right-color:var(--cyan)"><strong style="color:var(--cyan)">${esc(d.lblNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
     <div class="log-actions"><button type="button" class="btn btn-pdf btn-sm action-pdf">${esc(d.btnPdf)}</button><button type="button" class="btn btn-secondary btn-sm action-edit">${esc(d.btnEdit)}</button><button type="button" class="btn btn-danger btn-sm action-delete">${esc(d.btnDel)}</button></div>
   </article>`).join("");
 }
@@ -534,14 +541,16 @@ function renderPdfContent(){
   if(!pdfState)return;
   const d=t(),{list,mode}=pdfState;
   const title=mode==="single"?d.contractSingle(list[0]?.title||""):d.contractAll;
-  $("pdf-paper").innerHTML=`<div class="pdf-header"><div><h1>${esc(title)}</h1><p>${esc(d.contractSub)}</p></div><div style="text-align:left;font-size:.8rem;color:#475569"><div><strong>${esc(d.pdfDate)}</strong> ${new Date().toLocaleDateString("en-GB")}</div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>
+  $("pdf-paper").innerHTML=`<div class="pdf-header"><div><h1 class="auto-dir">${esc(title)}</h1><p>${esc(d.contractSub)}</p></div><div style="text-align:left;font-size:.8rem;color:#475569"><div><strong>${esc(d.pdfDate)}</strong> <span dir="ltr">${new Date().toLocaleDateString("en-GB")}</span></div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>
   ${list.map((l,i)=>`<div class="pdf-entry">
-    <div class="pdf-entry-head"><div class="pdf-entry-title">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status))}</span></div>
-    <div class="pdf-grid"><div class="pdf-field"><b>${esc(d.pdfSite)}</b> ${esc(l.site)}</div><div class="pdf-field"><b>${esc(d.pdfWorkDate)}</b> ${esc(l.date)}</div><div class="pdf-field"><b>${esc(d.pdfSystem)}</b> ${esc(trSys(l.system))}</div><div class="pdf-field"><b>${esc(d.pdfBrand)}</b> ${esc(l.brand||d.pdfUnspecified)}</div></div>
-    ${l.details?`<div class="pdf-block"><strong>${esc(d.pdfDetails)}</strong>${esc(l.details)}</div>`:""}
-    ${l.solution?`<div class="pdf-block" style="border-right-color:#10b981"><strong>${esc(d.pdfSolution)}</strong>${esc(l.solution)}</div>`:""}
-    ${l.notes?`<div class="pdf-block" style="border-right-color:#06b6d4"><strong>${esc(d.pdfNotes)}</strong>${esc(l.notes)}</div>`:""}
-  </div>`).join("")}<div class="pdf-footer">${esc(d.pdfFooter)}</div>`;
+    <div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status))}</span></div>
+    <div class="pdf-grid"><div class="pdf-field"><b>${esc(d.pdfSite)}</b> <span class="auto-dir">${esc(l.site)}</span></div><div class="pdf-field"><b>${esc(d.pdfWorkDate)}</b> <span dir="ltr">${esc(l.date)}</span></div><div class="pdf-field"><b>${esc(d.pdfSystem)}</b> ${esc(trSys(l.system))}</div><div class="pdf-field"><b>${esc(d.pdfBrand)}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div></div>
+    ${l.details?`<div class="pdf-block"><strong>${esc(d.pdfDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
+    ${l.solution?`<div class="pdf-block" style="border-right-color:#10b981"><strong>${esc(d.pdfSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
+    ${l.notes?`<div class="pdf-block" style="border-right-color:#06b6d4"><strong>${esc(d.pdfNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
+  </div>`).join("")}
+  <div class="pdf-sign-grid"><div class="pdf-sign-box"><strong>${esc(d.signFirst)}</strong></div><div class="pdf-sign-box"><strong>${esc(d.signSecond)}</strong></div></div>
+  <div class="pdf-footer">${esc(d.pdfFooter)}</div>`;
 }
 
 function openPdf(list,mode){
@@ -556,7 +565,7 @@ $("btn-download-pdf").onclick=async()=>{
   const btn=$("btn-download-pdf");btn.disabled=true;btn.textContent=t().pdfDownloading;
   const suffix=lang==="ar"?"-ar":"-ckb";
   const fileName=pdfState?.mode==="single"?`contract-${pdfState.list[0]?.date||"job"}${suffix}.pdf`:`automation-contract-${todayISO()}${suffix}.pdf`;
-  try{await html2pdf().set({margin:[10,10,10,10],filename:fileName,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from($("pdf-paper")).save();}
+  try{await html2pdf().set({margin:[10,10,10,10],filename:fileName,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from($("pdf-paper")).save();}
   catch{alert(t().pdfFallback);}
   finally{btn.disabled=false;btn.textContent=t().pdfDownload;}
 };
