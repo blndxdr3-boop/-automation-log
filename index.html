@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-:root{--bg:#0b0f17;--surface:#131a26;--surface-2:#1b2434;--border:#263248;--text:#f1f5f9;--muted:#94a3b8;--accent:#f59e0b;--accent-hover:#d97706;--cyan:#06b6d4;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--radius:14px}
+:root{--bg:#0b0f17;--surface:#131a26;--surface-2:#1b2434;--border:#263248;--text:#f1f5f9;--muted:#94a3b8;--accent:#f59e0b;--accent-hover:#d97706;--cyan:#06b6d4;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7;--radius:14px}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',system-ui,sans-serif}
 body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
 .hidden{display:none!important}
@@ -29,12 +29,17 @@ input,select,textarea{width:100%;background:var(--surface-2);border:1px solid va
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,158,11,.15)}
 textarea{resize:vertical;min-height:90px}
 .form-group{margin-bottom:14px}
+.custom-box{background:rgba(245,158,11,.06);border:1px dashed rgba(245,158,11,.45);border-radius:10px;padding:10px 12px;margin-top:8px}
+.check-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.82rem;color:var(--text);cursor:pointer}
+.check-row input[type="checkbox"]{width:auto;margin:0;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
-.btn-primary{background:var(--accent);color:#0b0f17}.btn-primary:hover{background:var(--accent-hover)}
-.btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover{border-color:var(--muted)}
-.btn-lang{background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35)}.btn-lang:hover{background:rgba(59,130,246,.28)}
-.btn-pdf{background:rgba(6,182,212,.15);color:#22d3ee;border:1px solid rgba(6,182,212,.35)}.btn-pdf:hover{background:rgba(6,182,212,.25)}
-.btn-danger{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3)}.btn-danger:hover{background:rgba(239,68,68,.25)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#0b0f17}.btn-primary:hover:not(:disabled){background:var(--accent-hover)}
+.btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover:not(:disabled){border-color:var(--muted)}
+.btn-lang{background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35)}.btn-lang:hover:not(:disabled){background:rgba(59,130,246,.28)}
+.btn-pdf{background:rgba(6,182,212,.15);color:#22d3ee;border:1px solid rgba(6,182,212,.35)}.btn-pdf:hover:not(:disabled){background:rgba(6,182,212,.25)}
+.btn-share{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35)}.btn-share:hover:not(:disabled){background:rgba(16,185,129,.28)}
+.btn-danger{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3)}.btn-danger:hover:not(:disabled){background:rgba(239,68,68,.25)}
 .btn-sm{padding:6px 11px;font-size:.82rem;border-radius:8px}.btn-full{width:100%}
 .alert{padding:12px 14px;border-radius:10px;font-size:.88rem;margin-bottom:16px}
 .alert-error{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
@@ -46,9 +51,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.88);backdrop-f
 .header-title h2{font-size:1.05rem;line-height:1.25}.header-title span{font-size:.78rem;color:var(--muted)}
 .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
 .stat-card,.toolbar,.log-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
-.stat-card{padding:14px 16px}.stat-label{font-size:.8rem;color:var(--muted);margin-bottom:4px}.stat-val{font-size:1.5rem;font-weight:800}
+.stat-card{padding:14px 16px}.stat-label{font-size:.78rem;color:var(--muted);margin-bottom:4px}.stat-val{font-size:1.45rem;font-weight:800}
 .toolbar{padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:20px;align-items:center}
 .logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .log-card{padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .2s}.log-card:hover{border-color:#3b4d6b}
@@ -57,6 +62,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .status-done{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.3)}
 .status-progress{background:rgba(59,130,246,.16);color:#60a5fa;border:1px solid rgba(59,130,246,.3)}
 .status-waiting{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}
+.status-payment{background:rgba(168,85,247,.18);color:#d8b4fe;border:1px solid rgba(168,85,247,.38)}
 .status-issue{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.3)}
 .log-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem;color:var(--muted)}
 .meta-pill{background:var(--surface-2);padding:3px 9px;border-radius:6px;border:1px solid var(--border)}
@@ -65,14 +71,14 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .log-actions{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
 .empty-state{grid-column:1/-1;text-align:center;padding:50px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted)}
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
-.modal{width:100%;max-width:680px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}.modal-lg{max-width:860px}
-.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal{width:100%;max-width:700px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}.modal-lg{max-width:880px}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .modal-body{padding:18px 20px;overflow-y:auto}
 .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #pdf-paper{background:#fff;color:#111827;padding:28px;border-radius:8px;direction:rtl;font-family:'Vazirmatn',sans-serif}
 .pdf-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1e293b;padding-bottom:14px;margin-bottom:18px;gap:12px}
-.pdf-header h1{font-size:1.25rem;color:#0f172a;margin-bottom:4px}.pdf-header p{font-size:.82rem;color:#475569}
+.pdf-header h1{font-size:1.22rem;color:#0f172a;margin-bottom:4px}.pdf-header p{font-size:.82rem;color:#475569}
 .pdf-entry{border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:14px;page-break-inside:avoid}
 .pdf-entry-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px;gap:8px}
 .pdf-entry-title{font-size:1rem;font-weight:700;color:#0f172a}
@@ -84,6 +90,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .pdf-sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;padding-top:12px;border-top:1px dashed #cbd5e1;font-size:.82rem;color:#334155}
 .pdf-sign-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;min-height:64px}
 .pdf-footer{margin-top:16px;padding-top:10px;border-top:1px solid #cbd5e1;text-align:center;font-size:.75rem;color:#64748b}
+@media(max-width:960px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}.toolbar,.form-grid-2,.pdf-grid,.pdf-sign-grid{grid-template-columns:1fr}#pdf-paper{padding:16px}}
 @media print{body *{visibility:hidden}#pdf-paper,#pdf-paper *{visibility:visible}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0}}
 </style>
@@ -124,6 +131,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
       <div class="stat-card"><div class="stat-label" id="st-lbl-total">کۆی تۆمارەکان</div><div class="stat-val" id="stat-total">0</div></div>
       <div class="stat-card"><div class="stat-label" id="st-lbl-done">تەواوبوو</div><div class="stat-val" id="stat-done" style="color:var(--green)">0</div></div>
       <div class="stat-card"><div class="stat-label" id="st-lbl-active">لە کاردایە / چاوەڕێی پارچە</div><div class="stat-val" id="stat-active" style="color:var(--accent)">0</div></div>
+      <div class="stat-card"><div class="stat-label" id="st-lbl-payment">کێشەی پارە</div><div class="stat-val" id="stat-payment" style="color:var(--purple)">0</div></div>
       <div class="stat-card"><div class="stat-label" id="st-lbl-issue">کێشەی هەیە</div><div class="stat-val" id="stat-issue" style="color:var(--red)">0</div></div>
     </div>
     <div class="toolbar">
@@ -147,11 +155,31 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
       </div>
       <div class="form-grid-2">
         <div class="form-group"><label id="lbl-f-date" for="f-date">بەروار *</label><input type="date" id="f-date" dir="ltr" required/></div>
-        <div class="form-group"><label id="lbl-f-system" for="f-system">جۆری سیستەم</label><select id="f-system"></select></div>
+        <div class="form-group">
+          <label id="lbl-f-system" for="f-system">جۆری سیستەم</label>
+          <select id="f-system"></select>
+          <div id="custom-system-box" class="custom-box hidden">
+            <label id="lbl-custom-system" for="f-custom-system">ناوی سیستەمی تایبەت بنووسە *</label>
+            <input type="text" id="f-custom-system" class="auto-dir" placeholder="نموونە: PID / Servo Drive / Weighing System"/>
+            <label class="check-row"><input type="checkbox" id="f-save-system" checked/><span id="lbl-save-system">پاشەکەوتکردنی ئەم سیستەمە بۆ تۆمارەکانی داهاتوو</span></label>
+          </div>
+        </div>
       </div>
       <div class="form-grid-2">
         <div class="form-group"><label id="lbl-f-brand" for="f-brand">براند و مۆدێلی ئامێر</label><input type="text" id="f-brand" class="auto-dir" placeholder="نموونە: Siemens S7-1200 / Delta VFD"/></div>
-        <div class="form-group"><label id="lbl-f-status" for="f-status">دۆخی کار</label><select id="f-status"></select></div>
+        <div class="form-group">
+          <label id="lbl-f-status" for="f-status">دۆخی کار</label>
+          <select id="f-status"></select>
+          <div id="custom-status-box" class="custom-box hidden">
+            <label id="lbl-custom-status" for="f-custom-status">دۆخی تایبەت بنووسە *</label>
+            <input type="text" id="f-custom-status" class="auto-dir" placeholder="نموونە: چاوەڕێی تاقیکردنەوەی کارگە"/>
+            <label class="check-row"><input type="checkbox" id="f-save-status" checked/><span id="lbl-save-status">پاشەکەوتکردنی ئەم دۆخە بۆ تۆمارەکانی داهاتوو</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group"><label id="lbl-f-amount" for="f-amount">بڕی پارە / تێچووی کار (ئارەزوومەندی)</label><input type="text" id="f-amount" class="auto-dir" placeholder="نموونە: 1,500$ یان 1,200,000 IQD"/></div>
+        <div class="form-group"><label id="lbl-f-payment" for="f-payment">دۆخی پارەدان / شێوازی پارەدان</label><input type="text" id="f-payment" class="auto-dir" placeholder="نموونە: 500$ دراوە، 1,000$ ماوە / قست"/></div>
       </div>
       <div class="form-group"><label id="lbl-f-details" for="f-details">وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)</label><textarea id="f-details" class="auto-dir" placeholder="وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە..."></textarea></div>
       <div class="form-group"><label id="lbl-f-solution" for="f-solution">چارەسەر و پارچە گۆڕدراوەکان</label><textarea id="f-solution" class="auto-dir" placeholder="ئەو کارەی ئەنجام دراوە یان ئەو پارچانەی گۆڕدراون..."></textarea></div>
@@ -169,6 +197,8 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
     <div class="modal-header">
       <h3 id="pdf-modal-title">پێشبینین و داگرتنی فایلی PDF</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" id="btn-pdf-lang" class="btn btn-lang btn-sm">🌐 عربي</button>
+        <button type="button" id="btn-share-pdf" class="btn btn-share btn-sm">📤 شێر / ناردن</button>
         <button type="button" id="btn-download-pdf" class="btn btn-primary btn-sm">⬇️ داگرتنی فایلی PDF</button>
         <button type="button" id="btn-print-pdf" class="btn btn-secondary btn-sm">🖨️ چاپکردن</button>
         <button type="button" id="btn-close-pdf" class="btn btn-secondary btn-sm">✕</button>
@@ -185,17 +215,35 @@ import{getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,o
 
 const app=initializeApp({apiKey:"AIzaSyAfeWmyFrBlrbhe1QXzn6Z2HkyXYGPzIgk",authDomain:"automation-log-51eb0.firebaseapp.com",projectId:"automation-log-51eb0",storageBucket:"automation-log-51eb0.firebasestorage.app",messagingSenderId:"789842627220",appId:"1:789842627220:web:162e73ac105681bd890281",measurementId:"G-PN7LPZ3HME"});
 const auth=getAuth(app),db=getFirestore(app),logsRef=collection(db,"automation_logs");
-const $=id=>document.getElementById(id),FIELDS=["title","site","date","system","brand","status","details","solution","notes"];
+const $=id=>document.getElementById(id),FIELDS=["title","site","date","brand","amount","payment","details","solution","notes"];
 const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]):"";
 const todayISO=()=>new Date().toISOString().split("T")[0];
 
-const SYSTEMS=["PLC","HMI / SCADA","Inverter / VFD","تابڵۆی کارەبا","هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس","هی تر"];
-const STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی پارچە","کێشەی هەیە"];
-const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting"};
+const BASE_SYSTEMS=["PLC","HMI / SCADA","Inverter / VFD","تابڵۆی کارەبا","هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس"];
+const BASE_STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی پارچە","کێشەی پارە","کێشەی هەیە"];
+const CUSTOM_OPT="__CUSTOM__";
+const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting","کێشەی پارە":"status-payment","کێشەی هەیە":"status-issue"};
+
+const STORAGE_SYS_KEY="custom_systems_v1";
+const STORAGE_ST_KEY="custom_statuses_v1";
+
+function loadSavedList(key){
+  try{const raw=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(raw)?raw.filter(Boolean):[];}
+  catch{return[];}
+}
+function saveToList(key,val){
+  const clean=String(val||"").trim();if(!clean)return;
+  const list=loadSavedList(key);
+  if(!list.includes(clean)&&!BASE_SYSTEMS.includes(clean)&&!BASE_STATUSES.includes(clean)){
+    list.push(clean);
+    localStorage.setItem(key,JSON.stringify(list));
+  }
+}
 
 const I18N={
   ckb:{
     langBtn:"🌐 عربي",
+    pdfLangBtn:"🌐 عەقدی عەرەبی",
     docTitle:"تۆماری کاری ئەندازیاری ئۆتۆمەیشن | Automation Log",
     loginTitle:"تۆماری ئەندازیاری ئۆتۆمەیشن",
     loginSub:"چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان",
@@ -210,11 +258,22 @@ const I18N={
     logout:"دەرچوون",
     stTotal:"کۆی تۆمارەکان",
     stDone:"تەواوبوو",
-    stActive:"لە کاردایە / چاوەڕێی پارچە",
+    stActive:"لە کاردایە / پارچە",
+    stPayment:"کێشەی پارە",
     stIssue:"کێشەی هەیە",
     searchPh:"گەڕان بەدوای کارگە، ناونیشان، مۆدێلی PLC، کێشە یان چارەسەر...",
     allSystems:"هەموو سیستەمەکان",
     allStatuses:"هەموو دۆخەکان",
+    customSystemOpt:"+ سیستەمی تایبەت / زیادکردن...",
+    customStatusOpt:"+ دۆخی تایبەت / زیادکردن...",
+    customSystemLbl:"ناوی سیستەمی تایبەت بنووسە *",
+    customSystemPh:"نموونە: PID / Servo Drive / Weighing System",
+    saveSystemLbl:"پاشەکەوتکردنی ئەم سیستەمە بۆ تۆمارەکانی داهاتوو",
+    customStatusLbl:"دۆخی تایبەت بنووسە *",
+    customStatusPh:"نموونە: چاوەڕێی تاقیکردنەوەی کارگە",
+    saveStatusLbl:"پاشەکەوتکردنی ئەم دۆخە بۆ تۆمارەکانی داهاتوو",
+    needCustomSystem:"تکایە ناوی سیستەمە تایبەتەکە بنووسە.",
+    needCustomStatus:"تکایە دۆخی تایبەتەکە بنووسە.",
     clearFilters:"پاککردنەوە",
     loading:"بارکردنی زانیارییەکان لە هەورەوە...",
     loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
@@ -226,6 +285,8 @@ const I18N={
     lblDate:"بەروار",
     lblSystem:"جۆری سیستەم",
     lblBrand:"براند و مۆدێل",
+    lblAmount:"بڕی پارە",
+    lblPayment:"پارەدان",
     lblDetails:"وردەکاری و کێشە:",
     lblSolution:"چارەسەر و پارچە گۆڕدراوەکان:",
     lblNotes:"تێبینی:",
@@ -243,6 +304,10 @@ const I18N={
     fBrand:"براند و مۆدێلی ئامێر",
     fBrandPh:"نموونە: Siemens S7-1200 / Delta VFD",
     fStatus:"دۆخی کار",
+    fAmount:"بڕی پارە / تێچووی کار (ئارەزوومەندی)",
+    fAmountPh:"نموونە: 1,500$ یان 1,200,000 IQD",
+    fPayment:"دۆخی پارەدان / شێوازی پارەدان",
+    fPaymentPh:"نموونە: 500$ دراوە، 1,000$ ماوە / قست",
     fDetails:"وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)",
     fDetailsPh:"وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە...",
     fSolution:"چارەسەر و پارچە گۆڕدراوەکان",
@@ -259,9 +324,13 @@ const I18N={
     deleted:"تۆمارەکە سڕایەوە.",
     delErr:"نەتوانرا بسڕدرێتەوە: ",
     noPdfData:"هیچ تۆمارێک نییە بۆ دروستکردنی PDF.",
-    pdfModalTitle:"پێشبینین و داگرتنی فایلی PDF",
+    pdfModalTitle:"پێشبینین و ناردن و داگرتنی فایلی PDF",
     pdfDownload:"⬇️ داگرتنی فایلی PDF",
-    pdfDownloading:"⏳ خەریکی دروستکردنی PDFـە...",
+    pdfDownloading:"⏳ دروست دەکرێت...",
+    pdfShare:"📤 شێر / ناردن",
+    pdfSharing:"⏳ ئامادە دەکرێت...",
+    pdfShared:"فایلەکە ئامادە کرا بۆ ناردن.",
+    pdfShareFallback:"فایلی PDF داگیرا و دەقی عەقدەکە کۆپی کرا؛ ئێستا دەتوانیت لە واتسئەپ یان تێلێگرام بیلکێنیت و بینێریت.",
     pdfPrint:"🖨️ چاپکردن",
     pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە.",
     contractSingle:t=>`عەقد و ڕاپۆرتی ئەنجامدانی کاری تەکنیکی - ${t}`,
@@ -273,6 +342,8 @@ const I18N={
     pdfWorkDate:"بەرواری کار:",
     pdfSystem:"جۆری سیستەم:",
     pdfBrand:"براند و مۆدێل:",
+    pdfAmount:"بڕی پارە / تێچوو:",
+    pdfPayment:"دۆخی پارەدان:",
     pdfUnspecified:"دیاری نەکراوە",
     pdfDetails:"وردەکاریی کار و کێشە تەکنیکییەکان:",
     pdfSolution:"چارەسەر و پارچە گۆڕدراوەکان:",
@@ -280,11 +351,12 @@ const I18N={
     signFirst:"لایەنی یەکەم (ئەندازیاری ئۆتۆمەیشن): واژۆ / مۆر",
     signSecond:"لایەنی دووەم (کڕیار / نوێنەری کارگە): واژۆ / مۆر",
     pdfFooter:"ئامادەکراوە لە ڕێگەی سیستەمی تۆماری ئەندازیاری ئۆتۆمەیشن (Automation Log)",
-    sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"تابڵۆی کارەبا","هەستەوەر و وایەرینگ":"هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر":"ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس":"چاککردنەوە و سێرڤس","هی تر":"هی تر"},
-    stMap:{"تەواوبوو":"تەواوبوو","لە کاردایە":"لە کاردایە","چاوەڕێی پارچە":"چاوەڕێی پارچە","کێشەی هەیە":"کێشەی هەیە"}
+    sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"تابڵۆی کارەبا","هەستەوەر و وایەرینگ":"هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر":"ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس":"چاککردنەوە و سێرڤس"},
+    stMap:{"تەواوبوو":"تەواوبوو","لە کاردایە":"لە کاردایە","چاوەڕێی پارچە":"چاوەڕێی پارچە","کێشەی پارە":"کێشەی پارە","کێشەی هەیە":"کێشەی هەیە"}
   },
   ar:{
     langBtn:"🌐 کوردی",
+    pdfLangBtn:"🌐 عقد كوردی",
     docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",
     loginTitle:"سجل مهندس الأتمتة",
     loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",
@@ -299,11 +371,22 @@ const I18N={
     logout:"تسجيل الخروج",
     stTotal:"إجمالي السجلات",
     stDone:"مكتمل",
-    stActive:"قيد التنفيذ / بانتظار قطعة",
+    stActive:"قيد التنفيذ / قطعة",
+    stPayment:"مشكلة مالية",
     stIssue:"يوجد عطل",
     searchPh:"بحث عن مصنع، عنوان، موديل PLC، عطل أو حل...",
     allSystems:"جميع الأنظمة",
     allStatuses:"جميع الحالات",
+    customSystemOpt:"+ نظام مخصص / إضافة...",
+    customStatusOpt:"+ حالة مخصصة / إضافة...",
+    customSystemLbl:"اكتب اسم النظام المخصص *",
+    customSystemPh:"مثال: PID / Servo Drive / Weighing System",
+    saveSystemLbl:"حفظ هذا النظام للسجلات المستقبلية",
+    customStatusLbl:"اكتب الحالة المخصصة *",
+    customStatusPh:"مثال: بانتظار اختبار المصنع",
+    saveStatusLbl:"حفظ هذه الحالة للسجلات المستقبلية",
+    needCustomSystem:"يرجى كتابة اسم النظام المخصص.",
+    needCustomStatus:"يرجى كتابة الحالة المخصصة.",
     clearFilters:"مسح",
     loading:"جاري تحميل البيانات من السحابة...",
     loadErr:"تعذر جلب البيانات.",
@@ -315,6 +398,8 @@ const I18N={
     lblDate:"التاريخ",
     lblSystem:"نوع النظام",
     lblBrand:"الماركة والموديل",
+    lblAmount:"المبلغ",
+    lblPayment:"الدفع",
     lblDetails:"التفاصيل والأعطال:",
     lblSolution:"الحل والقطع المستبدلة:",
     lblNotes:"ملاحظات:",
@@ -332,6 +417,10 @@ const I18N={
     fBrand:"الماركة وموديل الجهاز",
     fBrandPh:"مثال: Siemens S7-1200 / Delta VFD",
     fStatus:"حالة العمل",
+    fAmount:"المبلغ / تكلفة العمل (اختياري)",
+    fAmountPh:"مثال: 1,500$ أو 1,200,000 IQD",
+    fPayment:"حالة / طريقة الدفع",
+    fPaymentPh:"مثال: مدفوع 500$، متبقي 1,000$ / دفعات",
     fDetails:"تفاصيل العمل والأعطال الفنية (I/O، IP، رمز الخطأ...)",
     fDetailsPh:"اكتب التفاصيل الفنية، عنوان IP، أو نوع العطل هنا...",
     fSolution:"الحل والقطع المستبدلة",
@@ -348,9 +437,13 @@ const I18N={
     deleted:"تم حذف السجل.",
     delErr:"تعذر الحذف: ",
     noPdfData:"لا توجد سجلات لإنشاء ملف PDF.",
-    pdfModalTitle:"معاينة وتحميل ملف PDF",
+    pdfModalTitle:"معاينة وإرسال وتحميل ملف PDF",
     pdfDownload:"⬇️ تحميل ملف PDF",
-    pdfDownloading:"⏳ جاري إنشاء ملف PDF...",
+    pdfDownloading:"⏳ جاري الإنشاء...",
+    pdfShare:"📤 مشاركة / إرسال",
+    pdfSharing:"⏳ جاري التجهيز...",
+    pdfShared:"تم تجهيز الملف للإرسال.",
+    pdfShareFallback:"تم تحميل ملف PDF ونسخ نص العقد؛ يمكنك الآن لصقه وإرساله عبر واتساب أو تيليجرام.",
     pdfPrint:"🖨️ طباعة",
     pdfFallback:"إذا لم يعمل التحميل المباشر في هذا المتصفح، اضغط على زر (طباعة) واختر Save as PDF.",
     contractSingle:t=>`عقد ومحضر إنجاز عمل فني (أتمتة صناعية) - ${t}`,
@@ -362,6 +455,8 @@ const I18N={
     pdfWorkDate:"تاريخ العمل:",
     pdfSystem:"نوع النظام:",
     pdfBrand:"الماركة والموديل:",
+    pdfAmount:"المبلغ / التكلفة:",
+    pdfPayment:"حالة الدفع:",
     pdfUnspecified:"غير محدد",
     pdfDetails:"تفاصيل العمل والأعطال الفنية:",
     pdfSolution:"الحل والقطع المستبدلة:",
@@ -369,17 +464,25 @@ const I18N={
     signFirst:"الطرف الأول (مهندس الأتمتة): التوقيع / الختم",
     signSecond:"الطرف الثاني (العميل / ممثل المصنع): التوقيع / الختم",
     pdfFooter:"تم الإنشاء عبر نظام سجل مهندس الأتمتة (Automation Log)",
-    sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"لوحة تحكم كهربائية","هەستەوەر و وایەرینگ":"حساسات وتمديدات","ماتۆڕ و ستارتەر":"محركات وستارترات","چاککردنەوە و سێرڤس":"صيانة وخدمة","هی تر":"أخرى"},
-    stMap:{"تەواوبوو":"مكتمل","لە کاردایە":"قيد التنفيذ","چاوەڕێی پارچە":"بانتظار قطعة","کێشەی هەیە":"يوجد عطل"}
+    sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"لوحة تحكم كهربائية","هەستەوەر و وایەرینگ":"حساسات وتمديدات","ماتۆڕ و ستارتەر":"محركات وستارترات","چاککردنەوە و سێرڤس":"صيانة وخدمة"},
+    stMap:{"تەواوبوو":"مكتمل","لە کاردایە":"قيد التنفيذ","چاوەڕێی پارچە":"بانتظار قطعة","کێشەی پارە":"مشكلة مالية","کێشەی هەیە":"يوجد عطل"}
   }
 };
 
 let lang=localStorage.getItem("app_lang")==="ar"?"ar":"ckb";
-const t=()=>I18N[lang];
-const trSys=v=>t().sysMap[v]||v||"";
-const trSt=v=>t().stMap[v]||v||"";
+let pdfLang=lang;
+const t=(l=lang)=>I18N[l];
+const trSys=(v,l=lang)=>t(l).sysMap[v]||v||"";
+const trSt=(v,l=lang)=>t(l).stMap[v]||v||"";
 
 let allLogs=[],unsub=null,pdfState=null,alertState=null;
+
+function getAllSystems(){
+  return [...new Set([...BASE_SYSTEMS,...loadSavedList(STORAGE_SYS_KEY)])];
+}
+function getAllStatuses(){
+  return [...new Set([...BASE_STATUSES,...loadSavedList(STORAGE_ST_KEY)])];
+}
 
 function showAlert(msg,type="success"){
   alertState={msg,type};
@@ -387,14 +490,33 @@ function showAlert(msg,type="success"){
   if(type==="success")setTimeout(()=>{if(alertState?.msg===msg){el.classList.add("hidden");alertState=null;}},3500);
 }
 
+function toggleCustomBoxes(){
+  const isCustomSys=$("f-system").value===CUSTOM_OPT;
+  const isCustomSt=$("f-status").value===CUSTOM_OPT;
+  $("custom-system-box").classList.toggle("hidden",!isCustomSys);
+  $("custom-status-box").classList.toggle("hidden",!isCustomSt);
+}
+
 function populateSelects(){
-  const prevSys=$("filter-system").value,prevSt=$("filter-status").value,prevFSys=$("f-system").value,prevFSt=$("f-status").value;
-  $("filter-system").innerHTML=`<option value="">${esc(t().allSystems)}</option>`+SYSTEMS.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("");
-  $("filter-status").innerHTML=`<option value="">${esc(t().allStatuses)}</option>`+STATUSES.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
-  $("f-system").innerHTML=SYSTEMS.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("");
-  $("f-status").innerHTML=STATUSES.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
-  $("filter-system").value=prevSys;$("filter-status").value=prevSt;
-  $("f-system").value=prevFSys||"PLC";$("f-status").value=prevFSt||"تەواوبوو";
+  const prevFilterSys=$("filter-system").value;
+  const prevFilterSt=$("filter-status").value;
+  const prevFormSys=$("f-system").value;
+  const prevFormSt=$("f-status").value;
+
+  const systems=getAllSystems();
+  const statuses=getAllStatuses();
+
+  $("filter-system").innerHTML=`<option value="">${esc(t().allSystems)}</option>`+systems.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("");
+  $("filter-status").innerHTML=`<option value="">${esc(t().allStatuses)}</option>`+statuses.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
+
+  $("f-system").innerHTML=systems.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("")+`<option value="${CUSTOM_OPT}">${esc(t().customSystemOpt)}</option>`;
+  $("f-status").innerHTML=statuses.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("")+`<option value="${CUSTOM_OPT}">${esc(t().customStatusOpt)}</option>`;
+
+  $("filter-system").value=systems.includes(prevFilterSys)?prevFilterSys:"";
+  $("filter-status").value=statuses.includes(prevFilterSt)?prevFilterSt:"";
+  $("f-system").value=[...systems,CUSTOM_OPT].includes(prevFormSys)?prevFormSys:"PLC";
+  $("f-status").value=[...statuses,CUSTOM_OPT].includes(prevFormSt)?prevFormSt:"تەواوبوو";
+  toggleCustomBoxes();
 }
 
 function applyLang(){
@@ -416,6 +538,7 @@ function applyLang(){
   $("st-lbl-total").textContent=d.stTotal;
   $("st-lbl-done").textContent=d.stDone;
   $("st-lbl-active").textContent=d.stActive;
+  $("st-lbl-payment").textContent=d.stPayment;
   $("st-lbl-issue").textContent=d.stIssue;
   $("search-input").placeholder=d.searchPh;
   $("btn-clear-filters").textContent=d.clearFilters;
@@ -423,8 +546,12 @@ function applyLang(){
   $("lbl-f-site").textContent=d.fSite;$("f-site").placeholder=d.fSitePh;
   $("lbl-f-date").textContent=d.fDate;
   $("lbl-f-system").textContent=d.fSystem;
+  $("lbl-custom-system").textContent=d.customSystemLbl;$("f-custom-system").placeholder=d.customSystemPh;$("lbl-save-system").textContent=d.saveSystemLbl;
   $("lbl-f-brand").textContent=d.fBrand;$("f-brand").placeholder=d.fBrandPh;
   $("lbl-f-status").textContent=d.fStatus;
+  $("lbl-custom-status").textContent=d.customStatusLbl;$("f-custom-status").placeholder=d.customStatusPh;$("lbl-save-status").textContent=d.saveStatusLbl;
+  $("lbl-f-amount").textContent=d.fAmount;$("f-amount").placeholder=d.fAmountPh;
+  $("lbl-f-payment").textContent=d.fPayment;$("f-payment").placeholder=d.fPaymentPh;
   $("lbl-f-details").textContent=d.fDetails;$("f-details").placeholder=d.fDetailsPh;
   $("lbl-f-solution").textContent=d.fSolution;$("f-solution").placeholder=d.fSolutionPh;
   $("lbl-f-notes").textContent=d.fNotes;$("f-notes").placeholder=d.fNotesPh;
@@ -432,6 +559,7 @@ function applyLang(){
   $("btn-save-log").textContent=d.save;
   $("pdf-modal-title").textContent=d.pdfModalTitle;
   $("btn-download-pdf").textContent=d.pdfDownload;
+  $("btn-share-pdf").textContent=d.pdfShare;
   $("btn-print-pdf").textContent=d.pdfPrint;
   if(!$("login-error").classList.contains("hidden"))$("login-error").textContent=d.loginErr;
   populateSelects();
@@ -441,11 +569,15 @@ function applyLang(){
 
 function toggleLang(){
   lang=lang==="ckb"?"ar":"ckb";
+  pdfLang=lang;
   localStorage.setItem("app_lang",lang);
   applyLang();
 }
 $("btn-lang-login").onclick=toggleLang;
 $("btn-lang-app").onclick=toggleLang;
+
+$("f-system").onchange=toggleCustomBoxes;
+$("f-status").onchange=toggleCustomBoxes;
 
 $("login-form").addEventListener("submit",async e=>{
   e.preventDefault();$("login-error").classList.add("hidden");
@@ -467,6 +599,7 @@ onAuthStateChanged(auth,user=>{
       $("stat-total").textContent=allLogs.length;
       $("stat-done").textContent=allLogs.filter(l=>l.status==="تەواوبوو").length;
       $("stat-active").textContent=allLogs.filter(l=>l.status==="لە کاردایە"||l.status==="چاوەڕێی پارچە").length;
+      $("stat-payment").textContent=allLogs.filter(l=>l.status==="کێشەی پارە").length;
       $("stat-issue").textContent=allLogs.filter(l=>l.status==="کێشەی هەیە").length;
       renderLogs();
     },err=>{
@@ -482,15 +615,15 @@ onAuthStateChanged(auth,user=>{
 
 const getFiltered=()=>{
   const q=$("search-input").value.trim().toLowerCase(),sys=$("filter-system").value,st=$("filter-status").value;
-  return allLogs.filter(l=>(!sys||l.system===sys)&&(!st||l.status===st)&&(!q||[l.title,l.site,l.brand,l.details,l.solution,l.notes,l.date].join(" ").toLowerCase().includes(q)));
+  return allLogs.filter(l=>(!sys||l.system===sys)&&(!st||l.status===st)&&(!q||[l.title,l.site,l.brand,l.amount,l.payment,l.details,l.solution,l.notes,l.date,trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q)));
 };
 
 function renderLogs(){
   const list=getFiltered(),d=t();
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(allLogs.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
   $("logs-container").innerHTML=list.map(l=>`<article class="log-card" data-id="${esc(l.id)}">
-    <div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-issue"}">${esc(trSt(l.status))}</span></div>
-    <div class="log-meta"><span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span><span class="meta-pill">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}</div>
+    <div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></div>
+    <div class="log-meta"><span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}${l.amount?`<span class="meta-pill auto-dir">💰 ${esc(l.amount)}</span>`:""}${l.payment?`<span class="meta-pill auto-dir">💳 ${esc(l.payment)}</span>`:""}</div>
     ${l.details?`<div class="log-section"><strong>${esc(d.lblDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
     ${l.solution?`<div class="log-section" style="border-right-color:var(--green)"><strong style="color:var(--green)">${esc(d.lblSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
     ${l.notes?`<div class="log-section" style="border-right-color:var(--cyan)"><strong style="color:var(--cyan)">${esc(d.lblNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
@@ -502,22 +635,62 @@ $("search-input").oninput=$("filter-system").onchange=$("filter-status").onchang
 $("btn-clear-filters").onclick=()=>{$("search-input").value=$("filter-system").value=$("filter-status").value="";renderLogs();};
 
 function openModal(l=null){
+  populateSelects();
   $("modal-title").textContent=l?t().modalEdit:t().modalAdd;
   $("edit-id").value=l?l.id:"";
-  if(l){const def={date:todayISO(),system:"PLC",status:"تەواوبوو"};FIELDS.forEach(f=>$("f-"+f).value=l[f]||def[f]||"");}
-  else{$("log-form").reset();$("f-date").value=todayISO();$("f-system").value="PLC";$("f-status").value="تەواوبوو";}
+  $("f-custom-system").value="";
+  $("f-custom-status").value="";
+  $("f-save-system").checked=true;
+  $("f-save-status").checked=true;
+
+  if(l){
+    FIELDS.forEach(f=>$("f-"+f).value=l[f]||(f==="date"?todayISO():""));
+    const sysVal=l.system||"PLC";
+    if(getAllSystems().includes(sysVal)){$("f-system").value=sysVal;}
+    else{$("f-system").value=CUSTOM_OPT;$("f-custom-system").value=sysVal;}
+
+    const stVal=l.status||"تەواوبوو";
+    if(getAllStatuses().includes(stVal)){$("f-status").value=stVal;}
+    else{$("f-status").value=CUSTOM_OPT;$("f-custom-status").value=stVal;}
+  }else{
+    $("log-form").reset();
+    $("f-date").value=todayISO();
+    $("f-system").value="PLC";
+    $("f-status").value="تەواوبوو";
+    $("f-save-system").checked=true;
+    $("f-save-status").checked=true;
+  }
+  toggleCustomBoxes();
   $("log-modal").classList.remove("hidden");
 }
 const closeModal=()=>$("log-modal").classList.add("hidden");
 $("btn-open-add").onclick=()=>openModal();$("btn-close-modal").onclick=$("btn-cancel-modal").onclick=closeModal;
 
 $("log-form").addEventListener("submit",async e=>{
-  e.preventDefault();const btn=$("btn-save-log");btn.disabled=true;btn.textContent=t().saving;
-  const payload={updatedAt:Date.now()};FIELDS.forEach(f=>payload[f]=$("f-"+f).value.trim());
+  e.preventDefault();
+  let finalSystem=$("f-system").value;
+  if(finalSystem===CUSTOM_OPT){
+    finalSystem=$("f-custom-system").value.trim();
+    if(!finalSystem){alert(t().needCustomSystem);$("f-custom-system").focus();return;}
+    if($("f-save-system").checked)saveToList(STORAGE_SYS_KEY,finalSystem);
+  }
+
+  let finalStatus=$("f-status").value;
+  if(finalStatus===CUSTOM_OPT){
+    finalStatus=$("f-custom-status").value.trim();
+    if(!finalStatus){alert(t().needCustomStatus);$("f-custom-status").focus();return;}
+    if($("f-save-status").checked)saveToList(STORAGE_ST_KEY,finalStatus);
+  }
+
+  const btn=$("btn-save-log");btn.disabled=true;btn.textContent=t().saving;
+  const payload={system:finalSystem,status:finalStatus,updatedAt:Date.now()};
+  FIELDS.forEach(f=>payload[f]=$("f-"+f).value.trim());
   const id=$("edit-id").value;
+
   try{
     if(id){await updateDoc(doc(db,"automation_logs",id),payload);showAlert(t().savedEdit);}
     else{payload.createdAt=Date.now();await addDoc(logsRef,payload);showAlert(t().savedNew);}
+    populateSelects();
     closeModal();
   }catch(err){console.error(err);showAlert(t().saveErr+err.message,"error");}
   finally{btn.disabled=false;btn.textContent=t().save;}
@@ -539,12 +712,21 @@ $("btn-export-all-pdf").onclick=()=>{
 
 function renderPdfContent(){
   if(!pdfState)return;
-  const d=t(),{list,mode}=pdfState;
+  const d=t(pdfLang),{list,mode}=pdfState;
   const title=mode==="single"?d.contractSingle(list[0]?.title||""):d.contractAll;
+  $("btn-pdf-lang").textContent=pdfLang==="ar"?d.pdfLangBtn:t("ar").pdfLangBtn;
+
   $("pdf-paper").innerHTML=`<div class="pdf-header"><div><h1 class="auto-dir">${esc(title)}</h1><p>${esc(d.contractSub)}</p></div><div style="text-align:left;font-size:.8rem;color:#475569"><div><strong>${esc(d.pdfDate)}</strong> <span dir="ltr">${new Date().toLocaleDateString("en-GB")}</span></div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>
   ${list.map((l,i)=>`<div class="pdf-entry">
-    <div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status))}</span></div>
-    <div class="pdf-grid"><div class="pdf-field"><b>${esc(d.pdfSite)}</b> <span class="auto-dir">${esc(l.site)}</span></div><div class="pdf-field"><b>${esc(d.pdfWorkDate)}</b> <span dir="ltr">${esc(l.date)}</span></div><div class="pdf-field"><b>${esc(d.pdfSystem)}</b> ${esc(trSys(l.system))}</div><div class="pdf-field"><b>${esc(d.pdfBrand)}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div></div>
+    <div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span></div>
+    <div class="pdf-grid">
+      <div class="pdf-field"><b>${esc(d.pdfSite)}</b> <span class="auto-dir">${esc(l.site)}</span></div>
+      <div class="pdf-field"><b>${esc(d.pdfWorkDate)}</b> <span dir="ltr">${esc(l.date)}</span></div>
+      <div class="pdf-field"><b>${esc(d.pdfSystem)}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div>
+      <div class="pdf-field"><b>${esc(d.pdfBrand)}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div>
+      ${l.amount?`<div class="pdf-field"><b>${esc(d.pdfAmount)}</b> <span class="auto-dir">${esc(l.amount)}</span></div>`:""}
+      ${l.payment?`<div class="pdf-field"><b>${esc(d.pdfPayment)}</b> <span class="auto-dir">${esc(l.payment)}</span></div>`:""}
+    </div>
     ${l.details?`<div class="pdf-block"><strong>${esc(d.pdfDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
     ${l.solution?`<div class="pdf-block" style="border-right-color:#10b981"><strong>${esc(d.pdfSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
     ${l.notes?`<div class="pdf-block" style="border-right-color:#06b6d4"><strong>${esc(d.pdfNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
@@ -554,20 +736,74 @@ function renderPdfContent(){
 }
 
 function openPdf(list,mode){
+  pdfLang=lang;
   pdfState={list,mode};
   renderPdfContent();
   $("pdf-modal").classList.remove("hidden");
 }
 
+$("btn-pdf-lang").onclick=()=>{
+  pdfLang=pdfLang==="ckb"?"ar":"ckb";
+  renderPdfContent();
+};
+
+function getPdfOptions(fileName){
+  return{
+    margin:[10,10,10,10],
+    filename:fileName,
+    image:{type:"jpeg",quality:.98},
+    html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},
+    jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+  };
+}
+
+function getPdfFileName(){
+  const suffix=pdfLang==="ar"?"-ar":"-ckb";
+  return pdfState?.mode==="single"?`contract-${pdfState.list[0]?.date||"job"}${suffix}.pdf`:`automation-contract-${todayISO()}${suffix}.pdf`;
+}
+
 $("btn-close-pdf").onclick=()=>$("pdf-modal").classList.add("hidden");
 $("btn-print-pdf").onclick=()=>window.print();
+
 $("btn-download-pdf").onclick=async()=>{
   const btn=$("btn-download-pdf");btn.disabled=true;btn.textContent=t().pdfDownloading;
-  const suffix=lang==="ar"?"-ar":"-ckb";
-  const fileName=pdfState?.mode==="single"?`contract-${pdfState.list[0]?.date||"job"}${suffix}.pdf`:`automation-contract-${todayISO()}${suffix}.pdf`;
-  try{await html2pdf().set({margin:[10,10,10,10],filename:fileName,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from($("pdf-paper")).save();}
+  try{await html2pdf().set(getPdfOptions(getPdfFileName())).from($("pdf-paper")).save();}
   catch{alert(t().pdfFallback);}
   finally{btn.disabled=false;btn.textContent=t().pdfDownload;}
+};
+
+$("btn-share-pdf").onclick=async()=>{
+  if(!pdfState)return;
+  const btn=$("btn-share-pdf");btn.disabled=true;btn.textContent=t().pdfSharing;
+  const fileName=getPdfFileName();
+  const d=t(pdfLang);
+  const first=pdfState.list[0]||{};
+  const summaryText=`${pdfState.mode==="single"?d.contractSingle(first.title||""):d.contractAll}\n${d.pdfSite} ${first.site||""}\n${d.pdfWorkDate} ${first.date||""}`;
+
+  try{
+    const worker=html2pdf().set(getPdfOptions(fileName)).from($("pdf-paper"));
+    const pdfBlob=await worker.outputPdf("blob");
+    const file=new File([pdfBlob],fileName,{type:"application/pdf"});
+
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({title:fileName,text:summaryText,files:[file]});
+      showAlert(t().pdfShared);
+    }else{
+      const url=URL.createObjectURL(pdfBlob);
+      const a=document.createElement("a");
+      a.href=url;a.download=fileName;a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),4000);
+      if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(summaryText).catch(()=>{});
+      alert(t().pdfShareFallback);
+    }
+  }catch(err){
+    if(err?.name!=="AbortError"){
+      try{await html2pdf().set(getPdfOptions(fileName)).from($("pdf-paper")).save();}
+      catch{alert(t().pdfFallback);}
+    }
+  }finally{
+    btn.disabled=false;btn.textContent=t().pdfShare;
+  }
 };
 
 applyLang();
