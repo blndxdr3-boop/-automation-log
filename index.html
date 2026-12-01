@@ -18,7 +18,8 @@
 body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
 .hidden{display:none!important}
 #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,rgba(245,158,11,.12),transparent 45%),radial-gradient(circle at bottom left,rgba(6,182,212,.1),transparent 45%),var(--bg)}
-.login-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.login-card{position:relative;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.login-lang-row{display:flex;justify-content:flex-end;margin-bottom:10px}
 .brand-badge{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ea580c);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(245,158,11,.25)}
 .login-card h1{text-align:center;font-size:1.35rem;margin-bottom:6px}
 .login-card p.sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:24px}
@@ -30,6 +31,7 @@ textarea{resize:vertical;min-height:90px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
 .btn-primary{background:var(--accent);color:#0b0f17}.btn-primary:hover{background:var(--accent-hover)}
 .btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover{border-color:var(--muted)}
+.btn-lang{background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35)}.btn-lang:hover{background:rgba(59,130,246,.28)}
 .btn-pdf{background:rgba(6,182,212,.15);color:#22d3ee;border:1px solid rgba(6,182,212,.35)}.btn-pdf:hover{background:rgba(6,182,212,.25)}
 .btn-danger{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3)}.btn-danger:hover{background:rgba(239,68,68,.25)}
 .btn-sm{padding:6px 11px;font-size:.82rem;border-radius:8px}.btn-full{width:100%}
@@ -58,6 +60,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .log-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem;color:var(--muted)}
 .meta-pill{background:var(--surface-2);padding:3px 9px;border-radius:6px;border:1px solid var(--border)}
 .log-section{background:rgba(255,255,255,.02);border-right:3px solid var(--border);padding:8px 10px;border-radius:6px;font-size:.87rem;white-space:pre-wrap;word-break:break-word}
+[dir="ltr"] .log-section{border-right:none;border-left:3px solid var(--border)}
 .log-section strong{display:block;font-size:.78rem;color:var(--accent);margin-bottom:2px}
 .log-actions{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
 .empty-state{grid-column:1/-1;text-align:center;padding:50px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted)}
@@ -75,7 +78,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .pdf-entry-title{font-size:1rem;font-weight:700;color:#0f172a}
 .pdf-status{font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
 .pdf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;font-size:.84rem}
-.pdf-field{background:#f8fafc;padding:6px 10px;border-radius:6px;border:1px solid #e2e8f0}.pdf-field b{color:#334155;margin-left:4px}
+.pdf-field{background:#f8fafc;padding:6px 10px;border-radius:6px;border:1px solid #e2e8f0}.pdf-field b{color:#334155;margin-inline-end:4px}
 .pdf-block{margin-top:8px;padding:8px 10px;background:#f8fafc;border-right:3px solid #f59e0b;border-radius:4px;font-size:.85rem;white-space:pre-wrap;word-break:break-word}
 .pdf-block strong{display:block;font-size:.78rem;color:#475569;margin-bottom:3px}
 .pdf-footer{margin-top:18px;padding-top:10px;border-top:1px solid #cbd5e1;text-align:center;font-size:.75rem;color:#64748b}
@@ -86,13 +89,16 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 <body>
 <section id="login-screen">
   <div class="login-card">
+    <div class="login-lang-row">
+      <button type="button" id="btn-lang-login" class="btn btn-lang btn-sm">🌐 عربي</button>
+    </div>
     <div class="brand-badge">⚙️</div>
-    <h1>تۆماری ئەندازیاری ئۆتۆمەیشن</h1>
-    <p class="sub">چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان</p>
+    <h1 id="login-title">تۆماری ئەندازیاری ئۆتۆمەیشن</h1>
+    <p class="sub" id="login-sub">چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان</p>
     <div id="login-error" class="alert alert-error hidden"></div>
     <form id="login-form">
-      <div class="form-group"><label for="login-email">ئیمەیڵ</label><input type="email" id="login-email" placeholder="engineer@log.com" required autocomplete="email" dir="ltr"/></div>
-      <div class="form-group"><label for="login-password">وشەی نهێنی</label><input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" dir="ltr"/></div>
+      <div class="form-group"><label id="lbl-login-email" for="login-email">ئیمەیڵ</label><input type="email" id="login-email" placeholder="engineer@log.com" required autocomplete="email" dir="ltr"/></div>
+      <div class="form-group"><label id="lbl-login-pass" for="login-password">وشەی نهێنی</label><input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" dir="ltr"/></div>
       <button type="submit" id="login-btn" class="btn btn-primary btn-full">چوونەژوورەوە</button>
     </form>
   </div>
@@ -101,52 +107,53 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 <div id="app-screen" class="hidden">
   <header>
     <div class="header-inner">
-      <div class="header-title"><div class="header-icon">⚙️</div><div><h2>تۆماری کاری ئۆتۆمەیشن</h2><span id="user-email-display"></span></div></div>
+      <div class="header-title"><div class="header-icon">⚙️</div><div><h2 id="app-title">تۆماری کاری ئۆتۆمەیشن</h2><span id="user-email-display"></span></div></div>
       <div class="header-actions">
-        <button id="btn-open-add" class="btn btn-primary">+ تۆماری نوێ</button>
-        <button id="btn-export-all-pdf" class="btn btn-pdf">📄 PDFـی هەموو کارەکان</button>
-        <button id="btn-logout" class="btn btn-secondary">دەرچوون</button>
+        <button type="button" id="btn-lang-app" class="btn btn-lang">🌐 عربي</button>
+        <button type="button" id="btn-open-add" class="btn btn-primary">+ تۆماری نوێ</button>
+        <button type="button" id="btn-export-all-pdf" class="btn btn-pdf">📄 PDFـی هەموو کارەکان</button>
+        <button type="button" id="btn-logout" class="btn btn-secondary">دەرچوون</button>
       </div>
     </div>
   </header>
   <main>
     <div id="app-alert" class="alert hidden"></div>
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-label">کۆی تۆمارەکان</div><div class="stat-val" id="stat-total">0</div></div>
-      <div class="stat-card"><div class="stat-label">تەواوبوو</div><div class="stat-val" id="stat-done" style="color:var(--green)">0</div></div>
-      <div class="stat-card"><div class="stat-label">لە کاردایە / چاوەڕێی پارچە</div><div class="stat-val" id="stat-active" style="color:var(--accent)">0</div></div>
-      <div class="stat-card"><div class="stat-label">کێشەی هەیە</div><div class="stat-val" id="stat-issue" style="color:var(--red)">0</div></div>
+      <div class="stat-card"><div class="stat-label" id="st-lbl-total">کۆی تۆمارەکان</div><div class="stat-val" id="stat-total">0</div></div>
+      <div class="stat-card"><div class="stat-label" id="st-lbl-done">تەواوبوو</div><div class="stat-val" id="stat-done" style="color:var(--green)">0</div></div>
+      <div class="stat-card"><div class="stat-label" id="st-lbl-active">لە کاردایە / چاوەڕێی پارچە</div><div class="stat-val" id="stat-active" style="color:var(--accent)">0</div></div>
+      <div class="stat-card"><div class="stat-label" id="st-lbl-issue">کێشەی هەیە</div><div class="stat-val" id="stat-issue" style="color:var(--red)">0</div></div>
     </div>
     <div class="toolbar">
       <input type="text" id="search-input" placeholder="گەڕان بەدوای کارگە، ناونیشان، مۆدێلی PLC، کێشە یان چارەسەر..."/>
-      <select id="filter-system"><option value="">هەموو سیستەمەکان</option><option>PLC</option><option>HMI / SCADA</option><option>Inverter / VFD</option><option>تابڵۆی کارەبا</option><option>هەستەوەر و وایەرینگ</option><option>ماتۆڕ و ستارتەر</option><option>چاککردنەوە و سێرڤس</option><option>هی تر</option></select>
-      <select id="filter-status"><option value="">هەموو دۆخەکان</option><option>تەواوبوو</option><option>لە کاردایە</option><option>چاوەڕێی پارچە</option><option>کێشەی هەیە</option></select>
-      <button id="btn-clear-filters" class="btn btn-secondary">پاککردنەوە</button>
+      <select id="filter-system"></select>
+      <select id="filter-status"></select>
+      <button type="button" id="btn-clear-filters" class="btn btn-secondary">پاککردنەوە</button>
     </div>
-    <div id="logs-container" class="logs-grid"><div class="empty-state">بارکردنی زانیارییەکان لە هەورەوە...</div></div>
+    <div id="logs-container" class="logs-grid"><div class="empty-state" id="loading-txt">بارکردنی زانیارییەکان لە هەورەوە...</div></div>
   </main>
 </div>
 
 <div id="log-modal" class="modal-backdrop hidden">
   <div class="modal">
-    <div class="modal-header"><h3 id="modal-title">تۆمارکردنی کاری نوێ</h3><button id="btn-close-modal" class="btn btn-secondary btn-sm">✕</button></div>
+    <div class="modal-header"><h3 id="modal-title">تۆمارکردنی کاری نوێ</h3><button type="button" id="btn-close-modal" class="btn btn-secondary btn-sm">✕</button></div>
     <form id="log-form" class="modal-body">
       <input type="hidden" id="edit-id"/>
       <div class="form-grid-2">
-        <div class="form-group"><label for="f-title">ناونیشانی کار / پڕۆژە *</label><input type="text" id="f-title" placeholder="نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١" required/></div>
-        <div class="form-group"><label for="f-site">ناوی کارگە / شوێن / کڕیار *</label><input type="text" id="f-site" placeholder="نموونە: کارگەی ئاسن - هەولێر" required/></div>
+        <div class="form-group"><label id="lbl-f-title" for="f-title">ناونیشانی کار / پڕۆژە *</label><input type="text" id="f-title" placeholder="نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١" required/></div>
+        <div class="form-group"><label id="lbl-f-site" for="f-site">ناوی کارگە / شوێن / کڕیار *</label><input type="text" id="f-site" placeholder="نموونە: کارگەی ئاسن - هەولێر" required/></div>
       </div>
       <div class="form-grid-2">
-        <div class="form-group"><label for="f-date">بەروار *</label><input type="date" id="f-date" required/></div>
-        <div class="form-group"><label for="f-system">جۆری سیستەم</label><select id="f-system"><option>PLC</option><option>HMI / SCADA</option><option>Inverter / VFD</option><option>تابڵۆی کارەبا</option><option>هەستەوەر و وایەرینگ</option><option>ماتۆڕ و ستارتەر</option><option>چاککردنەوە و سێرڤس</option><option>هی تر</option></select></div>
+        <div class="form-group"><label id="lbl-f-date" for="f-date">بەروار *</label><input type="date" id="f-date" required/></div>
+        <div class="form-group"><label id="lbl-f-system" for="f-system">جۆری سیستەم</label><select id="f-system"></select></div>
       </div>
       <div class="form-grid-2">
-        <div class="form-group"><label for="f-brand">براند و مۆدێلی ئامێر</label><input type="text" id="f-brand" placeholder="نموونە: Siemens S7-1200 / Delta VFD"/></div>
-        <div class="form-group"><label for="f-status">دۆخی کار</label><select id="f-status"><option>تەواوبوو</option><option>لە کاردایە</option><option>چاوەڕێی پارچە</option><option>کێشەی هەیە</option></select></div>
+        <div class="form-group"><label id="lbl-f-brand" for="f-brand">براند و مۆدێلی ئامێر</label><input type="text" id="f-brand" placeholder="نموونە: Siemens S7-1200 / Delta VFD"/></div>
+        <div class="form-group"><label id="lbl-f-status" for="f-status">دۆخی کار</label><select id="f-status"></select></div>
       </div>
-      <div class="form-group"><label for="f-details">وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)</label><textarea id="f-details" placeholder="وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە..."></textarea></div>
-      <div class="form-group"><label for="f-solution">چارەسەر و پارچە گۆڕدراوەکان</label><textarea id="f-solution" placeholder="ئەو کارەی ئەنجام دراوە یان ئەو پارچانەی گۆڕدراون..."></textarea></div>
-      <div class="form-group"><label for="f-notes">تێبینی و کاری داهاتوو</label><input type="text" id="f-notes" placeholder="نموونە: وەرگرتنی باکئەپ لە سەردانی داهاتوودا..."/></div>
+      <div class="form-group"><label id="lbl-f-details" for="f-details">وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)</label><textarea id="f-details" placeholder="وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە..."></textarea></div>
+      <div class="form-group"><label id="lbl-f-solution" for="f-solution">چارەسەر و پارچە گۆڕدراوەکان</label><textarea id="f-solution" placeholder="ئەو کارەی ئەنجام دراوە یان ئەو پارچانەی گۆڕدراون..."></textarea></div>
+      <div class="form-group"><label id="lbl-f-notes" for="f-notes">تێبینی و کاری داهاتوو</label><input type="text" id="f-notes" placeholder="نموونە: وەرگرتنی باکئەپ لە سەردانی داهاتوودا..."/></div>
       <div class="modal-footer" style="padding:14px 0 0;border-top:1px solid var(--border)">
         <button type="button" id="btn-cancel-modal" class="btn btn-secondary">پاشگەزبوونەوە</button>
         <button type="submit" id="btn-save-log" class="btn btn-primary">خەزنکردن لە هەور</button>
@@ -158,11 +165,11 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 <div id="pdf-modal" class="modal-backdrop hidden">
   <div class="modal modal-lg">
     <div class="modal-header">
-      <h3>پێشبینین و داگرتنی فایلی PDF</h3>
+      <h3 id="pdf-modal-title">پێشبینین و داگرتنی فایلی PDF</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button id="btn-download-pdf" class="btn btn-primary btn-sm">⬇️ داگرتنی فایلی PDF</button>
-        <button id="btn-print-pdf" class="btn btn-secondary btn-sm">🖨️ چاپکردن</button>
-        <button id="btn-close-pdf" class="btn btn-secondary btn-sm">✕</button>
+        <button type="button" id="btn-download-pdf" class="btn btn-primary btn-sm">⬇️ داگرتنی فایلی PDF</button>
+        <button type="button" id="btn-print-pdf" class="btn btn-secondary btn-sm">🖨️ چاپکردن</button>
+        <button type="button" id="btn-close-pdf" class="btn btn-secondary btn-sm">✕</button>
       </div>
     </div>
     <div class="modal-body" style="background:#1e293b"><div id="pdf-paper"></div></div>
@@ -177,22 +184,269 @@ import{getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,o
 const app=initializeApp({apiKey:"AIzaSyAfeWmyFrBlrbhe1QXzn6Z2HkyXYGPzIgk",authDomain:"automation-log-51eb0.firebaseapp.com",projectId:"automation-log-51eb0",storageBucket:"automation-log-51eb0.firebasestorage.app",messagingSenderId:"789842627220",appId:"1:789842627220:web:162e73ac105681bd890281",measurementId:"G-PN7LPZ3HME"});
 const auth=getAuth(app),db=getFirestore(app),logsRef=collection(db,"automation_logs");
 const $=id=>document.getElementById(id),FIELDS=["title","site","date","system","brand","status","details","solution","notes"];
-const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting"};
 const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]):"";
 const todayISO=()=>new Date().toISOString().split("T")[0];
-let allLogs=[],unsub=null,pdfName="automation-report.pdf";
+
+const SYSTEMS=["PLC","HMI / SCADA","Inverter / VFD","تابڵۆی کارەبا","هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس","هی تر"];
+const STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی پارچە","کێشەی هەیە"];
+const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting"};
+
+const I18N={
+  ckb:{
+    langBtn:"🌐 عربي",
+    docTitle:"تۆماری کاری ئەندازیاری ئۆتۆمەیشن | Automation Log",
+    loginTitle:"تۆماری ئەندازیاری ئۆتۆمەیشن",
+    loginSub:"چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان",
+    loginEmail:"ئیمەیڵ",
+    loginPass:"وشەی نهێنی",
+    loginBtn:"چوونەژوورەوە",
+    loginWait:"چاوەڕێ بە...",
+    loginErr:"ئیمەیڵ یان وشەی نهێنی هەڵەیە، تکایە دڵنیابەرەوە و دووبارە هەوڵ بدە.",
+    appTitle:"تۆماری کاری ئۆتۆمەیشن",
+    addBtn:"+ تۆماری نوێ",
+    exportAll:"📄 PDFـی هەموو کارەکان",
+    logout:"دەرچوون",
+    stTotal:"کۆی تۆمارەکان",
+    stDone:"تەواوبوو",
+    stActive:"لە کاردایە / چاوەڕێی پارچە",
+    stIssue:"کێشەی هەیە",
+    searchPh:"گەڕان بەدوای کارگە، ناونیشان، مۆدێلی PLC، کێشە یان چارەسەر...",
+    allSystems:"هەموو سیستەمەکان",
+    allStatuses:"هەموو دۆخەکان",
+    clearFilters:"پاککردنەوە",
+    loading:"بارکردنی زانیارییەکان لە هەورەوە...",
+    loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
+    permErr:"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.",
+    connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",
+    emptyAll:"هێشتا هیچ کارێک تۆمار نەکراوە. کلیک لە (+ تۆماری نوێ) بکە بۆ دەستپێکردن.",
+    emptyFilter:"هیچ تۆمارێک لەگەڵ گەڕانەکەت ناگونجێت.",
+    lblSite:"شوێن / کارگە",
+    lblDate:"بەروار",
+    lblSystem:"جۆری سیستەم",
+    lblBrand:"براند و مۆدێل",
+    lblDetails:"وردەکاری و کێشە:",
+    lblSolution:"چارەسەر و پارچە گۆڕدراوەکان:",
+    lblNotes:"تێبینی:",
+    btnPdf:"📄 PDF",
+    btnEdit:"✏️ دەستکاری",
+    btnDel:"🗑️ سڕینەوە",
+    modalAdd:"تۆمارکردنی کاری نوێ",
+    modalEdit:"دەستکاریکردنی تۆمار",
+    fTitle:"ناونیشانی کار / پڕۆژە *",
+    fTitlePh:"نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١",
+    fSite:"ناوی کارگە / شوێن / کڕیار *",
+    fSitePh:"نموونە: کارگەی ئاسن - هەولێر",
+    fDate:"بەروار *",
+    fSystem:"جۆری سیستەم",
+    fBrand:"براند و مۆدێلی ئامێر",
+    fBrandPh:"نموونە: Siemens S7-1200 / Delta VFD",
+    fStatus:"دۆخی کار",
+    fDetails:"وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)",
+    fDetailsPh:"وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە...",
+    fSolution:"چارەسەر و پارچە گۆڕدراوەکان",
+    fSolutionPh:"ئەو کارەی ئەنجام دراوە یان ئەو پارچانەی گۆڕدراون...",
+    fNotes:"تێبینی و کاری داهاتوو",
+    fNotesPh:"نموونە: وەرگرتنی باکئەپ لە سەردانی داهاتوودا...",
+    cancel:"پاشگەزبوونەوە",
+    save:"خەزنکردن لە هەور",
+    saving:"خەزن دەکرێت...",
+    savedNew:"کاری نوێ بە سەرکەوتوویی لە هەور خەزن کرا.",
+    savedEdit:"تۆمارەکە بە سەرکەوتوویی نوێ کرایەوە.",
+    saveErr:"کێشەیەک لە کاتی خەزنکردن ڕوویدا: ",
+    confirmDel:t=>`دڵنیایت دەتەوێت تۆماری "${t}" بسڕیتەوە؟`,
+    deleted:"تۆمارەکە سڕایەوە.",
+    delErr:"نەتوانرا بسڕدرێتەوە: ",
+    noPdfData:"هیچ تۆمارێک نییە بۆ دروستکردنی PDF.",
+    pdfModalTitle:"پێشبینین و داگرتنی فایلی PDF",
+    pdfDownload:"⬇️ داگرتنی فایلی PDF",
+    pdfDownloading:"⏳ خەریکی دروستکردنی PDFـە...",
+    pdfPrint:"🖨️ چاپکردن",
+    pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە.",
+    /* Contract / PDF labels */
+    contractSingle:t=>`عەقد و ڕاپۆرتی کاری تەکنیکی - ${t}`,
+    contractAll:"عەقد و ڕاپۆرتی گشتیی کارەکانی ئەندازیاری ئۆتۆمەیشن",
+    contractSub:"سیستەمی تۆماری کار و عەقدی چاککردنەوە و ئەندازیاریی ئۆتۆمەیشن",
+    pdfDate:"بەرواری دەرچوون:",
+    pdfCount:"ژمارەی تۆمار:",
+    pdfSite:"شوێن / کارگە:",
+    pdfWorkDate:"بەرواری کار:",
+    pdfSystem:"جۆری سیستەم:",
+    pdfBrand:"براند و مۆدێل:",
+    pdfUnspecified:"دیاری نەکراوە",
+    pdfDetails:"وردەکاریی کار و کێشە تەکنیکییەکان:",
+    pdfSolution:"چارەسەر و پارچە گۆڕدراوەکان:",
+    pdfNotes:"تێبینی و مەرجەکانی کاری داهاتوو:",
+    pdfFooter:"دروستکراوە لە ڕێگەی سیستەمی تۆماری ئەندازیاری ئۆتۆمەیشن (Automation Log)",
+    sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"تابڵۆی کارەبا","هەستەوەر و وایەرینگ":"هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر":"ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس":"چاککردنەوە و سێرڤس","هی تر":"هی تر"},
+    stMap:{"تەواوبوو":"تەواوبوو","لە کاردایە":"لە کاردایە","چاوەڕێی پارچە":"چاوەڕێی پارچە","کێشەی هەیە":"کێشەی هەیە"}
+  },
+  ar:{
+    langBtn:"🌐 کوردی",
+    docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",
+    loginTitle:"سجل مهندس الأتمتة",
+    loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",
+    loginEmail:"البريد الإلكتروني",
+    loginPass:"كلمة المرور",
+    loginBtn:"تسجيل الدخول",
+    loginWait:"يرجى الانتظار...",
+    loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
+    appTitle:"سجل أعمال الأتمتة",
+    addBtn:"+ سجل جديد",
+    exportAll:"📄 PDF لجميع الأعمال",
+    logout:"تسجيل الخروج",
+    stTotal:"إجمالي السجلات",
+    stDone:"مكتمل",
+    stActive:"قيد التنفيذ / بانتظار قطعة",
+    stIssue:"يوجد عطل",
+    searchPh:"بحث عن مصنع، عنوان، موديل PLC، عطل أو حل...",
+    allSystems:"جميع الأنظمة",
+    allStatuses:"جميع الحالات",
+    clearFilters:"مسح",
+    loading:"جاري تحميل البيانات من السحابة...",
+    loadErr:"تعذر جلب البيانات.",
+    permErr:"مشكلة في صلاحيات قاعدة البيانات (Rules): يرجى التأكد في Firebase ضمن Firestore > Rules من وجود allow read, write: if request.auth != null;.",
+    connErr:"حدث خطأ في الاتصال بقاعدة البيانات: ",
+    emptyAll:"لم يتم تسجيل أي عمل بعد. اضغط على (+ سجل جديد) للبدء.",
+    emptyFilter:"لا توجد سجلات مطابقة لبحثك.",
+    lblSite:"الموقع / المصنع",
+    lblDate:"التاريخ",
+    lblSystem:"نوع النظام",
+    lblBrand:"الماركة والموديل",
+    lblDetails:"التفاصيل والأعطال:",
+    lblSolution:"الحل والقطع المستبدلة:",
+    lblNotes:"ملاحظات:",
+    btnPdf:"📄 PDF",
+    btnEdit:"✏️ تعديل",
+    btnDel:"🗑️ حذف",
+    modalAdd:"تسجيل عمل جديد",
+    modalEdit:"تعديل السجل",
+    fTitle:"عنوان العمل / المشروع *",
+    fTitlePh:"مثال: برمجة PLC للقاعة ١",
+    fSite:"اسم المصنع / الموقع / العميل *",
+    fSitePh:"مثال: معمل الحديد - أربيل",
+    fDate:"التاريخ *",
+    fSystem:"نوع النظام",
+    fBrand:"الماركة وموديل الجهاز",
+    fBrandPh:"مثال: Siemens S7-1200 / Delta VFD",
+    fStatus:"حالة العمل",
+    fDetails:"تفاصيل العمل والأعطال الفنية (I/O، IP، رمز الخطأ...)",
+    fDetailsPh:"اكتب التفاصيل الفنية، عنوان IP، أو نوع العطل هنا...",
+    fSolution:"الحل والقطع المستبدلة",
+    fSolutionPh:"العمل الذي تم إنجازه أو القطع التي تم استبدالها...",
+    fNotes:"ملاحظات وأعمال مستقبلية",
+    fNotesPh:"مثال: أخذ نسخة احتياطية في الزيارة القادمة...",
+    cancel:"إلغاء",
+    save:"حفظ في السحابة",
+    saving:"جاري الحفظ...",
+    savedNew:"تم حفظ العمل الجديد بنجاح في السحابة.",
+    savedEdit:"تم تحديث السجل بنجاح.",
+    saveErr:"حدث خطأ أثناء الحفظ: ",
+    confirmDel:t=>`هل أنت متأكد من حذف السجل "${t}"؟`,
+    deleted:"تم حذف السجل.",
+    delErr:"تعذر الحذف: ",
+    noPdfData:"لا توجد سجلات لإنشاء ملف PDF.",
+    pdfModalTitle:"معاينة وتحميل ملف PDF",
+    pdfDownload:"⬇️ تحميل ملف PDF",
+    pdfDownloading:"⏳ جاري إنشاء ملف PDF...",
+    pdfPrint:"🖨️ طباعة",
+    pdfFallback:"إذا لم يعمل التحميل المباشر في هذا المتصفح، اضغط على زر (طباعة) واختر Save as PDF.",
+    /* Contract / PDF labels in Arabic */
+    contractSingle:t=>`عقد وتقرير العمل الفني - ${t}`,
+    contractAll:"عقد وتقرير عام لأعمال مهندس الأتمتة",
+    contractSub:"نظام توثيق الأعمال وعقد الصيانة والهندسة الصناعية (الأتمتة)",
+    pdfDate:"تاريخ الإصدار:",
+    pdfCount:"عدد السجلات:",
+    pdfSite:"الموقع / المصنع:",
+    pdfWorkDate:"تاريخ العمل:",
+    pdfSystem:"نوع النظام:",
+    pdfBrand:"الماركة والموديل:",
+    pdfUnspecified:"غير محدد",
+    pdfDetails:"تفاصيل العمل والأعطال الفنية:",
+    pdfSolution:"الحل والقطع المستبدلة:",
+    pdfNotes:"ملاحظات وشروط العمل القادم:",
+    pdfFooter:"تم الإنشاء عبر نظام سجل مهندس الأتمتة (Automation Log)",
+    sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"لوحة كهرباء","هەستەوەر و وایەرینگ":"حساسات وتمديدات","ماتۆڕ و ستارتەر":"محرك وستارتر","چاککردنەوە و سێرڤس":"صيانة وخدمة","هی تر":"أخرى"},
+    stMap:{"تەواوبوو":"مكتمل","لە کاردایە":"قيد التنفيذ","چاوەڕێی پارچە":"بانتظار قطعة","کێشەی هەیە":"يوجد عطل"}
+  }
+};
+
+let lang=localStorage.getItem("app_lang")==="ar"?"ar":"ckb";
+const t=()=>I18N[lang];
+const trSys=v=>t().sysMap[v]||v||"";
+const trSt=v=>t().stMap[v]||v||"";
+
+let allLogs=[],unsub=null,pdfState=null;
 
 function showAlert(msg,type="success"){
   const el=$("app-alert");el.textContent=msg;el.className=`alert alert-${type}`;
   if(type==="success")setTimeout(()=>el.classList.add("hidden"),3500);
 }
 
+function populateSelects(){
+  const prevSys=$("filter-system").value,prevSt=$("filter-status").value,prevFSys=$("f-system").value,prevFSt=$("f-status").value;
+  $("filter-system").innerHTML=`<option value="">${esc(t().allSystems)}</option>`+SYSTEMS.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("");
+  $("filter-status").innerHTML=`<option value="">${esc(t().allStatuses)}</option>`+STATUSES.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
+  $("f-system").innerHTML=SYSTEMS.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("");
+  $("f-status").innerHTML=STATUSES.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
+  $("filter-system").value=prevSys;$("filter-status").value=prevSt;
+  $("f-system").value=prevFSys||"PLC";$("f-status").value=prevFSt||"تەواوبوو";
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir="rtl";
+  document.title=t().docTitle;
+  const d=t();
+  $("btn-lang-login").textContent=d.langBtn;
+  $("btn-lang-app").textContent=d.langBtn;
+  $("login-title").textContent=d.loginTitle;
+  $("login-sub").textContent=d.loginSub;
+  $("lbl-login-email").textContent=d.loginEmail;
+  $("lbl-login-pass").textContent=d.loginPass;
+  $("login-btn").textContent=d.loginBtn;
+  $("app-title").textContent=d.appTitle;
+  $("btn-open-add").textContent=d.addBtn;
+  $("btn-export-all-pdf").textContent=d.exportAll;
+  $("btn-logout").textContent=d.logout;
+  $("st-lbl-total").textContent=d.stTotal;
+  $("st-lbl-done").textContent=d.stDone;
+  $("st-lbl-active").textContent=d.stActive;
+  $("st-lbl-issue").textContent=d.stIssue;
+  $("search-input").placeholder=d.searchPh;
+  $("btn-clear-filters").textContent=d.clearFilters;
+  $("lbl-f-title").textContent=d.fTitle;$("f-title").placeholder=d.fTitlePh;
+  $("lbl-f-site").textContent=d.fSite;$("f-site").placeholder=d.fSitePh;
+  $("lbl-f-date").textContent=d.fDate;
+  $("lbl-f-system").textContent=d.fSystem;
+  $("lbl-f-brand").textContent=d.fBrand;$("f-brand").placeholder=d.fBrandPh;
+  $("lbl-f-status").textContent=d.fStatus;
+  $("lbl-f-details").textContent=d.fDetails;$("f-details").placeholder=d.fDetailsPh;
+  $("lbl-f-solution").textContent=d.fSolution;$("f-solution").placeholder=d.fSolutionPh;
+  $("lbl-f-notes").textContent=d.fNotes;$("f-notes").placeholder=d.fNotesPh;
+  $("btn-cancel-modal").textContent=d.cancel;
+  $("btn-save-log").textContent=d.save;
+  $("pdf-modal-title").textContent=d.pdfModalTitle;
+  $("btn-download-pdf").textContent=d.pdfDownload;
+  $("btn-print-pdf").textContent=d.pdfPrint;
+  populateSelects();
+  renderLogs();
+  if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
+}
+
+function toggleLang(){
+  lang=lang==="ckb"?"ar":"ckb";
+  localStorage.setItem("app_lang",lang);
+  applyLang();
+}
+$("btn-lang-login").onclick=toggleLang;
+$("btn-lang-app").onclick=toggleLang;
+
 $("login-form").addEventListener("submit",async e=>{
   e.preventDefault();$("login-error").classList.add("hidden");
-  const btn=$("login-btn");btn.disabled=true;btn.textContent="چاوەڕێ بە...";
+  const btn=$("login-btn");btn.disabled=true;btn.textContent=t().loginWait;
   try{await signInWithEmailAndPassword(auth,$("login-email").value.trim(),$("login-password").value);}
-  catch{$("login-error").textContent="ئیمەیڵ یان وشەی نهێنی هەڵەیە، تکایە دڵنیابەرەوە و دووبارە هەوڵ بدە.";$("login-error").classList.remove("hidden");}
-  finally{btn.disabled=false;btn.textContent="چوونەژوورەوە";}
+  catch{$("login-error").textContent=t().loginErr;$("login-error").classList.remove("hidden");}
+  finally{btn.disabled=false;btn.textContent=t().loginBtn;}
 });
 
 $("btn-logout").onclick=()=>signOut(auth);
@@ -210,8 +464,8 @@ onAuthStateChanged(auth,user=>{
       renderLogs();
     },err=>{
       console.error(err);
-      showAlert(err.code==="permission-denied"?"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.":"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: "+err.message,"error");
-      $("logs-container").innerHTML=`<div class="empty-state">نەتوانرا زانیارییەکان بهێنرێن.</div>`;
+      showAlert(err.code==="permission-denied"?t().permErr:t().connErr+err.message,"error");
+      $("logs-container").innerHTML=`<div class="empty-state">${esc(t().loadErr)}</div>`;
     });
   }else{
     if(unsub){unsub();unsub=null;}allLogs=[];
@@ -225,15 +479,15 @@ const getFiltered=()=>{
 };
 
 function renderLogs(){
-  const list=getFiltered();
-  if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${allLogs.length?"هیچ تۆمارێک لەگەڵ گەڕانەکەت ناگونجێت.":"هێشتا هیچ کارێک تۆمار نەکراوە. کلیک لە (+ تۆماری نوێ) بکە بۆ دەستپێکردن."}</div>`;return;}
+  const list=getFiltered(),d=t();
+  if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(allLogs.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
   $("logs-container").innerHTML=list.map(l=>`<article class="log-card" data-id="${esc(l.id)}">
-    <div class="log-top"><div class="log-title">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-issue"}">${esc(l.status)}</span></div>
-    <div class="log-meta"><span class="meta-pill">📍 ${esc(l.site)}</span><span class="meta-pill">📅 ${esc(l.date)}</span><span class="meta-pill">⚡ ${esc(l.system)}</span>${l.brand?`<span class="meta-pill">🔧 ${esc(l.brand)}</span>`:""}</div>
-    ${l.details?`<div class="log-section"><strong>وردەکاری و کێشە:</strong>${esc(l.details)}</div>`:""}
-    ${l.solution?`<div class="log-section" style="border-right-color:var(--green)"><strong style="color:var(--green)">چارەسەر و پارچە گۆڕدراوەکان:</strong>${esc(l.solution)}</div>`:""}
-    ${l.notes?`<div class="log-section" style="border-right-color:var(--cyan)"><strong style="color:var(--cyan)">تێبینی:</strong>${esc(l.notes)}</div>`:""}
-    <div class="log-actions"><button class="btn btn-pdf btn-sm action-pdf">📄 PDF</button><button class="btn btn-secondary btn-sm action-edit">✏️ دەستکاری</button><button class="btn btn-danger btn-sm action-delete">🗑️ سڕینەوە</button></div>
+    <div class="log-top"><div class="log-title">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-issue"}">${esc(trSt(l.status))}</span></div>
+    <div class="log-meta"><span class="meta-pill">📍 ${esc(l.site)}</span><span class="meta-pill">📅 ${esc(l.date)}</span><span class="meta-pill">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill">🔧 ${esc(l.brand)}</span>`:""}</div>
+    ${l.details?`<div class="log-section"><strong>${esc(d.lblDetails)}</strong>${esc(l.details)}</div>`:""}
+    ${l.solution?`<div class="log-section" style="border-right-color:var(--green)"><strong style="color:var(--green)">${esc(d.lblSolution)}</strong>${esc(l.solution)}</div>`:""}
+    ${l.notes?`<div class="log-section" style="border-right-color:var(--cyan)"><strong style="color:var(--cyan)">${esc(d.lblNotes)}</strong>${esc(l.notes)}</div>`:""}
+    <div class="log-actions"><button type="button" class="btn btn-pdf btn-sm action-pdf">${esc(d.btnPdf)}</button><button type="button" class="btn btn-secondary btn-sm action-edit">${esc(d.btnEdit)}</button><button type="button" class="btn btn-danger btn-sm action-delete">${esc(d.btnDel)}</button></div>
   </article>`).join("");
 }
 
@@ -241,62 +495,73 @@ $("search-input").oninput=$("filter-system").onchange=$("filter-status").onchang
 $("btn-clear-filters").onclick=()=>{$("search-input").value=$("filter-system").value=$("filter-status").value="";renderLogs();};
 
 function openModal(l=null){
-  $("modal-title").textContent=l?"دەستکاریکردنی تۆمار":"تۆمارکردنی کاری نوێ";
+  $("modal-title").textContent=l?t().modalEdit:t().modalAdd;
   $("edit-id").value=l?l.id:"";
   if(l){const def={date:todayISO(),system:"PLC",status:"تەواوبوو"};FIELDS.forEach(f=>$("f-"+f).value=l[f]||def[f]||"");}
-  else{$("log-form").reset();$("f-date").value=todayISO();}
+  else{$("log-form").reset();$("f-date").value=todayISO();$("f-system").value="PLC";$("f-status").value="تەواوبوو";}
   $("log-modal").classList.remove("hidden");
 }
 const closeModal=()=>$("log-modal").classList.add("hidden");
 $("btn-open-add").onclick=()=>openModal();$("btn-close-modal").onclick=$("btn-cancel-modal").onclick=closeModal;
 
 $("log-form").addEventListener("submit",async e=>{
-  e.preventDefault();const btn=$("btn-save-log");btn.disabled=true;btn.textContent="خەزن دەکرێت...";
+  e.preventDefault();const btn=$("btn-save-log");btn.disabled=true;btn.textContent=t().saving;
   const payload={updatedAt:Date.now()};FIELDS.forEach(f=>payload[f]=$("f-"+f).value.trim());
   const id=$("edit-id").value;
   try{
-    if(id){await updateDoc(doc(db,"automation_logs",id),payload);showAlert("تۆمارەکە بە سەرکەوتوویی نوێ کرایەوە.");}
-    else{payload.createdAt=Date.now();await addDoc(logsRef,payload);showAlert("کاری نوێ بە سەرکەوتوویی لە هەور خەزن کرا.");}
+    if(id){await updateDoc(doc(db,"automation_logs",id),payload);showAlert(t().savedEdit);}
+    else{payload.createdAt=Date.now();await addDoc(logsRef,payload);showAlert(t().savedNew);}
     closeModal();
-  }catch(err){console.error(err);showAlert("کێشەیەک لە کاتی خەزنکردن ڕوویدا: "+err.message,"error");}
-  finally{btn.disabled=false;btn.textContent="خەزنکردن لە هەور";}
+  }catch(err){console.error(err);showAlert(t().saveErr+err.message,"error");}
+  finally{btn.disabled=false;btn.textContent=t().save;}
 });
 
 $("logs-container").addEventListener("click",async e=>{
   const card=e.target.closest(".log-card"),l=card&&allLogs.find(x=>x.id===card.dataset.id);if(!l)return;
   if(e.target.closest(".action-edit"))openModal(l);
-  else if(e.target.closest(".action-delete")&&confirm(`دڵنیایت دەتەوێت تۆماری "${l.title}" بسڕیتەوە؟`)){
-    try{await deleteDoc(doc(db,"automation_logs",l.id));showAlert("تۆمارەکە سڕایەوە.");}
-    catch(err){showAlert("نەتوانرا بسڕدرێتەوە: "+err.message,"error");}
-  }else if(e.target.closest(".action-pdf"))openPdf([l],`ڕاپۆرتی تەکنیکی - ${l.title}`,`report-${l.date||"job"}.pdf`);
+  else if(e.target.closest(".action-delete")&&confirm(t().confirmDel(l.title))){
+    try{await deleteDoc(doc(db,"automation_logs",l.id));showAlert(t().deleted);}
+    catch(err){showAlert(t().delErr+err.message,"error");}
+  }else if(e.target.closest(".action-pdf"))openPdf([l],"single");
 });
 
 $("btn-export-all-pdf").onclick=()=>{
-  const list=getFiltered();if(!list.length)return showAlert("هیچ تۆمارێک نییە بۆ دروستکردنی PDF.","error");
-  openPdf(list,"ڕاپۆرتی گشتیی کارەکانی ئەندازیاری ئۆتۆمەیشن",`automation-log-${todayISO()}.pdf`);
+  const list=getFiltered();if(!list.length)return showAlert(t().noPdfData,"error");
+  openPdf(list,"all");
 };
 
-function openPdf(list,title,name){
-  pdfName=name;
-  $("pdf-paper").innerHTML=`<div class="pdf-header"><div><h1>${esc(title)}</h1><p>سیستەمی تۆماری کار و چاککردنەوەی ئۆتۆمەیشن</p></div><div style="text-align:left;font-size:.8rem;color:#475569"><div><strong>بەرواری دەرچوون:</strong> ${new Date().toLocaleDateString("en-GB")}</div><div><strong>ژمارەی تۆمار:</strong> ${list.length}</div></div></div>
+function renderPdfContent(){
+  if(!pdfState)return;
+  const d=t(),{list,mode}=pdfState;
+  const title=mode==="single"?d.contractSingle(list[0]?.title||""):d.contractAll;
+  $("pdf-paper").innerHTML=`<div class="pdf-header"><div><h1>${esc(title)}</h1><p>${esc(d.contractSub)}</p></div><div style="text-align:left;font-size:.8rem;color:#475569"><div><strong>${esc(d.pdfDate)}</strong> ${new Date().toLocaleDateString("en-GB")}</div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>
   ${list.map((l,i)=>`<div class="pdf-entry">
-    <div class="pdf-entry-head"><div class="pdf-entry-title">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(l.status)}</span></div>
-    <div class="pdf-grid"><div class="pdf-field"><b>شوێن / کارگە:</b> ${esc(l.site)}</div><div class="pdf-field"><b>بەروار:</b> ${esc(l.date)}</div><div class="pdf-field"><b>جۆری سیستەم:</b> ${esc(l.system)}</div><div class="pdf-field"><b>براند و مۆدێل:</b> ${esc(l.brand||"دیاری نەکراوە")}</div></div>
-    ${l.details?`<div class="pdf-block"><strong>وردەکاری و کێشە تەکنیکییەکان:</strong>${esc(l.details)}</div>`:""}
-    ${l.solution?`<div class="pdf-block" style="border-right-color:#10b981"><strong>چارەسەر و پارچە گۆڕدراوەکان:</strong>${esc(l.solution)}</div>`:""}
-    ${l.notes?`<div class="pdf-block" style="border-right-color:#06b6d4"><strong>تێبینی و کاری داهاتوو:</strong>${esc(l.notes)}</div>`:""}
-  </div>`).join("")}<div class="pdf-footer">دروستکراوە لە ڕێگەی ئەپی تۆماری ئەندازیاری ئۆتۆمەیشن (Automation Log)</div>`;
+    <div class="pdf-entry-head"><div class="pdf-entry-title">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status))}</span></div>
+    <div class="pdf-grid"><div class="pdf-field"><b>${esc(d.pdfSite)}</b> ${esc(l.site)}</div><div class="pdf-field"><b>${esc(d.pdfWorkDate)}</b> ${esc(l.date)}</div><div class="pdf-field"><b>${esc(d.pdfSystem)}</b> ${esc(trSys(l.system))}</div><div class="pdf-field"><b>${esc(d.pdfBrand)}</b> ${esc(l.brand||d.pdfUnspecified)}</div></div>
+    ${l.details?`<div class="pdf-block"><strong>${esc(d.pdfDetails)}</strong>${esc(l.details)}</div>`:""}
+    ${l.solution?`<div class="pdf-block" style="border-right-color:#10b981"><strong>${esc(d.pdfSolution)}</strong>${esc(l.solution)}</div>`:""}
+    ${l.notes?`<div class="pdf-block" style="border-right-color:#06b6d4"><strong>${esc(d.pdfNotes)}</strong>${esc(l.notes)}</div>`:""}
+  </div>`).join("")}<div class="pdf-footer">${esc(d.pdfFooter)}</div>`;
+}
+
+function openPdf(list,mode){
+  pdfState={list,mode};
+  renderPdfContent();
   $("pdf-modal").classList.remove("hidden");
 }
 
 $("btn-close-pdf").onclick=()=>$("pdf-modal").classList.add("hidden");
 $("btn-print-pdf").onclick=()=>window.print();
 $("btn-download-pdf").onclick=async()=>{
-  const btn=$("btn-download-pdf");btn.disabled=true;btn.textContent="⏳ خەریکی دروستکردنی PDFـە...";
-  try{await html2pdf().set({margin:[10,10,10,10],filename:pdfName,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from($("pdf-paper")).save();}
-  catch{alert("ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە.");}
-  finally{btn.disabled=false;btn.textContent="⬇️ داگرتنی فایلی PDF";}
+  const btn=$("btn-download-pdf");btn.disabled=true;btn.textContent=t().pdfDownloading;
+  const suffix=lang==="ar"?"-ar":"-ckb";
+  const fileName=pdfState?.mode==="single"?`contract-${pdfState.list[0]?.date||"job"}${suffix}.pdf`:`automation-contract-${todayISO()}${suffix}.pdf`;
+  try{await html2pdf().set({margin:[10,10,10,10],filename:fileName,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}}).from($("pdf-paper")).save();}
+  catch{alert(t().pdfFallback);}
+  finally{btn.disabled=false;btn.textContent=t().pdfDownload;}
 };
+
+applyLang();
 </script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script>
 </body>
