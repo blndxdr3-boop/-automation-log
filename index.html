@@ -30,6 +30,8 @@
   --header-bg:rgba(11,15,23,.92);
   --card-hover:#3b4d6b;
   --section-bg:rgba(255,255,255,.03);
+  --skeleton-base:rgba(255,255,255,.04);
+  --skeleton-shine:rgba(255,255,255,.11);
   --pdf-backdrop:#1e293b;
   --radius:14px;
 }
@@ -50,29 +52,67 @@ body.light-mode{
   --header-bg:rgba(255,255,255,.94);
   --card-hover:#94a3b8;
   --section-bg:rgba(15,23,42,.03);
+  --skeleton-base:rgba(15,23,42,.05);
+  --skeleton-shine:rgba(15,23,42,.12);
   --pdf-backdrop:#e2e8f0;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',system-ui,sans-serif}
-body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background-color .2s,color .2s}
+body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background-color .25s ease,color .25s ease}
 .hidden{display:none!important}
 .auto-dir{unicode-bidi:plaintext;text-align:start}
-#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,rgba(245,158,11,.12),transparent 45%),radial-gradient(circle at bottom left,rgba(6,182,212,.1),transparent 45%),var(--bg)}
-.login-card{position:relative;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+
+/* Keyframes */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes modalPop{
+  from{opacity:0;transform:translateY(12px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes backdropIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes shimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+@keyframes pulseSoft{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+
+.spinner{
+  width:15px;height:15px;border-radius:50%;
+  border:2px solid currentColor;border-top-color:transparent;
+  animation:spin .7s linear infinite;display:inline-block;flex-shrink:0
+}
+
+/* Login */
+#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,rgba(245,158,11,.12),transparent 45%),radial-gradient(circle at bottom left,rgba(6,182,212,.1),transparent 45%),var(--bg);transition:background .25s ease}
+.login-card{position:relative;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.22);animation:modalPop .26s cubic-bezier(.22,1,.36,1)}
 .login-top-row{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
-.brand-badge{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ea580c);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(245,158,11,.25)}
+.brand-badge{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ea580c);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(245,158,11,.25);animation:pulseSoft 3.5s ease-in-out infinite}
 .login-card h1{text-align:center;font-size:1.35rem;margin-bottom:6px}
 .login-card p.sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:24px}
+
 label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:500}
-input,select,textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:10px;font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s,background-color .2s}
+input,select,textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:10px;font-size:.95rem;outline:none;transition:border-color .2s ease,box-shadow .2s ease,background-color .25s ease}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,158,11,.15)}
 textarea{resize:vertical;min-height:90px}
 .form-group{margin-bottom:14px}
-.custom-box{background:rgba(245,158,11,.07);border:1px dashed rgba(245,158,11,.45);border-radius:10px;padding:10px 12px;margin-top:8px}
+.custom-box{background:rgba(245,158,11,.07);border:1px dashed rgba(245,158,11,.45);border-radius:10px;padding:10px 12px;margin-top:8px;animation:fadeUp .2s ease}
 .check-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.82rem;color:var(--text);cursor:pointer}
 .check-row input[type="checkbox"]{width:auto;margin:0;cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.btn-primary{background:var(--accent);color:#0b0f17}.btn-primary:hover:not(:disabled){background:var(--accent-hover)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:transform .15s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;white-space:nowrap}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#0b0f17}.btn-primary:hover:not(:disabled){background:var(--accent-hover);box-shadow:0 6px 18px rgba(245,158,11,.22)}
 .btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover:not(:disabled){border-color:var(--muted)}
 .btn-theme{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}.btn-theme:hover:not(:disabled){border-color:var(--accent)}
 .btn-lang{background:rgba(59,130,246,.16);color:#60a5fa;border:1px solid rgba(59,130,246,.35)}.btn-lang:hover:not(:disabled){background:rgba(59,130,246,.28)}
@@ -84,29 +124,43 @@ body.light-mode .btn-share{color:#047857;background:rgba(5,150,105,.12);border-c
 .btn-danger{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.3)}.btn-danger:hover:not(:disabled){background:rgba(239,68,68,.28)}
 body.light-mode .btn-danger{color:#b91c1c;background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.3)}
 .btn-sm{padding:6px 11px;font-size:.82rem;border-radius:8px}.btn-full{width:100%}
-.alert{padding:12px 14px;border-radius:10px;font-size:.88rem;margin-bottom:16px}
+
+.alert{padding:12px 14px;border-radius:10px;font-size:.88rem;margin-bottom:16px;animation:fadeUp .2s ease}
 .alert-error{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
 .alert-success{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);color:#6ee7b7}
 body.light-mode .alert-error{color:#991b1b;background:rgba(220,38,38,.1)}
 body.light-mode .alert-success{color:#065f46;background:rgba(5,150,105,.12)}
 
-/* Top Minimal Header matching reference layout */
-header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 14px}
+/* Top Minimal Header */
+header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 14px;transition:background-color .25s ease,border-color .25s ease}
 .top-bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.top-logo-wrap{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ea580c);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.top-logo-wrap{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ea580c);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:transform .2s ease}
+.top-logo-wrap:hover{transform:scale(1.05)}
 .top-logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.top-center-pill{flex:1;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 16px;text-align:center;font-size:.96rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}
+.top-center-pill{flex:1;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 16px;text-align:center;font-size:.96rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .25s ease,border-color .25s ease}
 .top-left-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.icon-circle-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:700;cursor:pointer;border:1px solid var(--border);transition:transform .15s,background-color .2s,border-color .2s}
-.icon-circle-btn:active{transform:scale(.95)}
+.icon-circle-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:700;cursor:pointer;border:1px solid var(--border);transition:transform .16s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.icon-circle-btn:hover{transform:translateY(-1px)}
+.icon-circle-btn:active{transform:scale(.93)}
 .btn-plus-circle{background:var(--accent);color:#0b0f17;border-color:transparent;box-shadow:0 4px 14px rgba(245,158,11,.28)}
-.btn-plus-circle:hover{background:var(--accent-hover)}
+.btn-plus-circle:hover{background:var(--accent-hover);box-shadow:0 6px 18px rgba(245,158,11,.36)}
 .btn-menu-circle{background:var(--surface-2);color:var(--text)}
 .btn-menu-circle:hover{border-color:var(--accent)}
 
-/* Drawer / Side Menu */
-.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:60;display:flex;justify-content:flex-start}
-.drawer-panel{width:100%;max-width:320px;height:100%;background:var(--surface);border-left:1px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;box-shadow:12px 0 40px rgba(0,0,0,.4)}
+/* Animated Drawer / Side Menu */
+.drawer-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);
+  z-index:60;display:flex;justify-content:flex-start;
+  opacity:0;pointer-events:none;transition:opacity .24s ease
+}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer-panel{
+  width:100%;max-width:320px;height:100%;background:var(--surface);
+  border-left:1px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:14px;
+  overflow-y:auto;box-shadow:12px 0 40px rgba(0,0,0,.4);
+  transform:translateX(-100%);transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .25s ease
+}
+.drawer-backdrop.open .drawer-panel{transform:translateX(0)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border)}
 .drawer-brand{display:flex;align-items:center;gap:10px}
 .drawer-brand-title{font-size:.95rem;font-weight:700}
@@ -119,11 +173,14 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 
 main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
-.stat-card,.toolbar,.log-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
-.stat-card{padding:14px 16px}.stat-label{font-size:.78rem;color:var(--muted);margin-bottom:4px}.stat-val{font-size:1.45rem;font-weight:800}
+.stat-card,.toolbar,.log-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:transform .18s ease,border-color .2s ease,background-color .25s ease,box-shadow .2s ease}
+.stat-card{padding:14px 16px}.stat-card:hover{transform:translateY(-2px);border-color:var(--card-hover)}
+.stat-label{font-size:.78rem;color:var(--muted);margin-bottom:4px}.stat-val{font-size:1.45rem;font-weight:800}
 .toolbar{padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:20px;align-items:center}
+
 .logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.log-card{padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .2s,background-color .2s}.log-card:hover{border-color:var(--card-hover)}
+.log-card{padding:16px;display:flex;flex-direction:column;gap:10px;animation:fadeUp .26s cubic-bezier(.22,1,.36,1) both}
+.log-card:hover{border-color:var(--card-hover);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
 .log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.log-title{font-size:1.02rem;font-weight:700;color:var(--text)}
 .badge{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
 .status-done{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35)}
@@ -137,18 +194,33 @@ body.light-mode .status-waiting{color:#b45309;background:rgba(217,119,6,.14)}
 body.light-mode .status-payment{color:#6b21a8;background:rgba(147,51,234,.12)}
 body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
 .log-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem;color:var(--muted)}
-.meta-pill{background:var(--surface-2);color:var(--text);padding:4px 10px;border-radius:7px;border:1px solid var(--border);font-weight:500}
-.log-section{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--border);padding:9px 12px;border-radius:8px;font-size:.88rem;color:var(--text);white-space:pre-wrap;word-break:break-word;opacity:1}
+.meta-pill{background:var(--surface-2);color:var(--text);padding:4px 10px;border-radius:7px;border:1px solid var(--border);font-weight:500;transition:background-color .25s ease,border-color .25s ease}
+.log-section{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--border);padding:9px 12px;border-radius:8px;font-size:.88rem;color:var(--text);white-space:pre-wrap;word-break:break-word;opacity:1;transition:background-color .25s ease,border-color .25s ease}
 .log-section strong{display:block;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:3px}
 .log-actions{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
-.empty-state{grid-column:1/-1;text-align:center;padding:50px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted)}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
-.modal{width:100%;max-width:700px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}.modal-lg{max-width:880px}
+.empty-state{grid-column:1/-1;text-align:center;padding:44px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted);animation:fadeUp .24s ease}
+
+/* Skeleton Loader */
+.skeleton-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px}
+.skel-line{
+  height:14px;border-radius:8px;
+  background:linear-gradient(90deg,var(--skeleton-base) 25%,var(--skeleton-shine) 50%,var(--skeleton-base) 75%);
+  background-size:200% 100%;animation:shimmer 1.35s ease-in-out infinite
+}
+.skel-title{height:18px;width:62%}
+.skel-row{display:flex;gap:8px}
+.skel-pill{height:24px;width:82px;border-radius:7px}
+.skel-block{height:54px;width:100%;border-radius:8px}
+
+/* Modals */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto;animation:backdropIn .2s ease}
+.modal{width:100%;max-width:700px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:modalPop .24s cubic-bezier(.22,1,.36,1)}.modal-lg{max-width:880px}
 .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .modal-body{padding:18px 20px;overflow-y:auto}
 .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#pdf-paper{background:#fff;color:#111827;padding:28px;border-radius:8px;direction:rtl;font-family:'Vazirmatn',sans-serif}
+
+#pdf-paper{background:#fff;color:#111827;padding:28px;border-radius:8px;direction:rtl;font-family:'Vazirmatn',sans-serif;animation:fadeUp .22s ease}
 .pdf-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1e293b;padding-bottom:14px;margin-bottom:18px;gap:12px}
 .pdf-header h1{font-size:1.22rem;color:#0f172a;margin-bottom:4px}.pdf-header p{font-size:.82rem;color:#475569}
 .pdf-entry{border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:14px;page-break-inside:avoid}
@@ -162,16 +234,20 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
 .pdf-sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;padding-top:12px;border-top:1px dashed #cbd5e1;font-size:.82rem;color:#334155}
 .pdf-sign-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;min-height:64px}
 .pdf-footer{margin-top:16px;padding-top:10px;border-top:1px solid #cbd5e1;text-align:center;font-size:.75rem;color:#64748b}
+
 @media(max-width:960px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}.toolbar,.form-grid-2,.pdf-grid,.pdf-sign-grid{grid-template-columns:1fr}#pdf-paper{padding:16px}.top-center-pill{font-size:.86rem;padding:6px 10px}}
 @media print{body *{visibility:hidden}#pdf-paper,#pdf-paper *{visibility:visible}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
 <section id="login-screen">
   <div class="login-card">
     <div class="login-top-row">
-      <button type="button" id="btn-theme-login" class="btn btn-theme btn-sm">☀️ ڕۆژ</button>
+      <button type="button" id="btn-theme-login" class="btn btn-theme btn-sm">☀️ دۆخی ڕۆژ</button>
       <button type="button" id="btn-lang-login" class="btn btn-lang btn-sm">🌐 عربي</button>
     </div>
     <div class="brand-badge">⚙️</div>
@@ -221,7 +297,7 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
 
       <div class="drawer-actions">
         <button type="button" id="btn-lang-app" class="btn btn-lang drawer-btn">🌐 عربي</button>
-        <button type="button" id="btn-theme-app" class="btn btn-theme drawer-btn">☀️ ڕۆژ</button>
+        <button type="button" id="btn-theme-app" class="btn btn-theme drawer-btn">☀️ دۆخی ڕۆژ</button>
         <button type="button" id="btn-export-all-pdf" class="btn btn-pdf drawer-btn">📄 PDFـی هەموو کارەکان</button>
       </div>
 
@@ -246,7 +322,7 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
       <select id="filter-status"></select>
       <button type="button" id="btn-clear-filters" class="btn btn-secondary">پاککردنەوە</button>
     </div>
-    <div id="logs-container" class="logs-grid"><div class="empty-state" id="loading-txt">بارکردنی زانیارییەکان لە هەورەوە...</div></div>
+    <div id="logs-container" class="logs-grid"></div>
   </main>
 </div>
 
@@ -338,6 +414,25 @@ const STORAGE_SYS_KEY="custom_systems_v1";
 const STORAGE_ST_KEY="custom_statuses_v1";
 const STORAGE_THEME_KEY="app_theme_v1";
 
+function setButtonLoading(btn,text){
+  btn.disabled=true;
+  btn.innerHTML=`<span class="spinner" aria-hidden="true"></span><span>${esc(text)}</span>`;
+}
+function resetButton(btn,text){
+  btn.disabled=false;
+  btn.textContent=text;
+}
+
+function renderSkeletons(){
+  $("logs-container").innerHTML=[0,1,2].map(i=>`
+    <div class="skeleton-card" style="animation-delay:${i*80}ms" aria-hidden="true">
+      <div class="skel-line skel-title"></div>
+      <div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div><div class="skel-pill"></div></div>
+      <div class="skel-line skel-block"></div>
+    </div>
+  `).join("");
+}
+
 function loadSavedList(key){
   try{const raw=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(raw)?raw.filter(Boolean):[];}
   catch{return[];}
@@ -391,7 +486,6 @@ const I18N={
     needCustomSystem:"تکایە ناوی سیستەمە تایبەتەکە بنووسە.",
     needCustomStatus:"تکایە دۆخی تایبەتەکە بنووسە.",
     clearFilters:"پاککردنەوە",
-    loading:"بارکردنی زانیارییەکان لە هەورەوە...",
     loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
     permErr:"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.",
     connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",
@@ -445,9 +539,9 @@ const I18N={
     noPdfData:"هیچ تۆمارێک نییە بۆ دروستکردنی PDF.",
     pdfModalTitle:"پێشبینین و ناردن و داگرتنی فایلی PDF",
     pdfDownload:"⬇️ داگرتنی فایلی PDF",
-    pdfDownloading:"⏳ دروست دەکرێت...",
+    pdfDownloading:"دروست دەکرێت...",
     pdfShare:"📤 شێر / ناردن",
-    pdfSharing:"⏳ ئامادە دەکرێت...",
+    pdfSharing:"ئامادە دەکرێت...",
     pdfShared:"فایلەکە ئامادە کرا بۆ ناردن.",
     pdfShareFallback:"فایلی PDF داگیرا و دەقی عەقدەکە کۆپی کرا؛ ئێستا دەتوانیت لە واتسئەپ یان تێلێگرام بیلکێنیت و بینێریت.",
     pdfPrint:"🖨️ چاپکردن",
@@ -513,7 +607,6 @@ const I18N={
     needCustomSystem:"يرجى كتابة اسم النظام المخصص.",
     needCustomStatus:"يرجى كتابة الحالة المخصصة.",
     clearFilters:"مسح",
-    loading:"جاري تحميل البيانات من السحابة...",
     loadErr:"تعذر جلب البيانات.",
     permErr:"مشكلة في صلاحيات قاعدة البيانات (Rules): يرجى التأكد في Firebase ضمن Firestore > Rules من وجود allow read, write: if request.auth != null;.",
     connErr:"حدث خطأ في الاتصال بقاعدة البيانات: ",
@@ -567,9 +660,9 @@ const I18N={
     noPdfData:"لا توجد سجلات لإنشاء ملف PDF.",
     pdfModalTitle:"معاينة وإرسال وتحميل ملف PDF",
     pdfDownload:"⬇️ تحميل ملف PDF",
-    pdfDownloading:"⏳ جاري الإنشاء...",
+    pdfDownloading:"جاري الإنشاء...",
     pdfShare:"📤 مشاركة / إرسال",
-    pdfSharing:"⏳ جاري التجهيز...",
+    pdfSharing:"جاري التجهيز...",
     pdfShared:"تم تجهيز الملف للإرسال.",
     pdfShareFallback:"تم تحميل ملف PDF ونسخ نص العقد؛ يمكنك الآن لصقه وإرساله عبر واتساب أو تيليجرام.",
     pdfPrint:"🖨️ طباعة",
@@ -605,7 +698,7 @@ const t=(l=lang)=>I18N[l];
 const trSys=(v,l=lang)=>t(l).sysMap[v]||v||"";
 const trSt=(v,l=lang)=>t(l).stMap[v]||v||"";
 
-let allLogs=[],unsub=null,pdfState=null,alertState=null;
+let allLogs=[],unsub=null,pdfState=null,alertState=null,drawerTimer=null;
 
 function getAllSystems(){
   return [...new Set([...BASE_SYSTEMS,...loadSavedList(STORAGE_SYS_KEY)])];
@@ -615,12 +708,21 @@ function getAllStatuses(){
 }
 
 function openDrawer(){
-  $("side-drawer").classList.remove("hidden");
-  $("side-drawer").setAttribute("aria-hidden","false");
+  if(drawerTimer){clearTimeout(drawerTimer);drawerTimer=null;}
+  const el=$("side-drawer");
+  el.classList.remove("hidden");
+  el.setAttribute("aria-hidden","false");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));
 }
 function closeDrawer(){
-  $("side-drawer").classList.add("hidden");
-  $("side-drawer").setAttribute("aria-hidden","true");
+  const el=$("side-drawer");
+  if(el.classList.contains("hidden"))return;
+  el.classList.remove("open");
+  el.setAttribute("aria-hidden","true");
+  drawerTimer=setTimeout(()=>{
+    if(!el.classList.contains("open"))el.classList.add("hidden");
+    drawerTimer=null;
+  },280);
 }
 $("btn-open-drawer").onclick=openDrawer;
 $("btn-close-drawer").onclick=closeDrawer;
@@ -747,10 +849,10 @@ $("f-status").onchange=toggleCustomBoxes;
 
 $("login-form").addEventListener("submit",async e=>{
   e.preventDefault();$("login-error").classList.add("hidden");
-  const btn=$("login-btn");btn.disabled=true;btn.textContent=t().loginWait;
+  const btn=$("login-btn");setButtonLoading(btn,t().loginWait);
   try{await signInWithEmailAndPassword(auth,$("login-email").value.trim(),$("login-password").value);}
   catch{$("login-error").textContent=t().loginErr;$("login-error").classList.remove("hidden");}
-  finally{btn.disabled=false;btn.textContent=t().loginBtn;}
+  finally{resetButton(btn,t().loginBtn);}
 });
 
 $("btn-logout").onclick=async()=>{
@@ -762,7 +864,7 @@ onAuthStateChanged(auth,user=>{
   if(user){
     $("login-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");
     $("user-email-display").textContent=user.email;
-    $("logs-container").innerHTML=`<div class="empty-state">${esc(t().loading)}</div>`;
+    renderSkeletons();
     unsub=onSnapshot(query(logsRef,orderBy("createdAt","desc")),snap=>{
       allLogs=snap.docs.map(d=>({id:d.id,...d.data()}));
       $("stat-total").textContent=allLogs.length;
@@ -791,7 +893,7 @@ const getFiltered=()=>{
 function renderLogs(){
   const list=getFiltered(),d=t();
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(allLogs.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
-  $("logs-container").innerHTML=list.map(l=>`<article class="log-card" data-id="${esc(l.id)}">
+  $("logs-container").innerHTML=list.map((l,idx)=>`<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}">
     <div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></div>
     <div class="log-meta"><span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}</div>
     ${(l.amount||l.payment)?`<div class="log-section" style="border-right-color:var(--accent)"><strong style="color:var(--accent)">💰 ${esc(d.lblAmount)}</strong><span class="auto-dir">${esc(l.amount||"-")}${l.payment?`\n💳 ${esc(d.lblPayment)} ${esc(l.payment)}`:""}</span></div>`:""}
@@ -854,7 +956,7 @@ $("log-form").addEventListener("submit",async e=>{
     if($("f-save-status").checked)saveToList(STORAGE_ST_KEY,finalStatus);
   }
 
-  const btn=$("btn-save-log");btn.disabled=true;btn.textContent=t().saving;
+  const btn=$("btn-save-log");setButtonLoading(btn,t().saving);
   const payload={system:finalSystem,status:finalStatus,updatedAt:Date.now()};
   FIELDS.forEach(f=>payload[f]=$("f-"+f).value.trim());
   const id=$("edit-id").value;
@@ -865,7 +967,7 @@ $("log-form").addEventListener("submit",async e=>{
     populateSelects();
     closeModal();
   }catch(err){console.error(err);showAlert(t().saveErr+err.message,"error");}
-  finally{btn.disabled=false;btn.textContent=t().save;}
+  finally{resetButton(btn,t().save);}
 });
 
 $("logs-container").addEventListener("click",async e=>{
@@ -939,15 +1041,15 @@ $("btn-close-pdf").onclick=()=>$("pdf-modal").classList.add("hidden");
 $("btn-print-pdf").onclick=()=>window.print();
 
 $("btn-download-pdf").onclick=async()=>{
-  const btn=$("btn-download-pdf");btn.disabled=true;btn.textContent=t().pdfDownloading;
+  const btn=$("btn-download-pdf");setButtonLoading(btn,t().pdfDownloading);
   try{await html2pdf().set(getPdfOptions(getPdfFileName())).from($("pdf-paper")).save();}
   catch{alert(t().pdfFallback);}
-  finally{btn.disabled=false;btn.textContent=t().pdfDownload;}
+  finally{resetButton(btn,t().pdfDownload);}
 };
 
 $("btn-share-pdf").onclick=async()=>{
   if(!pdfState)return;
-  const btn=$("btn-share-pdf");btn.disabled=true;btn.textContent=t().pdfSharing;
+  const btn=$("btn-share-pdf");setButtonLoading(btn,t().pdfSharing);
   const fileName=getPdfFileName();
   const d=t(pdfLang);
   const first=pdfState.list[0]||{};
@@ -975,7 +1077,7 @@ $("btn-share-pdf").onclick=async()=>{
       catch{alert(t().pdfFallback);}
     }
   }finally{
-    btn.disabled=false;btn.textContent=t().pdfShare;
+    resetButton(btn,t().pdfShare);
   }
 };
 
