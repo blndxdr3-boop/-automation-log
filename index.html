@@ -173,15 +173,23 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 
 main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
-.stat-card,.toolbar,.log-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:transform .18s ease,border-color .2s ease,background-color .25s ease,box-shadow .2s ease}
+.stat-card,.toolbar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:transform .18s ease,border-color .2s ease,background-color .25s ease}
 .stat-card{padding:14px 16px}.stat-card:hover{transform:translateY(-2px);border-color:var(--card-hover)}
 .stat-label{font-size:.78rem;color:var(--muted);margin-bottom:4px}.stat-val{font-size:1.45rem;font-weight:800}
 .toolbar{padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:20px;align-items:center}
 
-.logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.log-card{padding:16px;display:flex;flex-direction:column;gap:10px;animation:fadeUp .26s cubic-bezier(.22,1,.36,1) both}
-.log-card:hover{border-color:var(--card-hover);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
-.log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.log-title{font-size:1.02rem;font-weight:700;color:var(--text)}
+/* Compact Cards Grid */
+.logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.log-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;
+  transition:transform .16s ease,border-color .2s ease,background-color .25s ease,box-shadow .2s ease;
+  animation:fadeUp .24s cubic-bezier(.22,1,.36,1) both
+}
+.log-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.log-card:active{transform:scale(.99)}
+.log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.log-title{font-size:1rem;font-weight:700;color:var(--text)}
 .badge{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
 .status-done{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35)}
 .status-progress{background:rgba(59,130,246,.16);color:#60a5fa;border:1px solid rgba(59,130,246,.35)}
@@ -193,24 +201,30 @@ body.light-mode .status-progress{color:#1d4ed8;background:rgba(37,99,235,.12)}
 body.light-mode .status-waiting{color:#b45309;background:rgba(217,119,6,.14)}
 body.light-mode .status-payment{color:#6b21a8;background:rgba(147,51,234,.12)}
 body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
-.log-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem;color:var(--muted)}
-.meta-pill{background:var(--surface-2);color:var(--text);padding:4px 10px;border-radius:7px;border:1px solid var(--border);font-weight:500;transition:background-color .25s ease,border-color .25s ease}
-.log-section{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--border);padding:9px 12px;border-radius:8px;font-size:.88rem;color:var(--text);white-space:pre-wrap;word-break:break-word;opacity:1;transition:background-color .25s ease,border-color .25s ease}
-.log-section strong{display:block;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:3px}
-.log-actions{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
+.log-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.78rem;color:var(--muted)}
+.meta-pill{background:var(--surface-2);color:var(--text);padding:3px 9px;border-radius:7px;border:1px solid var(--border);font-weight:500;transition:background-color .25s ease,border-color .25s ease}
+.compact-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;margin-top:2px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted)}
+.compact-tags{display:flex;flex-wrap:wrap;gap:5px}
+.mini-flag{background:var(--section-bg);border:1px solid var(--border);color:var(--muted);padding:2px 7px;border-radius:6px;font-size:.72rem;font-weight:600}
+.open-hint{color:var(--accent);font-weight:600;font-size:.78rem;white-space:nowrap}
+
+/* Detail Modal Sections */
+.detail-section{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--border);padding:10px 12px;border-radius:8px;font-size:.88rem;color:var(--text);white-space:pre-wrap;word-break:break-word;opacity:1;margin-bottom:10px}
+.detail-section strong{display:block;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:3px}
+.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+
 .empty-state{grid-column:1/-1;text-align:center;padding:44px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted);animation:fadeUp .24s ease}
 
 /* Skeleton Loader */
-.skeleton-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px}
+.skeleton-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .skel-line{
   height:14px;border-radius:8px;
   background:linear-gradient(90deg,var(--skeleton-base) 25%,var(--skeleton-shine) 50%,var(--skeleton-base) 75%);
   background-size:200% 100%;animation:shimmer 1.35s ease-in-out infinite
 }
-.skel-title{height:18px;width:62%}
-.skel-row{display:flex;gap:8px}
-.skel-pill{height:24px;width:82px;border-radius:7px}
-.skel-block{height:54px;width:100%;border-radius:8px}
+.skel-title{height:18px;width:58%}
+.skel-row{display:flex;gap:6px}
+.skel-pill{height:22px;width:78px;border-radius:7px}
 
 /* Modals */
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto;animation:backdropIn .2s ease}
@@ -326,6 +340,23 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
   </main>
 </div>
 
+<!-- View Log Details Modal -->
+<div id="view-modal" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="view-modal-title" class="auto-dir">تەفاسیلی کار</h3>
+      <button type="button" id="btn-close-view" class="btn btn-secondary btn-sm">✕</button>
+    </div>
+    <div class="modal-body" id="view-modal-body"></div>
+    <div class="modal-footer" id="view-modal-footer">
+      <button type="button" id="btn-view-pdf" class="btn btn-pdf btn-sm">📄 PDF</button>
+      <button type="button" id="btn-view-edit" class="btn btn-secondary btn-sm">✏️ دەستکاری</button>
+      <button type="button" id="btn-view-delete" class="btn btn-danger btn-sm">🗑️ سڕینەوە</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Modal -->
 <div id="log-modal" class="modal-backdrop hidden">
   <div class="modal">
     <div class="modal-header"><h3 id="modal-title">تۆمارکردنی کاری نوێ</h3><button type="button" id="btn-close-modal" class="btn btn-secondary btn-sm">✕</button></div>
@@ -378,6 +409,7 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
   </div>
 </div>
 
+<!-- PDF Modal -->
 <div id="pdf-modal" class="modal-backdrop hidden">
   <div class="modal modal-lg">
     <div class="modal-header">
@@ -427,8 +459,7 @@ function renderSkeletons(){
   $("logs-container").innerHTML=[0,1,2].map(i=>`
     <div class="skeleton-card" style="animation-delay:${i*80}ms" aria-hidden="true">
       <div class="skel-line skel-title"></div>
-      <div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div><div class="skel-pill"></div></div>
-      <div class="skel-line skel-block"></div>
+      <div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div></div>
     </div>
   `).join("");
 }
@@ -491,6 +522,12 @@ const I18N={
     connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",
     emptyAll:"هێشتا هیچ کارێک تۆمار نەکراوە. کلیک لە (+) بکە بۆ دەستپێکردن.",
     emptyFilter:"هیچ تۆمارێک لەگەڵ گەڕانەکەت ناگونجێت.",
+    openDetails:"تەفاسیل ←",
+    flagFinance:"حیساب و پارە",
+    flagMaterials:"مەوادی کڕدراو",
+    flagDetails:"وردەکاری",
+    flagSolution:"چارەسەر",
+    flagNotes:"تێبینی",
     lblSite:"شوێن / کارگە",
     lblDate:"بەروار",
     lblSystem:"جۆری سیستەم",
@@ -612,6 +649,12 @@ const I18N={
     connErr:"حدث خطأ في الاتصال بقاعدة البيانات: ",
     emptyAll:"لم يتم تسجيل أي عمل بعد. اضغط على (+) للبدء.",
     emptyFilter:"لا توجد سجلات مطابقة لبحثك.",
+    openDetails:"← التفاصيل",
+    flagFinance:"المالية والدفع",
+    flagMaterials:"مواد مشتراة",
+    flagDetails:"التفاصيل",
+    flagSolution:"الحل",
+    flagNotes:"ملاحظات",
     lblSite:"الموقع / المصنع",
     lblDate:"التاريخ",
     lblSystem:"نوع النظام",
@@ -698,7 +741,7 @@ const t=(l=lang)=>I18N[l];
 const trSys=(v,l=lang)=>t(l).sysMap[v]||v||"";
 const trSt=(v,l=lang)=>t(l).stMap[v]||v||"";
 
-let allLogs=[],unsub=null,pdfState=null,alertState=null,drawerTimer=null;
+let allLogs=[],unsub=null,pdfState=null,alertState=null,drawerTimer=null,activeViewLogId=null;
 
 function getAllSystems(){
   return [...new Set([...BASE_SYSTEMS,...loadSavedList(STORAGE_SYS_KEY)])];
@@ -824,6 +867,9 @@ function applyLang(){
   $("lbl-f-notes").textContent=d.fNotes;$("f-notes").placeholder=d.fNotesPh;
   $("btn-cancel-modal").textContent=d.cancel;
   $("btn-save-log").textContent=d.save;
+  $("btn-view-pdf").textContent=d.btnPdf;
+  $("btn-view-edit").textContent=d.btnEdit;
+  $("btn-view-delete").textContent=d.btnDel;
   $("pdf-modal-title").textContent=d.pdfModalTitle;
   $("btn-download-pdf").textContent=d.pdfDownload;
   $("btn-share-pdf").textContent=d.pdfShare;
@@ -832,6 +878,10 @@ function applyLang(){
   applyTheme();
   populateSelects();
   renderLogs();
+  if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
+    const current=allLogs.find(x=>x.id===activeViewLogId);
+    if(current)openViewModal(current);
+  }
   if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
 }
 
@@ -873,6 +923,11 @@ onAuthStateChanged(auth,user=>{
       $("stat-payment").textContent=allLogs.filter(l=>l.status==="کێشەی پارە").length;
       $("stat-issue").textContent=allLogs.filter(l=>l.status==="کێشەی هەیە").length;
       renderLogs();
+      if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
+        const updated=allLogs.find(x=>x.id===activeViewLogId);
+        if(updated)openViewModal(updated);
+        else closeViewModal();
+      }
     },err=>{
       console.error(err);
       showAlert(err.code==="permission-denied"?t().permErr:t().connErr+err.message,"error");
@@ -893,17 +948,83 @@ const getFiltered=()=>{
 function renderLogs(){
   const list=getFiltered(),d=t();
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(allLogs.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
-  $("logs-container").innerHTML=list.map((l,idx)=>`<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}">
-    <div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></div>
-    <div class="log-meta"><span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}</div>
-    ${(l.amount||l.payment)?`<div class="log-section" style="border-right-color:var(--accent)"><strong style="color:var(--accent)">💰 ${esc(d.lblAmount)}</strong><span class="auto-dir">${esc(l.amount||"-")}${l.payment?`\n💳 ${esc(d.lblPayment)} ${esc(l.payment)}`:""}</span></div>`:""}
-    ${l.materials?`<div class="log-section" style="border-right-color:var(--purple)"><strong style="color:var(--purple)">🛒 ${esc(d.lblMaterials)}</strong><span class="auto-dir">${esc(l.materials)}</span></div>`:""}
-    ${l.details?`<div class="log-section"><strong>${esc(d.lblDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
-    ${l.solution?`<div class="log-section" style="border-right-color:var(--green)"><strong style="color:var(--green)">${esc(d.lblSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
-    ${l.notes?`<div class="log-section" style="border-right-color:var(--cyan)"><strong style="color:var(--cyan)">${esc(d.lblNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
-    <div class="log-actions"><button type="button" class="btn btn-pdf btn-sm action-pdf">${esc(d.btnPdf)}</button><button type="button" class="btn btn-secondary btn-sm action-edit">${esc(d.btnEdit)}</button><button type="button" class="btn btn-danger btn-sm action-delete">${esc(d.btnDel)}</button></div>
-  </article>`).join("");
+  $("logs-container").innerHTML=list.map((l,idx)=>{
+    const flags=[];
+    if(l.amount||l.payment)flags.push(`<span class="mini-flag">💰 ${esc(d.flagFinance)}</span>`);
+    if(l.materials)flags.push(`<span class="mini-flag">🛒 ${esc(d.flagMaterials)}</span>`);
+    if(l.details)flags.push(`<span class="mini-flag">📋 ${esc(d.flagDetails)}</span>`);
+    if(l.solution)flags.push(`<span class="mini-flag">✅ ${esc(d.flagSolution)}</span>`);
+    if(l.notes)flags.push(`<span class="mini-flag">📝 ${esc(d.flagNotes)}</span>`);
+
+    return `<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}">
+      <div class="log-top">
+        <div class="log-title auto-dir">${esc(l.title)}</div>
+        <span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span>
+      </div>
+      <div class="log-meta">
+        <span class="meta-pill auto-dir">📍 ${esc(l.site)}</span>
+        <span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span>
+        <span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>
+        ${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}
+      </div>
+      <div class="compact-footer">
+        <div class="compact-tags">${flags.join("")}</div>
+        <span class="open-hint">${esc(d.openDetails)}</span>
+      </div>
+    </article>`;
+  }).join("");
 }
+
+function openViewModal(l){
+  const d=t();
+  activeViewLogId=l.id;
+  $("view-modal-title").textContent=l.title;
+  $("view-modal-body").innerHTML=`
+    <div class="detail-meta">
+      <span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span>
+      <span class="meta-pill auto-dir">📍 ${esc(l.site)}</span>
+      <span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span>
+      <span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>
+      ${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}
+    </div>
+    ${(l.amount||l.payment)?`<div class="detail-section" style="border-right-color:var(--accent)"><strong style="color:var(--accent)">💰 ${esc(d.lblAmount)}</strong><span class="auto-dir">${esc(l.amount||"-")}${l.payment?`\n💳 ${esc(d.lblPayment)} ${esc(l.payment)}`:""}</span></div>`:""}
+    ${l.materials?`<div class="detail-section" style="border-right-color:var(--purple)"><strong style="color:var(--purple)">🛒 ${esc(d.lblMaterials)}</strong><span class="auto-dir">${esc(l.materials)}</span></div>`:""}
+    ${l.details?`<div class="detail-section"><strong>${esc(d.lblDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
+    ${l.solution?`<div class="detail-section" style="border-right-color:var(--green)"><strong style="color:var(--green)">${esc(d.lblSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
+    ${l.notes?`<div class="detail-section" style="border-right-color:var(--cyan)"><strong style="color:var(--cyan)">${esc(d.lblNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
+  `;
+  $("view-modal").classList.remove("hidden");
+}
+function closeViewModal(){
+  activeViewLogId=null;
+  $("view-modal").classList.add("hidden");
+}
+$("btn-close-view").onclick=closeViewModal;
+$("view-modal").addEventListener("click",e=>{
+  if(e.target===$("view-modal"))closeViewModal();
+});
+
+$("btn-view-pdf").onclick=()=>{
+  const l=allLogs.find(x=>x.id===activeViewLogId);
+  if(!l)return;
+  closeViewModal();
+  openPdf([l],"single");
+};
+$("btn-view-edit").onclick=()=>{
+  const l=allLogs.find(x=>x.id===activeViewLogId);
+  if(!l)return;
+  closeViewModal();
+  openModal(l);
+};
+$("btn-view-delete").onclick=async()=>{
+  const l=allLogs.find(x=>x.id===activeViewLogId);
+  if(!l||!confirm(t().confirmDel(l.title)))return;
+  try{
+    await deleteDoc(doc(db,"automation_logs",l.id));
+    closeViewModal();
+    showAlert(t().deleted);
+  }catch(err){showAlert(t().delErr+err.message,"error");}
+};
 
 $("search-input").oninput=$("filter-system").onchange=$("filter-status").onchange=renderLogs;
 $("btn-clear-filters").onclick=()=>{$("search-input").value=$("filter-system").value=$("filter-status").value="";renderLogs();};
@@ -970,13 +1091,9 @@ $("log-form").addEventListener("submit",async e=>{
   finally{resetButton(btn,t().save);}
 });
 
-$("logs-container").addEventListener("click",async e=>{
-  const card=e.target.closest(".log-card"),l=card&&allLogs.find(x=>x.id===card.dataset.id);if(!l)return;
-  if(e.target.closest(".action-edit"))openModal(l);
-  else if(e.target.closest(".action-delete")&&confirm(t().confirmDel(l.title))){
-    try{await deleteDoc(doc(db,"automation_logs",l.id));showAlert(t().deleted);}
-    catch(err){showAlert(t().delErr+err.message,"error");}
-  }else if(e.target.closest(".action-pdf"))openPdf([l],"single");
+$("logs-container").addEventListener("click",e=>{
+  const card=e.target.closest(".log-card"),l=card&&allLogs.find(x=>x.id===card.dataset.id);
+  if(l)openViewModal(l);
 });
 
 $("btn-export-all-pdf").onclick=()=>{
