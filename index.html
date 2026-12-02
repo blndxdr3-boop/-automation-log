@@ -13,38 +13,83 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-:root{--bg:#0b0f17;--surface:#131a26;--surface-2:#1b2434;--border:#263248;--text:#f1f5f9;--muted:#94a3b8;--accent:#f59e0b;--accent-hover:#d97706;--cyan:#06b6d4;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7;--radius:14px}
+:root{
+  --bg:#0b0f17;
+  --surface:#131a26;
+  --surface-2:#1b2434;
+  --border:#263248;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --accent:#f59e0b;
+  --accent-hover:#d97706;
+  --cyan:#06b6d4;
+  --green:#10b981;
+  --red:#ef4444;
+  --blue:#3b82f6;
+  --purple:#a855f7;
+  --header-bg:rgba(11,15,23,.88);
+  --card-hover:#3b4d6b;
+  --section-bg:rgba(255,255,255,.03);
+  --pdf-backdrop:#1e293b;
+  --radius:14px;
+}
+body.light-mode{
+  --bg:#f1f5f9;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --border:#cbd5e1;
+  --text:#0f172a;
+  --muted:#475569;
+  --accent:#d97706;
+  --accent-hover:#b45309;
+  --cyan:#0891b2;
+  --green:#059669;
+  --red:#dc2626;
+  --blue:#2563eb;
+  --purple:#7e22ce;
+  --header-bg:rgba(255,255,255,.9);
+  --card-hover:#94a3b8;
+  --section-bg:rgba(15,23,42,.03);
+  --pdf-backdrop:#e2e8f0;
+}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',system-ui,sans-serif}
-body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background-color .2s,color .2s}
 .hidden{display:none!important}
 .auto-dir{unicode-bidi:plaintext;text-align:start}
 #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,rgba(245,158,11,.12),transparent 45%),radial-gradient(circle at bottom left,rgba(6,182,212,.1),transparent 45%),var(--bg)}
-.login-card{position:relative;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.login-lang-row{display:flex;justify-content:flex-end;margin-bottom:10px}
+.login-card{position:relative;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.login-top-row{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
 .brand-badge{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ea580c);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(245,158,11,.25)}
 .login-card h1{text-align:center;font-size:1.35rem;margin-bottom:6px}
 .login-card p.sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:24px}
 label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:500}
-input,select,textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:10px;font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s}
+input,select,textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:10px;font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s,background-color .2s}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,158,11,.15)}
 textarea{resize:vertical;min-height:90px}
 .form-group{margin-bottom:14px}
-.custom-box{background:rgba(245,158,11,.06);border:1px dashed rgba(245,158,11,.45);border-radius:10px;padding:10px 12px;margin-top:8px}
+.custom-box{background:rgba(245,158,11,.07);border:1px dashed rgba(245,158,11,.45);border-radius:10px;padding:10px 12px;margin-top:8px}
 .check-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.82rem;color:var(--text);cursor:pointer}
 .check-row input[type="checkbox"]{width:auto;margin:0;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .btn-primary{background:var(--accent);color:#0b0f17}.btn-primary:hover:not(:disabled){background:var(--accent-hover)}
 .btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}.btn-secondary:hover:not(:disabled){border-color:var(--muted)}
-.btn-lang{background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.35)}.btn-lang:hover:not(:disabled){background:rgba(59,130,246,.28)}
-.btn-pdf{background:rgba(6,182,212,.15);color:#22d3ee;border:1px solid rgba(6,182,212,.35)}.btn-pdf:hover:not(:disabled){background:rgba(6,182,212,.25)}
+.btn-theme{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}.btn-theme:hover:not(:disabled){border-color:var(--accent)}
+.btn-lang{background:rgba(59,130,246,.16);color:#60a5fa;border:1px solid rgba(59,130,246,.35)}.btn-lang:hover:not(:disabled){background:rgba(59,130,246,.28)}
+body.light-mode .btn-lang{color:#1d4ed8;background:rgba(37,99,235,.12);border-color:rgba(37,99,235,.3)}
+.btn-pdf{background:rgba(6,182,212,.16);color:#22d3ee;border:1px solid rgba(6,182,212,.35)}.btn-pdf:hover:not(:disabled){background:rgba(6,182,212,.28)}
+body.light-mode .btn-pdf{color:#0e7490;background:rgba(8,145,178,.12);border-color:rgba(8,145,178,.3)}
 .btn-share{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35)}.btn-share:hover:not(:disabled){background:rgba(16,185,129,.28)}
-.btn-danger{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3)}.btn-danger:hover:not(:disabled){background:rgba(239,68,68,.25)}
+body.light-mode .btn-share{color:#047857;background:rgba(5,150,105,.12);border-color:rgba(5,150,105,.3)}
+.btn-danger{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.3)}.btn-danger:hover:not(:disabled){background:rgba(239,68,68,.28)}
+body.light-mode .btn-danger{color:#b91c1c;background:rgba(220,38,38,.12);border-color:rgba(220,38,38,.3)}
 .btn-sm{padding:6px 11px;font-size:.82rem;border-radius:8px}.btn-full{width:100%}
 .alert{padding:12px 14px;border-radius:10px;font-size:.88rem;margin-bottom:16px}
 .alert-error{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
 .alert-success{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);color:#6ee7b7}
-header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 18px}
+body.light-mode .alert-error{color:#991b1b;background:rgba(220,38,38,.1)}
+body.light-mode .alert-success{color:#065f46;background:rgba(5,150,105,.12)}
+header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 18px}
 .header-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .header-title{display:flex;align-items:center;gap:10px}
 .header-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ea580c);display:flex;align-items:center;justify-content:center;font-size:18px}
@@ -56,21 +101,26 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 .stat-card{padding:14px 16px}.stat-label{font-size:.78rem;color:var(--muted);margin-bottom:4px}.stat-val{font-size:1.45rem;font-weight:800}
 .toolbar{padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:20px;align-items:center}
 .logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.log-card{padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .2s}.log-card:hover{border-color:#3b4d6b}
+.log-card{padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .2s,background-color .2s}.log-card:hover{border-color:var(--card-hover)}
 .log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.log-title{font-size:1.02rem;font-weight:700;color:var(--text)}
 .badge{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
-.status-done{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.3)}
-.status-progress{background:rgba(59,130,246,.16);color:#60a5fa;border:1px solid rgba(59,130,246,.3)}
-.status-waiting{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}
+.status-done{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35)}
+.status-progress{background:rgba(59,130,246,.16);color:#60a5fa;border:1px solid rgba(59,130,246,.35)}
+.status-waiting{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
 .status-payment{background:rgba(168,85,247,.18);color:#d8b4fe;border:1px solid rgba(168,85,247,.38)}
-.status-issue{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.3)}
+.status-issue{background:rgba(239,68,68,.16);color:#f87171;border:1px solid rgba(239,68,68,.35)}
+body.light-mode .status-done{color:#047857;background:rgba(5,150,105,.12)}
+body.light-mode .status-progress{color:#1d4ed8;background:rgba(37,99,235,.12)}
+body.light-mode .status-waiting{color:#b45309;background:rgba(217,119,6,.14)}
+body.light-mode .status-payment{color:#6b21a8;background:rgba(147,51,234,.12)}
+body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
 .log-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem;color:var(--muted)}
-.meta-pill{background:var(--surface-2);padding:3px 9px;border-radius:6px;border:1px solid var(--border)}
-.log-section{background:rgba(255,255,255,.02);border-right:3px solid var(--border);padding:8px 10px;border-radius:6px;font-size:.87rem;white-space:pre-wrap;word-break:break-word}
-.log-section strong{display:block;font-size:.78rem;color:var(--accent);margin-bottom:2px}
+.meta-pill{background:var(--surface-2);color:var(--text);padding:4px 10px;border-radius:7px;border:1px solid var(--border);font-weight:500}
+.log-section{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--border);padding:9px 12px;border-radius:8px;font-size:.88rem;color:var(--text);white-space:pre-wrap;word-break:break-word;opacity:1}
+.log-section strong{display:block;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:3px}
 .log-actions{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
 .empty-state{grid-column:1/-1;text-align:center;padding:50px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted)}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
 .modal{width:100%;max-width:700px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}.modal-lg{max-width:880px}
 .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .modal-body{padding:18px 20px;overflow-y:auto}
@@ -98,7 +148,8 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 <body>
 <section id="login-screen">
   <div class="login-card">
-    <div class="login-lang-row">
+    <div class="login-top-row">
+      <button type="button" id="btn-theme-login" class="btn btn-theme btn-sm">☀️ ڕۆژ</button>
       <button type="button" id="btn-lang-login" class="btn btn-lang btn-sm">🌐 عربي</button>
     </div>
     <div class="brand-badge">⚙️</div>
@@ -118,6 +169,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
     <div class="header-inner">
       <div class="header-title"><div class="header-icon">⚙️</div><div><h2 id="app-title">تۆماری کاری ئۆتۆمەیشن</h2><span id="user-email-display" dir="ltr"></span></div></div>
       <div class="header-actions">
+        <button type="button" id="btn-theme-app" class="btn btn-theme">☀️ ڕۆژ</button>
         <button type="button" id="btn-lang-app" class="btn btn-lang">🌐 عربي</button>
         <button type="button" id="btn-open-add" class="btn btn-primary">+ تۆماری نوێ</button>
         <button type="button" id="btn-export-all-pdf" class="btn btn-pdf">📄 PDFـی هەموو کارەکان</button>
@@ -130,7 +182,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-label" id="st-lbl-total">کۆی تۆمارەکان</div><div class="stat-val" id="stat-total">0</div></div>
       <div class="stat-card"><div class="stat-label" id="st-lbl-done">تەواوبوو</div><div class="stat-val" id="stat-done" style="color:var(--green)">0</div></div>
-      <div class="stat-card"><div class="stat-label" id="st-lbl-active">لە کاردایە / چاوەڕێی پارچە</div><div class="stat-val" id="stat-active" style="color:var(--accent)">0</div></div>
+      <div class="stat-card"><div class="stat-label" id="st-lbl-active">لە کاردایە / پارچە</div><div class="stat-val" id="stat-active" style="color:var(--accent)">0</div></div>
       <div class="stat-card"><div class="stat-label" id="st-lbl-payment">کێشەی پارە</div><div class="stat-val" id="stat-payment" style="color:var(--purple)">0</div></div>
       <div class="stat-card"><div class="stat-label" id="st-lbl-issue">کێشەی هەیە</div><div class="stat-val" id="stat-issue" style="color:var(--red)">0</div></div>
     </div>
@@ -178,8 +230,12 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
         </div>
       </div>
       <div class="form-grid-2">
-        <div class="form-group"><label id="lbl-f-amount" for="f-amount">بڕی پارە / تێچووی کار (ئارەزوومەندی)</label><input type="text" id="f-amount" class="auto-dir" placeholder="نموونە: 1,500$ یان 1,200,000 IQD"/></div>
-        <div class="form-group"><label id="lbl-f-payment" for="f-payment">دۆخی پارەدان / شێوازی پارەدان</label><input type="text" id="f-payment" class="auto-dir" placeholder="نموونە: 500$ دراوە، 1,000$ ماوە / قست"/></div>
+        <div class="form-group"><label id="lbl-f-amount" for="f-amount">حەقدەست / بڕی پارەی کار</label><input type="text" id="f-amount" class="auto-dir" placeholder="نموونە: 1,500$ یان 1,200,000 IQD"/></div>
+        <div class="form-group"><label id="lbl-f-payment" for="f-payment">دۆخی پارەدان / بڕی دراو و ماوە</label><input type="text" id="f-payment" class="auto-dir" placeholder="نموونە: 500$ دراوە، 1,000$ ماوە"/></div>
+      </div>
+      <div class="form-group">
+        <label id="lbl-f-materials" for="f-materials">مەوادی کڕدراو بۆ کڕیار (وایر، کێبڵ ترەی، ئەشیا... بۆ گەڕاندنەوەی پارەکە)</label>
+        <textarea id="f-materials" class="auto-dir" style="min-height:72px" placeholder="نموونە: وایر و کێبڵ ترەی کڕدراو لە بازاڕ بۆ خاوەن کار، بڕی دراو بە فرۆشیار و بڕی داواکراو لە کڕیار..."></textarea>
       </div>
       <div class="form-group"><label id="lbl-f-details" for="f-details">وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)</label><textarea id="f-details" class="auto-dir" placeholder="وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە..."></textarea></div>
       <div class="form-group"><label id="lbl-f-solution" for="f-solution">چارەسەر و پارچە گۆڕدراوەکان</label><textarea id="f-solution" class="auto-dir" placeholder="ئەو کارەی ئەنجام دراوە یان ئەو پارچانەی گۆڕدراون..."></textarea></div>
@@ -195,7 +251,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
 <div id="pdf-modal" class="modal-backdrop hidden">
   <div class="modal modal-lg">
     <div class="modal-header">
-      <h3 id="pdf-modal-title">پێشبینین و داگرتنی فایلی PDF</h3>
+      <h3 id="pdf-modal-title">پێشبینین و ناردن و داگرتنی فایلی PDF</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" id="btn-pdf-lang" class="btn btn-lang btn-sm">🌐 عربي</button>
         <button type="button" id="btn-share-pdf" class="btn btn-share btn-sm">📤 شێر / ناردن</button>
@@ -204,7 +260,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
         <button type="button" id="btn-close-pdf" class="btn btn-secondary btn-sm">✕</button>
       </div>
     </div>
-    <div class="modal-body" style="background:#1e293b"><div id="pdf-paper"></div></div>
+    <div class="modal-body" id="pdf-modal-body" style="background:var(--pdf-backdrop)"><div id="pdf-paper"></div></div>
   </div>
 </div>
 
@@ -215,7 +271,7 @@ import{getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,o
 
 const app=initializeApp({apiKey:"AIzaSyAfeWmyFrBlrbhe1QXzn6Z2HkyXYGPzIgk",authDomain:"automation-log-51eb0.firebaseapp.com",projectId:"automation-log-51eb0",storageBucket:"automation-log-51eb0.firebasestorage.app",messagingSenderId:"789842627220",appId:"1:789842627220:web:162e73ac105681bd890281",measurementId:"G-PN7LPZ3HME"});
 const auth=getAuth(app),db=getFirestore(app),logsRef=collection(db,"automation_logs");
-const $=id=>document.getElementById(id),FIELDS=["title","site","date","brand","amount","payment","details","solution","notes"];
+const $=id=>document.getElementById(id),FIELDS=["title","site","date","brand","amount","payment","materials","details","solution","notes"];
 const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]):"";
 const todayISO=()=>new Date().toISOString().split("T")[0];
 
@@ -226,6 +282,7 @@ const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progres
 
 const STORAGE_SYS_KEY="custom_systems_v1";
 const STORAGE_ST_KEY="custom_statuses_v1";
+const STORAGE_THEME_KEY="app_theme_v1";
 
 function loadSavedList(key){
   try{const raw=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(raw)?raw.filter(Boolean):[];}
@@ -244,6 +301,8 @@ const I18N={
   ckb:{
     langBtn:"🌐 عربي",
     pdfLangBtn:"🌐 عەقدی عەرەبی",
+    themeLight:"☀️ ڕۆژ",
+    themeDark:"🌙 شەو",
     docTitle:"تۆماری کاری ئەندازیاری ئۆتۆمەیشن | Automation Log",
     loginTitle:"تۆماری ئەندازیاری ئۆتۆمەیشن",
     loginSub:"چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان",
@@ -285,8 +344,9 @@ const I18N={
     lblDate:"بەروار",
     lblSystem:"جۆری سیستەم",
     lblBrand:"براند و مۆدێل",
-    lblAmount:"بڕی پارە",
-    lblPayment:"پارەدان",
+    lblAmount:"حەقدەست / بڕی پارەی کار:",
+    lblPayment:"دۆخی پارەدان / دراو و ماوە:",
+    lblMaterials:"مەوادی کڕدراو بۆ کڕیار (وایر، کێبڵ ترەی، ئەشیا...):",
     lblDetails:"وردەکاری و کێشە:",
     lblSolution:"چارەسەر و پارچە گۆڕدراوەکان:",
     lblNotes:"تێبینی:",
@@ -304,10 +364,12 @@ const I18N={
     fBrand:"براند و مۆدێلی ئامێر",
     fBrandPh:"نموونە: Siemens S7-1200 / Delta VFD",
     fStatus:"دۆخی کار",
-    fAmount:"بڕی پارە / تێچووی کار (ئارەزوومەندی)",
+    fAmount:"حەقدەست / بڕی پارەی کار",
     fAmountPh:"نموونە: 1,500$ یان 1,200,000 IQD",
-    fPayment:"دۆخی پارەدان / شێوازی پارەدان",
-    fPaymentPh:"نموونە: 500$ دراوە، 1,000$ ماوە / قست",
+    fPayment:"دۆخی پارەدان / بڕی دراو و ماوە",
+    fPaymentPh:"نموونە: 500$ دراوە، 1,000$ ماوە",
+    fMaterials:"مەوادی کڕدراو بۆ کڕیار (وایر، کێبڵ ترەی، ئەشیا... بۆ گەڕاندنەوەی پارەکە)",
+    fMaterialsPh:"نموونە: وایر و کێبڵ ترەی کڕدراو لە بازاڕ بۆ خاوەن کار، بڕی دراو بە فرۆشیار و بڕی داواکراو لە کڕیار...",
     fDetails:"وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)",
     fDetailsPh:"وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە...",
     fSolution:"چارەسەر و پارچە گۆڕدراوەکان",
@@ -342,8 +404,9 @@ const I18N={
     pdfWorkDate:"بەرواری کار:",
     pdfSystem:"جۆری سیستەم:",
     pdfBrand:"براند و مۆدێل:",
-    pdfAmount:"بڕی پارە / تێچوو:",
+    pdfAmount:"حەقدەست / بڕی کار:",
     pdfPayment:"دۆخی پارەدان:",
+    pdfMaterials:"مەوادی کڕدراو لەسەر حیسابی کڕیار (وایر، کێبڵ ترەی، ئەشیا...):",
     pdfUnspecified:"دیاری نەکراوە",
     pdfDetails:"وردەکاریی کار و کێشە تەکنیکییەکان:",
     pdfSolution:"چارەسەر و پارچە گۆڕدراوەکان:",
@@ -357,6 +420,8 @@ const I18N={
   ar:{
     langBtn:"🌐 کوردی",
     pdfLangBtn:"🌐 عقد كوردی",
+    themeLight:"☀️ نهار",
+    themeDark:"🌙 ليل",
     docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",
     loginTitle:"سجل مهندس الأتمتة",
     loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",
@@ -398,8 +463,9 @@ const I18N={
     lblDate:"التاريخ",
     lblSystem:"نوع النظام",
     lblBrand:"الماركة والموديل",
-    lblAmount:"المبلغ",
-    lblPayment:"الدفع",
+    lblAmount:"الأجور / مبلغ العمل:",
+    lblPayment:"حالة الدفع / المدفوع والمتبقي:",
+    lblMaterials:"المواد المشتراة للعميل (واير، كيبل تري، مواد...):",
     lblDetails:"التفاصيل والأعطال:",
     lblSolution:"الحل والقطع المستبدلة:",
     lblNotes:"ملاحظات:",
@@ -417,10 +483,12 @@ const I18N={
     fBrand:"الماركة وموديل الجهاز",
     fBrandPh:"مثال: Siemens S7-1200 / Delta VFD",
     fStatus:"حالة العمل",
-    fAmount:"المبلغ / تكلفة العمل (اختياري)",
+    fAmount:"الأجور / مبلغ العمل",
     fAmountPh:"مثال: 1,500$ أو 1,200,000 IQD",
-    fPayment:"حالة / طريقة الدفع",
-    fPaymentPh:"مثال: مدفوع 500$، متبقي 1,000$ / دفعات",
+    fPayment:"حالة الدفع / المدفوع والمتبقي",
+    fPaymentPh:"مثال: مدفوع 500$، متبقي 1,000$",
+    fMaterials:"المواد المشتراة للعميل (واير، كيبل تري، مواد... لاسترداد قيمتها)",
+    fMaterialsPh:"مثال: شراء واير وكيبل تري من السوق للعميل، المدفوع للبائع والمستحق من العميل...",
     fDetails:"تفاصيل العمل والأعطال الفنية (I/O، IP، رمز الخطأ...)",
     fDetailsPh:"اكتب التفاصيل الفنية، عنوان IP، أو نوع العطل هنا...",
     fSolution:"الحل والقطع المستبدلة",
@@ -455,8 +523,9 @@ const I18N={
     pdfWorkDate:"تاريخ العمل:",
     pdfSystem:"نوع النظام:",
     pdfBrand:"الماركة والموديل:",
-    pdfAmount:"المبلغ / التكلفة:",
+    pdfAmount:"الأجور / مبلغ العمل:",
     pdfPayment:"حالة الدفع:",
+    pdfMaterials:"المواد المشتراة على حساب العميل (واير، كيبل تري، مواد...):",
     pdfUnspecified:"غير محدد",
     pdfDetails:"تفاصيل العمل والأعطال الفنية:",
     pdfSolution:"الحل والقطع المستبدلة:",
@@ -470,6 +539,7 @@ const I18N={
 };
 
 let lang=localStorage.getItem("app_lang")==="ar"?"ar":"ckb";
+let theme=localStorage.getItem(STORAGE_THEME_KEY)==="light"?"light":"dark";
 let pdfLang=lang;
 const t=(l=lang)=>I18N[l];
 const trSys=(v,l=lang)=>t(l).sysMap[v]||v||"";
@@ -484,6 +554,23 @@ function getAllStatuses(){
   return [...new Set([...BASE_STATUSES,...loadSavedList(STORAGE_ST_KEY)])];
 }
 
+function applyTheme(){
+  document.body.classList.toggle("light-mode",theme==="light");
+  const label=theme==="light"?t().themeDark:t().themeLight;
+  $("btn-theme-login").textContent=label;
+  $("btn-theme-app").textContent=label;
+  const metaTheme=document.querySelector('meta[name="theme-color"]');
+  if(metaTheme)metaTheme.setAttribute("content",theme==="light"?"#f1f5f9":"#0b0f17");
+}
+
+function toggleTheme(){
+  theme=theme==="dark"?"light":"dark";
+  localStorage.setItem(STORAGE_THEME_KEY,theme);
+  applyTheme();
+}
+$("btn-theme-login").onclick=toggleTheme;
+$("btn-theme-app").onclick=toggleTheme;
+
 function showAlert(msg,type="success"){
   alertState={msg,type};
   const el=$("app-alert");el.textContent=msg;el.className=`alert alert-${type}`;
@@ -491,10 +578,8 @@ function showAlert(msg,type="success"){
 }
 
 function toggleCustomBoxes(){
-  const isCustomSys=$("f-system").value===CUSTOM_OPT;
-  const isCustomSt=$("f-status").value===CUSTOM_OPT;
-  $("custom-system-box").classList.toggle("hidden",!isCustomSys);
-  $("custom-status-box").classList.toggle("hidden",!isCustomSt);
+  $("custom-system-box").classList.toggle("hidden",$("f-system").value!==CUSTOM_OPT);
+  $("custom-status-box").classList.toggle("hidden",$("f-status").value!==CUSTOM_OPT);
 }
 
 function populateSelects(){
@@ -552,6 +637,7 @@ function applyLang(){
   $("lbl-custom-status").textContent=d.customStatusLbl;$("f-custom-status").placeholder=d.customStatusPh;$("lbl-save-status").textContent=d.saveStatusLbl;
   $("lbl-f-amount").textContent=d.fAmount;$("f-amount").placeholder=d.fAmountPh;
   $("lbl-f-payment").textContent=d.fPayment;$("f-payment").placeholder=d.fPaymentPh;
+  $("lbl-f-materials").textContent=d.fMaterials;$("f-materials").placeholder=d.fMaterialsPh;
   $("lbl-f-details").textContent=d.fDetails;$("f-details").placeholder=d.fDetailsPh;
   $("lbl-f-solution").textContent=d.fSolution;$("f-solution").placeholder=d.fSolutionPh;
   $("lbl-f-notes").textContent=d.fNotes;$("f-notes").placeholder=d.fNotesPh;
@@ -562,6 +648,7 @@ function applyLang(){
   $("btn-share-pdf").textContent=d.pdfShare;
   $("btn-print-pdf").textContent=d.pdfPrint;
   if(!$("login-error").classList.contains("hidden"))$("login-error").textContent=d.loginErr;
+  applyTheme();
   populateSelects();
   renderLogs();
   if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
@@ -615,7 +702,7 @@ onAuthStateChanged(auth,user=>{
 
 const getFiltered=()=>{
   const q=$("search-input").value.trim().toLowerCase(),sys=$("filter-system").value,st=$("filter-status").value;
-  return allLogs.filter(l=>(!sys||l.system===sys)&&(!st||l.status===st)&&(!q||[l.title,l.site,l.brand,l.amount,l.payment,l.details,l.solution,l.notes,l.date,trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q)));
+  return allLogs.filter(l=>(!sys||l.system===sys)&&(!st||l.status===st)&&(!q||[l.title,l.site,l.brand,l.amount,l.payment,l.materials,l.details,l.solution,l.notes,l.date,trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q)));
 };
 
 function renderLogs(){
@@ -623,7 +710,9 @@ function renderLogs(){
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(allLogs.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
   $("logs-container").innerHTML=list.map(l=>`<article class="log-card" data-id="${esc(l.id)}">
     <div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></div>
-    <div class="log-meta"><span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}${l.amount?`<span class="meta-pill auto-dir">💰 ${esc(l.amount)}</span>`:""}${l.payment?`<span class="meta-pill auto-dir">💳 ${esc(l.payment)}</span>`:""}</div>
+    <div class="log-meta"><span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}</div>
+    ${(l.amount||l.payment)?`<div class="log-section" style="border-right-color:var(--accent)"><strong style="color:var(--accent)">💰 ${esc(d.lblAmount)}</strong><span class="auto-dir">${esc(l.amount||"-")}${l.payment?`\n💳 ${esc(d.lblPayment)} ${esc(l.payment)}`:""}</span></div>`:""}
+    ${l.materials?`<div class="log-section" style="border-right-color:var(--purple)"><strong style="color:var(--purple)">🛒 ${esc(d.lblMaterials)}</strong><span class="auto-dir">${esc(l.materials)}</span></div>`:""}
     ${l.details?`<div class="log-section"><strong>${esc(d.lblDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
     ${l.solution?`<div class="log-section" style="border-right-color:var(--green)"><strong style="color:var(--green)">${esc(d.lblSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
     ${l.notes?`<div class="log-section" style="border-right-color:var(--cyan)"><strong style="color:var(--cyan)">${esc(d.lblNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
@@ -727,6 +816,7 @@ function renderPdfContent(){
       ${l.amount?`<div class="pdf-field"><b>${esc(d.pdfAmount)}</b> <span class="auto-dir">${esc(l.amount)}</span></div>`:""}
       ${l.payment?`<div class="pdf-field"><b>${esc(d.pdfPayment)}</b> <span class="auto-dir">${esc(l.payment)}</span></div>`:""}
     </div>
+    ${l.materials?`<div class="pdf-block" style="border-right-color:#7e22ce"><strong>${esc(d.pdfMaterials)}</strong><span class="auto-dir">${esc(l.materials)}</span></div>`:""}
     ${l.details?`<div class="pdf-block"><strong>${esc(d.pdfDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
     ${l.solution?`<div class="pdf-block" style="border-right-color:#10b981"><strong>${esc(d.pdfSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
     ${l.notes?`<div class="pdf-block" style="border-right-color:#06b6d4"><strong>${esc(d.pdfNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
