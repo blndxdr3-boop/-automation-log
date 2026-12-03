@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 :root{
@@ -167,24 +167,36 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
 .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-#pdf-paper{background:#fff;color:#111827;padding:28px;border-radius:8px;direction:rtl;font-family:'Vazirmatn',sans-serif;animation:fadeUp .22s ease}
-.pdf-header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1e293b;padding-bottom:14px;margin-bottom:18px;gap:12px}
-.pdf-header h1{font-size:1.22rem;color:#0f172a;margin-bottom:4px}.pdf-header p{font-size:.82rem;color:#475569}
-.pdf-entry{border:1px solid #cbd5e1;border-radius:8px;padding:14px;margin-bottom:14px;page-break-inside:avoid}
-.pdf-entry-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px;gap:8px}
-.pdf-entry-title{font-size:1rem;font-weight:700;color:#0f172a}
-.pdf-status{font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
-.pdf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;font-size:.84rem}
-.pdf-field{background:#f8fafc;padding:6px 10px;border-radius:6px;border:1px solid #e2e8f0}.pdf-field b{color:#334155;margin-inline-end:4px}
-.pdf-block{margin-top:8px;padding:8px 10px;background:#f8fafc;border-right:3px solid #f59e0b;border-radius:4px;font-size:.85rem;white-space:pre-wrap;word-break:break-word}
-.pdf-block strong{display:block;font-size:.78rem;color:#475569;margin-bottom:3px}
-.pdf-sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;padding-top:12px;border-top:1px dashed #cbd5e1;font-size:.82rem;color:#334155}
-.pdf-sign-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 12px;min-height:64px}
-.pdf-footer{margin-top:16px;padding-top:10px;border-top:1px solid #cbd5e1;text-align:center;font-size:.75rem;color:#64748b}
+/* Official & High-Contrast Contract PDF Styles */
+#pdf-paper{
+  --pdf-font:'IBM Plex Sans Arabic','Noto Naskh Arabic','Vazirmatn',serif;
+  background:#ffffff;color:#090d16;padding:28px;border-radius:8px;direction:rtl;
+  font-family:var(--pdf-font);animation:fadeUp .22s ease
+}
+#pdf-paper *,#pdf-paper *::before,#pdf-paper *::after{font-family:var(--pdf-font)}
+.pdf-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #0f172a;padding-bottom:14px;margin-bottom:18px;gap:14px}
+.pdf-brand-row{display:flex;align-items:center;gap:12px}
+.pdf-logo-box{width:50px;height:50px;border-radius:12px;border:1.5px solid #0f172a;background:#f8fafc;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.pdf-logo-box img{width:100%;height:100%;object-fit:cover;display:block}
+.pdf-header h1{font-size:1.22rem;font-weight:700;color:#090d16;margin-bottom:3px;line-height:1.4}
+.pdf-header p{font-size:.84rem;font-weight:500;color:#1e293b}
+.pdf-meta-box{text-align:left;font-size:.82rem;color:#0f172a;font-weight:600}
+.pdf-entry{border:1.5px solid #334155;border-radius:8px;padding:14px;margin-bottom:14px;page-break-inside:avoid;background:#ffffff}
+.pdf-entry-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #475569;padding-bottom:8px;margin-bottom:10px;gap:8px}
+.pdf-entry-title{font-size:1.02rem;font-weight:700;color:#090d16}
+.pdf-status{font-size:.8rem;font-weight:700;padding:3px 11px;border-radius:999px;background:#e2e8f0;color:#090d16;border:1.5px solid #334155}
+.pdf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;font-size:.86rem}
+.pdf-field{background:#f1f5f9;padding:7px 10px;border-radius:6px;border:1px solid #64748b;color:#090d16}
+.pdf-field b{color:#090d16;font-weight:700;margin-inline-end:4px}
+.pdf-block{margin-top:8px;padding:9px 11px;background:#f8fafc;border:1px solid #94a3b8;border-right:4px solid #b45309;border-radius:4px;font-size:.88rem;color:#090d16;white-space:pre-wrap;word-break:break-word}
+.pdf-block strong{display:block;font-size:.82rem;font-weight:700;color:#0f172a;margin-bottom:4px}
+.pdf-sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;padding-top:12px;border-top:1.5px dashed #334155;font-size:.85rem;color:#090d16;font-weight:600}
+.pdf-sign-box{background:#f8fafc;border:1.5px solid #475569;border-radius:6px;padding:10px 12px;min-height:68px}
+.pdf-footer{margin-top:16px;padding-top:10px;border-top:1.5px solid #334155;text-align:center;font-size:.78rem;font-weight:600;color:#1e293b}
 
 @media(max-width:960px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}.toolbar,.form-grid-2,.pdf-grid,.pdf-sign-grid{grid-template-columns:1fr}#pdf-paper{padding:16px}.top-center-pill{font-size:.86rem;padding:6px 10px}}
-@media print{body *{visibility:hidden}#pdf-paper,#pdf-paper *{visibility:visible}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0}}
+@media print{body *{visibility:hidden}#pdf-paper,#pdf-paper *{visibility:visible;color:#000000!important}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0;background:#ffffff!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -366,7 +378,7 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
       </div>
       <div class="form-group">
         <div class="lbl-row"><label id="lbl-f-notes" for="f-notes">تێبینی و کاری داهاتوو</label><button type="button" class="pencil-btn" data-field="fNotes" title="Edit label">✏️</button></div>
-        <input type="text" id="f-notes" class="auto-dir" placeholder="نموونە: وەرگرتنی باکئەپ لە سەردانی داهاتوودا..."/>
+        <textarea id="f-notes" class="auto-dir compact-ta" placeholder="نموونە: وەرگرتنی باکئەپ لە سەردانی داهاتوودا..."></textarea>
       </div>
       <div class="modal-footer" style="padding:14px 0 0;border-top:1px solid var(--border)">
         <button type="button" id="btn-cancel-modal" class="btn btn-secondary">پاشگەزبوونەوە</button>
@@ -662,6 +674,7 @@ $("log-form").addEventListener("click",e=>{
     saveCustomLabel(fieldKey,inp.value);
     inp.remove();lbl.classList.remove("hidden");pBtn.classList.remove("hidden");
     applyFormFieldLabels();
+    if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
   };
   inp.onblur=commit;
   inp.onkeydown=ev=>{
@@ -876,24 +889,50 @@ $("btn-export-all-pdf").onclick=()=>{const list=getFiltered();if(!list.length)re
 
 function renderPdfContent(){
   if(!pdfState)return;
-  const d=t(pdfLang),{list,mode}=pdfState;
+  const d=t(pdfLang),customLbl=loadCustomLabels(),{list,mode}=pdfState;
   const title=mode==="single"?d.contractSingle(list[0]?.title||""):d.contractAll;
+  const lblSite=customLbl.fSite||d.pdfSite;
+  const lblDate=customLbl.fDate||d.pdfWorkDate;
+  const lblSystem=customLbl.fSystem||d.pdfSystem;
+  const lblBrand=customLbl.fBrand||d.pdfBrand;
+  const lblAmount=customLbl.fAmount||d.pdfAmount;
+  const lblPayment=customLbl.fPayment||d.pdfPayment;
+  const lblMaterials=customLbl.fMaterials||d.pdfMaterials;
+  const lblDetails=customLbl.fDetails||d.pdfDetails;
+  const lblSolution=customLbl.fSolution||d.pdfSolution;
+  const lblNotes=customLbl.fNotes||d.pdfNotes;
+
   setText("btn-pdf-lang",pdfLang==="ar"?d.pdfLangBtn:t("ar").pdfLangBtn);
-  $("pdf-paper").innerHTML=`<div class="pdf-header"><div><h1 class="auto-dir">${esc(title)}</h1><p>${esc(d.contractSub)}</p></div><div style="text-align:left;font-size:.8rem;color:#475569"><div><strong>${esc(d.pdfDate)}</strong> <span dir="ltr">${new Date().toLocaleDateString("en-GB")}</span></div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>
+  $("pdf-paper").innerHTML=`<div class="pdf-header">
+    <div class="pdf-brand-row">
+      <div class="pdf-logo-box">
+        <img src="icon.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"/>
+        <span style="display:none;font-size:22px">⚙️</span>
+      </div>
+      <div>
+        <h1 class="auto-dir">${esc(title)}</h1>
+        <p>${esc(d.contractSub)}</p>
+      </div>
+    </div>
+    <div class="pdf-meta-box">
+      <div><strong>${esc(d.pdfDate)}</strong> <span dir="ltr">${new Date().toLocaleDateString("en-GB")}</span></div>
+      <div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div>
+    </div>
+  </div>
   ${list.map((l,i)=>`<div class="pdf-entry">
     <div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span></div>
     <div class="pdf-grid">
-      <div class="pdf-field"><b>${esc(d.pdfSite)}</b> <span class="auto-dir">${esc(l.site)}</span></div>
-      <div class="pdf-field"><b>${esc(d.pdfWorkDate)}</b> <span dir="ltr">${esc(l.date)}</span></div>
-      <div class="pdf-field"><b>${esc(d.pdfSystem)}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div>
-      <div class="pdf-field"><b>${esc(d.pdfBrand)}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div>
-      ${l.amount?`<div class="pdf-field"><b>${esc(d.pdfAmount)}</b> <span class="auto-dir">${esc(l.amount)}</span></div>`:""}
-      ${l.payment?`<div class="pdf-field"><b>${esc(d.pdfPayment)}</b> <span class="auto-dir">${esc(l.payment)}</span></div>`:""}
+      <div class="pdf-field"><b>${esc(lblSite)}</b> <span class="auto-dir">${esc(l.site)}</span></div>
+      <div class="pdf-field"><b>${esc(lblDate)}</b> <span dir="ltr">${esc(l.date)}</span></div>
+      <div class="pdf-field"><b>${esc(lblSystem)}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div>
+      <div class="pdf-field"><b>${esc(lblBrand)}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div>
+      ${l.amount?`<div class="pdf-field"><b>${esc(lblAmount)}</b> <span class="auto-dir">${esc(l.amount)}</span></div>`:""}
+      ${l.payment?`<div class="pdf-field"><b>${esc(lblPayment)}</b> <span class="auto-dir">${esc(l.payment)}</span></div>`:""}
     </div>
-    ${l.materials?`<div class="pdf-block" style="border-right-color:#7e22ce"><strong>${esc(d.pdfMaterials)}</strong><span class="auto-dir">${esc(l.materials)}</span></div>`:""}
-    ${l.details?`<div class="pdf-block"><strong>${esc(d.pdfDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
-    ${l.solution?`<div class="pdf-block" style="border-right-color:#10b981"><strong>${esc(d.pdfSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
-    ${l.notes?`<div class="pdf-block" style="border-right-color:#06b6d4"><strong>${esc(d.pdfNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
+    ${l.materials?`<div class="pdf-block" style="border-right-color:#6b21a8"><strong>${esc(lblMaterials)}</strong><span class="auto-dir">${esc(l.materials)}</span></div>`:""}
+    ${l.details?`<div class="pdf-block"><strong>${esc(lblDetails)}</strong><span class="auto-dir">${esc(l.details)}</span></div>`:""}
+    ${l.solution?`<div class="pdf-block" style="border-right-color:#047857"><strong>${esc(lblSolution)}</strong><span class="auto-dir">${esc(l.solution)}</span></div>`:""}
+    ${l.notes?`<div class="pdf-block" style="border-right-color:#0e7490"><strong>${esc(lblNotes)}</strong><span class="auto-dir">${esc(l.notes)}</span></div>`:""}
   </div>`).join("")}
   <div class="pdf-sign-grid"><div class="pdf-sign-box"><strong>${esc(d.signFirst)}</strong></div><div class="pdf-sign-box"><strong>${esc(d.signSecond)}</strong></div></div>
   <div class="pdf-footer">${esc(d.pdfFooter)}</div>`;
