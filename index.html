@@ -417,6 +417,7 @@ const auth=getAuth(app),db=getFirestore(app),logsRef=collection(db,"automation_l
 const $=id=>document.getElementById(id),setText=(id,v)=>{if($(id))$(id).textContent=v;};
 const FIELDS=["title","site","date","brand","amount","payment","materials","details","solution","notes"];
 const FIELD_KEYS=["fTitle","fSite","fDate","fSystem","fBrand","fStatus","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
+const labelIdForKey=k=>"lbl-f-"+k.slice(1).toLowerCase();
 const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]):"";
 const todayISO=()=>new Date().toISOString().split("T")[0],TRASH_MS=30*24*60*60*1000,CUSTOM_FILTER_OPT="__CUSTOM_FILTER__";
 
@@ -637,7 +638,7 @@ function populateSelects(){
   toggleCustomFilterInput();syncSearchAndFilterUI();
 }
 
-const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText("lbl-"+k.replace("f","f-"),fieldLabel(k)));
+const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText(labelIdForKey(k),fieldLabel(k)));
 const updateTrashCount=()=>setText("btn-open-trash",t().trashBtn(trashLogs().length));
 
 function refreshLiveViews(){
