@@ -83,20 +83,44 @@ body.light-mode .btn-danger{color:#b91c1c;background:rgba(220,38,38,.12);border-
 body.light-mode .alert-error{color:#991b1b;background:rgba(220,38,38,.1)}
 body.light-mode .alert-success{color:#065f46;background:rgba(5,150,105,.12)}
 
-header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 14px;transition:background-color .25s ease,border-color .25s ease}
-.top-bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.top-logo-wrap{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ea580c);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:transform .2s ease}
+header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:8px 14px;transition:background-color .25s ease,border-color .25s ease}
+.top-bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top-logo-wrap{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ea580c);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:transform .2s ease}
 .top-logo-wrap:hover{transform:scale(1.05)}
 .top-logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-.top-center-pill{flex:1;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 16px;text-align:center;font-size:.96rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background-color .25s ease,border-color .25s ease}
-.top-left-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.icon-circle-btn{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:700;cursor:pointer;border:1px solid var(--border);transition:transform .16s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+
+/* Top Search Bar & Filter Trigger */
+.top-search-box{position:relative;flex:1;max-width:440px;min-width:0;display:flex;align-items:center}
+.top-search-input{
+  width:100%;height:38px;padding:6px 34px 6px 36px;border-radius:999px;
+  font-size:.86rem;background:var(--surface);border:1px solid var(--border);color:var(--text)
+}
+.top-search-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(245,158,11,.18)}
+.search-ico{position:absolute;right:12px;font-size:.85rem;color:var(--muted);pointer-events:none;line-height:1}
+.search-clear-btn{
+  position:absolute;left:8px;width:22px;height:22px;border-radius:50%;border:none;
+  background:var(--surface-2);color:var(--muted);font-size:.75rem;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:color .15s ease,background-color .15s ease
+}
+.search-clear-btn:hover{color:var(--text);background:var(--border)}
+
+.top-left-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.icon-circle-btn{position:relative;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:700;cursor:pointer;border:1px solid var(--border);transition:transform .16s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
 .icon-circle-btn:hover{transform:translateY(-1px)}
 .icon-circle-btn:active{transform:scale(.93)}
 .btn-plus-circle{background:var(--accent);color:#0b0f17;border-color:transparent;box-shadow:0 4px 14px rgba(245,158,11,.28)}
 .btn-plus-circle:hover{background:var(--accent-hover);box-shadow:0 6px 18px rgba(245,158,11,.36)}
-.btn-menu-circle{background:var(--surface-2);color:var(--text)}
-.btn-menu-circle:hover{border-color:var(--accent)}
+.btn-menu-circle,.btn-filter-circle{background:var(--surface-2);color:var(--text)}
+.btn-menu-circle:hover,.btn-filter-circle:hover,.btn-filter-circle.active{border-color:var(--accent)}
+.filter-dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface-2)}
+
+.filter-popover{
+  max-width:1120px;margin:8px auto 2px;padding:10px 12px;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;
+  animation:fadeUp .18s ease
+}
+.filter-popover select{padding:8px 12px;font-size:.86rem;border-radius:9px}
 
 .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:60;display:flex;justify-content:flex-start;opacity:0;pointer-events:none;transition:opacity .24s ease}
 .drawer-backdrop.open{opacity:1;pointer-events:auto}
@@ -112,12 +136,11 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .drawer-btn{width:100%;justify-content:flex-start;padding:11px 14px;border-radius:11px;font-size:.9rem}
 .drawer-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
 
-main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
-.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
-.stat-card,.toolbar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:transform .18s ease,border-color .2s ease,background-color .25s ease}
-.stat-card{padding:14px 16px}.stat-card:hover{transform:translateY(-2px);border-color:var(--card-hover)}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;transition:transform .18s ease,border-color .2s ease,background-color .25s ease}
+.stat-card:hover{transform:translateY(-2px);border-color:var(--card-hover)}
 .stat-label{font-size:.78rem;color:var(--muted);margin-bottom:4px}.stat-val{font-size:1.45rem;font-weight:800}
-.toolbar{padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:20px;align-items:center}
 
 .logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .log-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .16s ease,border-color .2s ease,background-color .25s ease,box-shadow .2s ease;animation:fadeUp .24s cubic-bezier(.22,1,.36,1) both}
@@ -167,7 +190,6 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
 .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-/* Official & High-Contrast Contract PDF Styles */
 #pdf-paper{
   --pdf-font:'IBM Plex Sans Arabic','Noto Naskh Arabic','Vazirmatn',serif;
   background:#ffffff;color:#090d16;padding:28px;border-radius:8px;direction:rtl;
@@ -195,7 +217,14 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
 .pdf-footer{margin-top:16px;padding-top:10px;border-top:1.5px solid #334155;text-align:center;font-size:.78rem;font-weight:600;color:#1e293b}
 
 @media(max-width:960px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}.toolbar,.form-grid-2,.pdf-grid,.pdf-sign-grid{grid-template-columns:1fr}#pdf-paper{padding:16px}.top-center-pill{font-size:.86rem;padding:6px 10px}}
+@media(max-width:768px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid-2,.pdf-grid,.pdf-sign-grid,.filter-popover{grid-template-columns:1fr}
+  #pdf-paper{padding:16px}
+  .top-logo-wrap{width:35px;height:35px}
+  .icon-circle-btn{width:35px;height:35px;font-size:.98rem}
+  .top-search-input{height:35px;font-size:.82rem}
+}
 @media print{body *{visibility:hidden}#pdf-paper,#pdf-paper *{visibility:visible;color:#000000!important}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0;background:#ffffff!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -222,15 +251,25 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
 <div id="app-screen" class="hidden">
   <header>
     <div class="top-bar">
-      <div class="top-logo-wrap" title="Automation Log">
+      <div class="top-logo-wrap" title="تۆماری کاری ئۆتۆمەیشن">
         <img src="icon.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"/>
-        <span style="display:none;font-size:20px">⚙️</span>
+        <span style="display:none;font-size:18px">⚙️</span>
       </div>
-      <div class="top-center-pill" id="app-title">تۆماری کاری ئۆتۆمەیشن</div>
+      <div class="top-search-box">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input type="text" id="search-input" class="top-search-input auto-dir" placeholder="گەڕان بەدوای کارگە، ناونیشان، PLC..."/>
+        <button type="button" id="btn-clear-search" class="search-clear-btn hidden" aria-label="Clear">✕</button>
+      </div>
       <div class="top-left-actions">
+        <button type="button" id="btn-toggle-filter" class="icon-circle-btn btn-filter-circle" aria-label="Filter">🎛️<span id="filter-active-dot" class="filter-dot hidden"></span></button>
         <button type="button" id="btn-open-add" class="icon-circle-btn btn-plus-circle" aria-label="Add">+</button>
         <button type="button" id="btn-open-drawer" class="icon-circle-btn btn-menu-circle" aria-label="Menu">☰</button>
       </div>
+    </div>
+    <div id="filter-popover" class="filter-popover hidden">
+      <select id="filter-system"></select>
+      <select id="filter-status"></select>
+      <button type="button" id="btn-clear-filters" class="btn btn-secondary btn-sm">پاککردنەوە</button>
     </div>
   </header>
 
@@ -270,12 +309,6 @@ body.light-mode .status-issue{color:#b91c1c;background:rgba(220,38,38,.12)}
       <div class="stat-card"><div class="stat-label" id="st-lbl-active">لە کاردایە / پارچە</div><div class="stat-val" id="stat-active" style="color:var(--accent)">0</div></div>
       <div class="stat-card"><div class="stat-label" id="st-lbl-payment">کێشەی پارە</div><div class="stat-val" id="stat-payment" style="color:var(--purple)">0</div></div>
       <div class="stat-card"><div class="stat-label" id="st-lbl-issue">کێشەی هەیە</div><div class="stat-val" id="stat-issue" style="color:var(--red)">0</div></div>
-    </div>
-    <div class="toolbar">
-      <input type="text" id="search-input" class="auto-dir" placeholder="گەڕان بەدوای کارگە، ناونیشان، مۆدێلی PLC، کێشە یان چارەسەر..."/>
-      <select id="filter-system"></select>
-      <select id="filter-status"></select>
-      <button type="button" id="btn-clear-filters" class="btn btn-secondary">پاککردنەوە</button>
     </div>
     <div id="logs-container" class="logs-grid"></div>
   </main>
@@ -443,13 +476,13 @@ const I18N={
     loginTitle:"تۆماری ئەندازیاری ئۆتۆمەیشن",loginSub:"چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان",
     loginEmail:"ئیمەیڵ",loginPass:"وشەی نهێنی",loginBtn:"چوونەژوورەوە",loginWait:"چاوەڕێ بە...",
     loginErr:"ئیمەیڵ یان وشەی نهێنی هەڵەیە، تکایە دڵنیابەرەوە و دووبارە هەوڵ بدە.",
-    appTitle:"تۆماری کاری ئۆتۆمەیشن",addAria:"تۆمارکردنی کاری نوێ",menuAria:"کردنەوەی مێنیو",
+    appTitle:"تۆماری کاری ئۆتۆمەیشن",addAria:"تۆمارکردنی کاری نوێ",menuAria:"کردنەوەی مێنیو",filterAria:"فلتەرکردن",
     exportAll:"📄 PDFـی هەموو کارەکان",trashBtn:n=>`🗑️ سەبەتەی سڕدراوەکان (${n})`,trashTitle:"سەبەتەی سڕدراوەکان (ماوەی ٣٠ ڕۆژ)",
     trashEmpty:"سەبەتەی سڕدراوەکان بەتاڵە.",trashDays:d=>`${d} ڕۆژ ماوە`,restoreBtn:"↩️ گەڕاندنەوە",permDelBtn:"❌ سڕینەوەی یەکجارەکی",
     restored:"پڕۆژەکە گەڕێندرایەوە بۆ لیستی سەرەکی.",movedTrash:"پڕۆژەکە برایە سەبەتەی سڕدراوەکان.",permDeleted:"پڕۆژەکە بە یەکجاری سڕایەوە.",
     logout:"🚪 دەرچوون",
     stTotal:"کۆی تۆمارەکان",stDone:"تەواوبوو",stActive:"لە کاردایە / پارچە",stPayment:"کێشەی پارە",stIssue:"کێشەی هەیە",
-    searchPh:"گەڕان بەدوای کارگە، ناونیشان، مۆدێلی PLC، کێشە یان چارەسەر...",
+    searchPh:"گەڕان بەدوای کارگە، ناونیشان، PLC...",
     allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
     customSystemOpt:"+ سیستەمی تایبەت / زیادکردن...",customStatusOpt:"+ دۆخی تایبەت / زیادکردن...",
     customSystemLbl:"ناوی سیستەمی تایبەت بنووسە *",customSystemPh:"نموونە: PID / Servo Drive / Weighing System",
@@ -504,13 +537,13 @@ const I18N={
     loginTitle:"سجل مهندس الأتمتة",loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",
     loginEmail:"البريد الإلكتروني",loginPass:"كلمة المرور",loginBtn:"تسجيل الدخول",loginWait:"يرجى الانتظار...",
     loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
-    appTitle:"سجل أعمال الأتمتة",addAria:"تسجيل عمل جديد",menuAria:"فتح القائمة",
+    appTitle:"سجل أعمال الأتمتة",addAria:"تسجيل عمل جديد",menuAria:"فتح القائمة",filterAria:"تصفية",
     exportAll:"📄 PDF لجميع الأعمال",trashBtn:n=>`🗑️ سلة المحذوفات (${n})`,trashTitle:"سلة المحذوفات (لمدة ٣٠ يوماً)",
     trashEmpty:"سلة المحذوفات فارغة.",trashDays:d=>`متبقي ${d} يوم`,restoreBtn:"↩️ استعادة",permDelBtn:"❌ حذف نهائي",
     restored:"تمت استعادة المشروع إلى القائمة الرئيسية.",movedTrash:"تم نقل المشروع إلى سلة المحذوفات.",permDeleted:"تم حذف المشروع نهائياً.",
     logout:"🚪 تسجيل الخروج",
     stTotal:"إجمالي السجلات",stDone:"مكتمل",stActive:"قيد التنفيذ / قطعة",stPayment:"مشكلة مالية",stIssue:"يوجد عطل",
-    searchPh:"بحث عن مصنع، عنوان، موديل PLC، عطل أو حل...",
+    searchPh:"بحث عن مصنع، عنوان، PLC...",
     allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
     customSystemOpt:"+ نظام مخصص / إضافة...",customStatusOpt:"+ حالة مخصصة / إضافة...",
     customSystemLbl:"اكتب اسم النظام المخصص *",customSystemPh:"مثال: PID / Servo Drive / Weighing System",
@@ -569,6 +602,24 @@ const fieldLabel=k=>loadCustomLabels()[k]||t()[k];
 const activeLogs=()=>allLogs.filter(l=>!l.deletedAt);
 const trashLogs=()=>allLogs.filter(l=>Boolean(l.deletedAt));
 
+function syncSearchAndFilterUI(){
+  const hasQ=Boolean($("search-input").value.trim());
+  const hasF=Boolean($("filter-system").value||$("filter-status").value);
+  $("btn-clear-search").classList.toggle("hidden",!hasQ);
+  $("filter-active-dot").classList.toggle("hidden",!hasF);
+  $("btn-toggle-filter").classList.toggle("active",hasF||!$("filter-popover").classList.contains("hidden"));
+}
+
+$("btn-toggle-filter").onclick=()=>{
+  $("filter-popover").classList.toggle("hidden");
+  syncSearchAndFilterUI();
+};
+$("btn-clear-search").onclick=()=>{
+  $("search-input").value="";
+  syncSearchAndFilterUI();
+  renderLogs();
+};
+
 function openDrawer(){
   if(drawerTimer){clearTimeout(drawerTimer);drawerTimer=null;}
   const el=$("side-drawer");el.classList.remove("hidden");el.setAttribute("aria-hidden","false");
@@ -614,6 +665,7 @@ function populateSelects(){
   $("f-system").value=[...systems,CUSTOM_OPT].includes(pmSys)?pmSys:"PLC";
   $("f-status").value=[...statuses,CUSTOM_OPT].includes(pmSt)?pmSt:"تەواوبوو";
   toggleCustomBoxes();
+  syncSearchAndFilterUI();
 }
 
 const setText=(id,val)=>{$(id).textContent=val;};
@@ -633,7 +685,7 @@ function applyLang(){
   setText("btn-lang-login",d.langBtn);setText("btn-lang-app",d.langBtn);
   setText("login-title",d.loginTitle);setText("login-sub",d.loginSub);
   setText("lbl-login-email",d.loginEmail);setText("lbl-login-pass",d.loginPass);setText("login-btn",d.loginBtn);
-  setText("app-title",d.appTitle);
+  $("btn-toggle-filter").setAttribute("aria-label",d.filterAria);$("btn-toggle-filter").title=d.filterAria;
   $("btn-open-add").setAttribute("aria-label",d.addAria);$("btn-open-add").title=d.addAria;
   $("btn-open-drawer").setAttribute("aria-label",d.menuAria);$("btn-open-drawer").title=d.menuAria;
   setText("drawer-title",d.drawerTitle);setText("drawer-account-lbl",d.accountLbl);
@@ -829,8 +881,14 @@ $("trash-modal-body").addEventListener("click",async e=>{
   }
 });
 
-$("search-input").oninput=$("filter-system").onchange=$("filter-status").onchange=renderLogs;
-$("btn-clear-filters").onclick=()=>{$("search-input").value=$("filter-system").value=$("filter-status").value="";renderLogs();};
+$("search-input").addEventListener("input",()=>{syncSearchAndFilterUI();renderLogs();});
+$("filter-system").addEventListener("change",()=>{syncSearchAndFilterUI();renderLogs();});
+$("filter-status").addEventListener("change",()=>{syncSearchAndFilterUI();renderLogs();});
+$("btn-clear-filters").onclick=()=>{
+  $("filter-system").value=$("filter-status").value="";
+  syncSearchAndFilterUI();
+  renderLogs();
+};
 
 function setCustomField(selectId,inputId,list,val){
   const v=val||(selectId==="f-system"?"PLC":"تەواوبوو");
