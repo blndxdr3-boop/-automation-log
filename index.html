@@ -54,15 +54,15 @@ body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;tra
 @keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes backdropIn{from{opacity:0}to{opacity:1}}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulseSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 
-.spinner{width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite;display:inline-block;flex-shrink:0}
+.btn-logo-spin{width:18px;height:18px;border-radius:50%;object-fit:cover;display:inline-block;flex-shrink:0;animation:pulseSoft 1.4s ease-in-out infinite}
 
 #login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,rgba(245,158,11,.12),transparent 45%),radial-gradient(circle at bottom left,rgba(6,182,212,.1),transparent 45%),var(--bg);transition:background .25s ease}
 .login-card{position:relative;width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,.22);animation:modalPop .26s cubic-bezier(.22,1,.36,1)}
 .login-top-row{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
-.brand-badge{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ea580c);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(245,158,11,.25);animation:pulseSoft 3.5s ease-in-out infinite}
+.brand-badge{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ea580c);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 auto 16px;box-shadow:0 8px 24px rgba(245,158,11,.25);animation:pulseSoft 3.5s ease-in-out infinite}
+.brand-badge img{width:100%;height:100%;object-fit:cover;display:block}
 .login-card h1{text-align:center;font-size:1.35rem;margin-bottom:6px}
 .login-card p.sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:24px}
 
@@ -72,9 +72,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 textarea{resize:vertical;min-height:90px}
 .compact-ta{min-height:48px}
 .form-group{margin-bottom:14px}
-.custom-box{background:rgba(245,158,11,.07);border:1px dashed rgba(245,158,11,.45);border-radius:10px;padding:10px 12px;margin-top:8px;animation:fadeUp .2s ease}
-.check-row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.82rem;color:var(--text);cursor:pointer}
-.check-row input[type="checkbox"]{width:auto;margin:0;cursor:pointer}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:transform .15s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;white-space:nowrap}
 .btn:active:not(:disabled){transform:scale(.97)}
@@ -116,8 +113,9 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .btn-menu-circle:hover,.btn-filter-circle:hover,.btn-filter-circle.active{border-color:var(--accent)}
 .filter-dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface-2)}
 
-.filter-popover{max-width:1120px;margin:8px auto 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;animation:fadeUp .18s ease}
-.filter-popover select{padding:8px 12px;font-size:.86rem;border-radius:9px}
+.filter-popover{max-width:1120px;margin:8px auto 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;animation:fadeUp .18s ease}
+.filter-popover select,.filter-popover input{padding:8px 12px;font-size:.86rem;border-radius:9px}
+.filter-custom-status-wrap{grid-column:1/-1;animation:fadeUp .16s ease}
 
 .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:60;display:flex;justify-content:flex-start;opacity:0;pointer-events:none;transition:opacity .24s ease}
 .drawer-backdrop.open{opacity:1;pointer-events:auto}
@@ -177,9 +175,12 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
 
 .empty-state{grid-column:1/-1;text-align:center;padding:44px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted);animation:fadeUp .24s ease}
 
-.skeleton-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.skel-line{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--skeleton-base) 25%,var(--skeleton-shine) 50%,var(--skeleton-base) 75%);background-size:200% 100%;animation:shimmer 1.35s ease-in-out infinite}
-.skel-title{height:18px;width:58%}
+.skeleton-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.skeleton-card::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--skeleton-shine),transparent);animation:shimmer 1.4s ease-in-out infinite;pointer-events:none}
+.skel-head{display:flex;align-items:center;gap:10px}
+.skel-logo{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+.skel-line{height:14px;border-radius:8px;background:var(--skeleton-base)}
+.skel-title{height:16px;width:58%}
 .skel-row{display:flex;gap:6px}
 .skel-pill{height:22px;width:78px;border-radius:7px}
 
@@ -212,7 +213,7 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
 .pdf-sign-box{background:#f8fafc;border:1.5px solid #475569;border-radius:6px;padding:10px 12px;min-height:68px}
 .pdf-footer{margin-top:16px;padding-top:10px;border-top:1.5px solid #334155;text-align:center;font-size:.78rem;font-weight:600;color:#1e293b}
 
-@media(max-width:960px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.stats-grid{grid-template-columns:repeat(3,1fr)}.filter-popover{grid-template-columns:1fr 1fr auto}}
 @media(max-width:768px){
   .stats-grid{grid-template-columns:repeat(2,1fr)}
   .form-grid-2,.pdf-grid,.pdf-sign-grid,.filter-popover{grid-template-columns:1fr}
@@ -232,7 +233,7 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
       <button type="button" class="btn btn-theme btn-sm js-theme">☀️ دۆخی ڕۆژ</button>
       <button type="button" class="btn btn-lang btn-sm js-lang">🌐 عربي</button>
     </div>
-    <div class="brand-badge">⚙️</div>
+    <div class="brand-badge"><span class="js-logo" data-size="26px"></span></div>
     <h1 id="login-title">تۆماری ئەندازیاری ئۆتۆمەیشن</h1>
     <p class="sub" id="login-sub">چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان</p>
     <div id="login-error" class="alert alert-error hidden"></div>
@@ -262,7 +263,11 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
     <div id="filter-popover" class="filter-popover hidden">
       <select id="filter-system"></select>
       <select id="filter-status"></select>
+      <select id="filter-year"></select>
       <button type="button" id="btn-clear-filters" class="btn btn-secondary btn-sm">پاککردنەوە</button>
+      <div id="filter-custom-status-wrap" class="filter-custom-status-wrap hidden">
+        <input type="text" id="filter-custom-status" class="auto-dir" placeholder="دۆخی تایبەت بنووسە بۆ گەڕان..."/>
+      </div>
     </div>
   </header>
 
@@ -364,27 +369,11 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}
       </div>
       <div class="form-grid-2">
         <div class="form-group"><label id="lbl-f-date" for="f-date"></label><input type="date" id="f-date" dir="ltr" required/></div>
-        <div class="form-group">
-          <label id="lbl-f-system" for="f-system"></label>
-          <select id="f-system"></select>
-          <div id="custom-system-box" class="custom-box hidden">
-            <label id="lbl-custom-system" for="f-custom-system"></label>
-            <input type="text" id="f-custom-system" class="auto-dir"/>
-            <label class="check-row"><input type="checkbox" id="f-save-system" checked/><span id="lbl-save-system"></span></label>
-          </div>
-        </div>
+        <div class="form-group"><label id="lbl-f-system" for="f-system"></label><select id="f-system"></select></div>
       </div>
       <div class="form-grid-2">
         <div class="form-group"><label id="lbl-f-brand" for="f-brand"></label><input type="text" id="f-brand" class="auto-dir"/></div>
-        <div class="form-group">
-          <label id="lbl-f-status" for="f-status"></label>
-          <select id="f-status"></select>
-          <div id="custom-status-box" class="custom-box hidden">
-            <label id="lbl-custom-status" for="f-custom-status"></label>
-            <input type="text" id="f-custom-status" class="auto-dir"/>
-            <label class="check-row"><input type="checkbox" id="f-save-status" checked/><span id="lbl-save-status"></span></label>
-          </div>
-        </div>
+        <div class="form-group"><label id="lbl-f-status" for="f-status"></label><select id="f-status"></select></div>
       </div>
       <div class="form-grid-2">
         <div class="form-group"><label id="lbl-f-amount" for="f-amount"></label><textarea id="f-amount" class="auto-dir compact-ta"></textarea></div>
@@ -429,17 +418,17 @@ const $=id=>document.getElementById(id),setText=(id,v)=>{if($(id))$(id).textCont
 const FIELDS=["title","site","date","brand","amount","payment","materials","details","solution","notes"];
 const FIELD_KEYS=["fTitle","fSite","fDate","fSystem","fBrand","fStatus","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
 const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]):"";
-const todayISO=()=>new Date().toISOString().split("T")[0],TRASH_MS=30*24*60*60*1000,CUSTOM_OPT="__CUSTOM__";
+const todayISO=()=>new Date().toISOString().split("T")[0],TRASH_MS=30*24*60*60*1000,CUSTOM_FILTER_OPT="__CUSTOM_FILTER__";
 
 const DEFAULT_SYSTEMS=["PLC","HMI / SCADA","Inverter / VFD","تابڵۆی کارەبا","هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس"];
 const DEFAULT_STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی پارچە","کێشەی پارە","کێشەی هەیە"];
 const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting","کێشەی پارە":"status-payment","کێشەی هەیە":"status-issue"};
 const KEYS={sysList:"managed_systems_v1",stList:"managed_statuses_v1",theme:"app_theme_v1",lang:"app_lang",labels:"custom_field_labels_v1",contract:"custom_contract_v1"};
 
-const logoHtml=size=>`<img src="icon.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"/><span style="display:none;font-size:${size}">⚙️</span>`;
+const logoHtml=(size,cls="")=>`<img src="icon.png" alt="Logo"${cls?` class="${cls}"`:""} onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"/><span style="display:none;font-size:${size}">⚙️</span>`;
 document.querySelectorAll(".js-logo").forEach(el=>el.outerHTML=logoHtml(el.dataset.size||"18px"));
 
-const setBtn=(btn,txt,loading)=>{btn.disabled=loading;btn.innerHTML=loading?`<span class="spinner" aria-hidden="true"></span><span>${esc(txt)}</span>`:esc(txt);};
+const setBtn=(btn,txt,loading)=>{btn.disabled=loading;btn.innerHTML=loading?`${logoHtml("15px","btn-logo-spin")}<span>${esc(txt)}</span>`:esc(txt);};
 const readJson=(k,fb)=>{try{const r=localStorage.getItem(k);return r===null?fb:JSON.parse(r);}catch{return fb;}};
 const loadManagedList=(k,fb)=>{const a=readJson(k,fb);return Array.isArray(a)?a.map(x=>String(x||"").trim()).filter(Boolean):[...fb];};
 const saveManagedList=(k,arr)=>localStorage.setItem(k,JSON.stringify([...new Set(arr.map(x=>String(x||"").trim()).filter(Boolean))]));
@@ -486,12 +475,7 @@ const I18N={
     logout:"🚪 دەرچوون",
     stTotal:"کۆی تۆمارەکان",stDone:"تەواوبوو",stActive:"لە کاردایە / پارچە",stPayment:"کێشەی پارە",stIssue:"کێشەی هەیە",
     searchPh:"گەڕان بەدوای کارگە، ناونیشان، PLC...",allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
-    customSystemOpt:"+ سیستەمی تایبەت / زیادکردن...",customStatusOpt:"+ دۆخی تایبەت / زیادکردن...",
-    customSystemLbl:"ناوی سیستەمی تایبەت بنووسە *",customSystemPh:"نموونە: PID / Servo Drive / Weighing System",
-    saveSystemLbl:"پاشەکەوتکردنی ئەم سیستەمە بۆ تۆمارەکانی داهاتوو",
-    customStatusLbl:"دۆخی تایبەت بنووسە *",customStatusPh:"نموونە: چاوەڕێی تاقیکردنەوەی کارگە",
-    saveStatusLbl:"پاشەکەوتکردنی ئەم دۆخە بۆ تۆمارەکانی داهاتوو",
-    needCustomSystem:"تکایە ناوی سیستەمە تایبەتەکە بنووسە.",needCustomStatus:"تکایە دۆخی تایبەتەکە بنووسە.",
+    customFilterStatusOpt:"✏️ دۆخی تایبەت...",customFilterStatusPh:"دۆخێکی تایبەت بنووسە بۆ گەڕان...",allYears:"هەموو ساڵەکان",
     clearFilters:"پاککردنەوە",loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
     permErr:"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.",
     connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",
@@ -546,12 +530,7 @@ const I18N={
     logout:"🚪 تسجيل الخروج",
     stTotal:"إجمالي السجلات",stDone:"مكتمل",stActive:"قيد التنفيذ / قطعة",stPayment:"مشكلة مالية",stIssue:"يوجد عطل",
     searchPh:"بحث عن مصنع، عنوان، PLC...",allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
-    customSystemOpt:"+ نظام مخصص / إضافة...",customStatusOpt:"+ حالة مخصصة / إضافة...",
-    customSystemLbl:"اكتب اسم النظام المخصص *",customSystemPh:"مثال: PID / Servo Drive / Weighing System",
-    saveSystemLbl:"حفظ هذا النظام للسجلات المستقبلية",
-    customStatusLbl:"اكتب الحالة المخصصة *",customStatusPh:"مثال: بانتظار اختبار المصنع",
-    saveStatusLbl:"حفظ هذه الحالة للسجلات المستقبلية",
-    needCustomSystem:"يرجى كتابة اسم النظام المخصص.",needCustomStatus:"يرجى كتابة الحالة المخصصة.",
+    customFilterStatusOpt:"✏️ حالة مخصصة...",customFilterStatusPh:"اكتب حالة مخصصة للبحث...",allYears:"جميع السنوات",
     clearFilters:"مسح",loadErr:"تعذر جلب البيانات.",
     permErr:"مشكلة في صلاحيات قاعدة البيانات (Rules): يرجى التأكد في Firebase ضمن Firestore > Rules من وجود allow read, write: if request.auth != null;.",
     connErr:"حدث خطأ في الاتصال بقاعدة البيانات: ",
@@ -595,8 +574,13 @@ const fieldLabel=k=>loadCustomLabels()[k]||t()[k];
 const activeLogs=()=>allLogs.filter(l=>!l.deletedAt);
 const trashLogs=()=>allLogs.filter(l=>Boolean(l.deletedAt));
 
+const toggleCustomFilterInput=()=>$("filter-custom-status-wrap").classList.toggle("hidden",$("filter-status").value!==CUSTOM_FILTER_OPT);
+
 function syncSearchAndFilterUI(){
-  const hasQ=Boolean($("search-input").value.trim()),hasF=Boolean($("filter-system").value||$("filter-status").value);
+  const hasQ=Boolean($("search-input").value.trim());
+  const stVal=$("filter-status").value;
+  const hasCustomSt=stVal===CUSTOM_FILTER_OPT&&Boolean($("filter-custom-status").value.trim());
+  const hasF=Boolean($("filter-system").value||(stVal&&stVal!==CUSTOM_FILTER_OPT)||hasCustomSt||$("filter-year").value);
   $("btn-clear-search").classList.toggle("hidden",!hasQ);
   $("filter-active-dot").classList.toggle("hidden",!hasF);
   $("btn-toggle-filter").classList.toggle("active",hasF||!$("filter-popover").classList.contains("hidden"));
@@ -631,23 +615,26 @@ function showAlert(msg,type="success"){
   if(type==="success")setTimeout(()=>{if(alertState?.msg===msg){el.classList.add("hidden");alertState=null;}},3500);
 }
 
-const toggleCustomBoxes=()=>{
-  $("custom-system-box").classList.toggle("hidden",$("f-system").value!==CUSTOM_OPT);
-  $("custom-status-box").classList.toggle("hidden",$("f-status").value!==CUSTOM_OPT);
-};
+function getAvailableYears(){
+  const set=new Set([new Date().getFullYear().toString()]);
+  activeLogs().forEach(l=>{const y=(l.date||"").slice(0,4);if(/^\d{4}$/.test(y))set.add(y);});
+  return [...set].sort((a,b)=>b.localeCompare(a));
+}
 
 function populateSelects(){
-  const pfSys=$("filter-system").value,pfSt=$("filter-status").value,pmSys=$("f-system").value,pmSt=$("f-status").value;
-  const systems=getSystems(),statuses=getStatuses();
+  const pfSys=$("filter-system").value,pfSt=$("filter-status").value,pfYr=$("filter-year").value,pmSys=$("f-system").value,pmSt=$("f-status").value;
+  const systems=getSystems(),statuses=getStatuses(),years=getAvailableYears();
   $("filter-system").innerHTML=`<option value="">${esc(t().allSystems)}</option>`+systems.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("");
-  $("filter-status").innerHTML=`<option value="">${esc(t().allStatuses)}</option>`+statuses.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
-  $("f-system").innerHTML=systems.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("")+`<option value="${CUSTOM_OPT}">${esc(t().customSystemOpt)}</option>`;
-  $("f-status").innerHTML=statuses.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("")+`<option value="${CUSTOM_OPT}">${esc(t().customStatusOpt)}</option>`;
+  $("filter-status").innerHTML=`<option value="">${esc(t().allStatuses)}</option>`+statuses.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("")+`<option value="${CUSTOM_FILTER_OPT}">${esc(t().customFilterStatusOpt)}</option>`;
+  $("filter-year").innerHTML=`<option value="">${esc(t().allYears)}</option>`+years.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("");
+  $("f-system").innerHTML=systems.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("");
+  $("f-status").innerHTML=statuses.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
   $("filter-system").value=systems.includes(pfSys)?pfSys:"";
-  $("filter-status").value=statuses.includes(pfSt)?pfSt:"";
-  $("f-system").value=[...systems,CUSTOM_OPT].includes(pmSys)?pmSys:(systems[0]||"PLC");
-  $("f-status").value=[...statuses,CUSTOM_OPT].includes(pmSt)?pmSt:(statuses[0]||"تەواوبوو");
-  toggleCustomBoxes();syncSearchAndFilterUI();
+  $("filter-status").value=[...statuses,CUSTOM_FILTER_OPT].includes(pfSt)?pfSt:"";
+  $("filter-year").value=years.includes(pfYr)?pfYr:"";
+  $("f-system").value=systems.includes(pmSys)?pmSys:(systems[0]||"PLC");
+  $("f-status").value=statuses.includes(pmSt)?pmSt:(statuses[0]||"تەواوبوو");
+  toggleCustomFilterInput();syncSearchAndFilterUI();
 }
 
 const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText("lbl-"+k.replace("f","f-"),fieldLabel(k)));
@@ -732,11 +719,9 @@ function applyLang(){
   setText("drawer-title",d.drawerTitle);setText("drawer-account-lbl",d.accountLbl);setText("btn-export-all-pdf",d.exportAll);
   setText("trash-modal-title",d.trashTitle);updateTrashCount();setText("btn-logout",d.logout);
   setText("st-lbl-total",d.stTotal);setText("st-lbl-done",d.stDone);setText("st-lbl-active",d.stActive);setText("st-lbl-payment",d.stPayment);setText("st-lbl-issue",d.stIssue);
-  $("search-input").placeholder=d.searchPh;setText("btn-clear-filters",d.clearFilters);
-  const phMap={"f-title":d.fTitlePh,"f-site":d.fSitePh,"f-custom-system":d.customSystemPh,"f-brand":d.fBrandPh,"f-custom-status":d.customStatusPh,"f-amount":d.fAmountPh,"f-payment":d.fPaymentPh,"f-materials":d.fMaterialsPh,"f-details":d.fDetailsPh,"f-solution":d.fSolutionPh,"f-notes":d.fNotesPh};
+  $("search-input").placeholder=d.searchPh;$("filter-custom-status").placeholder=d.customFilterStatusPh;setText("btn-clear-filters",d.clearFilters);
+  const phMap={"f-title":d.fTitlePh,"f-site":d.fSitePh,"f-brand":d.fBrandPh,"f-amount":d.fAmountPh,"f-payment":d.fPaymentPh,"f-materials":d.fMaterialsPh,"f-details":d.fDetailsPh,"f-solution":d.fSolutionPh,"f-notes":d.fNotesPh};
   Object.entries(phMap).forEach(([id,v])=>{if($(id))$(id).placeholder=v;});
-  setText("lbl-custom-system",d.customSystemLbl);setText("lbl-save-system",d.saveSystemLbl);
-  setText("lbl-custom-status",d.customStatusLbl);setText("lbl-save-status",d.saveStatusLbl);
   setText("btn-cancel-modal",d.cancel);setText("btn-save-log",d.save);setText("btn-view-pdf",d.btnPdf);setText("btn-view-edit",d.btnEdit);setText("btn-view-delete",d.btnDel);
   setText("pdf-modal-title",d.pdfModalTitle);setText("btn-download-pdf",d.pdfDownload);setText("btn-share-pdf",d.pdfShare);setText("btn-print-pdf",d.pdfPrint);
   if(!$("login-error").classList.contains("hidden"))setText("login-error",d.loginErr);
@@ -744,7 +729,6 @@ function applyLang(){
 }
 
 document.querySelectorAll(".js-lang").forEach(b=>b.onclick=()=>{lang=lang==="ckb"?"ar":"ckb";pdfLang=lang;localStorage.setItem(KEYS.lang,lang);applyLang();});
-$("f-system").onchange=$("f-status").onchange=toggleCustomBoxes;
 
 $("login-form").addEventListener("submit",async e=>{
   e.preventDefault();$("login-error").classList.add("hidden");
@@ -756,7 +740,7 @@ $("login-form").addEventListener("submit",async e=>{
 $("btn-logout").onclick=async()=>{closeDrawer();await signOut(auth);};
 
 function renderSkeletons(){
-  $("logs-container").innerHTML=[0,1,2].map(i=>`<div class="skeleton-card" style="animation-delay:${i*80}ms" aria-hidden="true"><div class="skel-line skel-title"></div><div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div></div></div>`).join("");
+  $("logs-container").innerHTML=[0,1,2].map(i=>`<div class="skeleton-card" style="animation-delay:${i*80}ms" aria-hidden="true"><div class="skel-head">${logoHtml("22px","skel-logo")}<div class="skel-line skel-title"></div></div><div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div></div></div>`).join("");
 }
 
 async function purgeExpiredTrash(list){
@@ -783,7 +767,7 @@ onAuthStateChanged(auth,user=>{
     setText("user-email-display",user.email);renderSkeletons();
     unsub=onSnapshot(query(logsRef,orderBy("createdAt","desc")),snap=>{
       allLogs=snap.docs.map(d=>({id:d.id,...d.data()}));
-      purgeExpiredTrash(trashLogs());renderStatsAndLogs();
+      purgeExpiredTrash(trashLogs());populateSelects();renderStatsAndLogs();
       if(!$("trash-modal").classList.contains("hidden"))renderTrashModal();
       if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
         const upd=activeLogs().find(x=>x.id===activeViewLogId);if(upd)openViewModal(upd);else closeViewModal();
@@ -800,8 +784,20 @@ onAuthStateChanged(auth,user=>{
 });
 
 const getFiltered=()=>{
-  const q=$("search-input").value.trim().toLowerCase(),sys=$("filter-system").value,st=$("filter-status").value;
-  return activeLogs().filter(l=>(!sys||l.system===sys)&&(!st||l.status===st)&&(!q||[l.title,l.site,l.brand,l.amount,l.payment,l.materials,l.details,l.solution,l.notes,l.date,trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q)));
+  const q=$("search-input").value.trim().toLowerCase();
+  const sys=$("filter-system").value;
+  const st=$("filter-status").value;
+  const customSt=$("filter-custom-status").value.trim().toLowerCase();
+  const yr=$("filter-year").value;
+  return activeLogs().filter(l=>{
+    if(sys&&l.system!==sys)return false;
+    if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
+    if(st===CUSTOM_FILTER_OPT){
+      if(customSt&&![l.status,trSt(l.status)].join(" ").toLowerCase().includes(customSt))return false;
+    }else if(st&&l.status!==st)return false;
+    if(!q)return true;
+    return [l.title,l.site,l.brand,l.amount,l.payment,l.materials,l.details,l.solution,l.notes,l.date,trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
+  });
 };
 const metaPills=l=>`<span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}`;
 
@@ -849,39 +845,39 @@ $("trash-modal-body").addEventListener("click",async e=>{
   else if(e.target.closest(".trash-perm-del")&&confirm(t().confirmPermDel(l.title))){try{await deleteDoc(doc(db,"automation_logs",l.id));showAlert(t().permDeleted);}catch(err){showAlert(t().delErr+err.message,"error");}}
 });
 
-const onFilterChange=()=>{syncSearchAndFilterUI();renderLogs();};
+const onFilterChange=()=>{toggleCustomFilterInput();syncSearchAndFilterUI();renderLogs();};
 $("search-input").addEventListener("input",onFilterChange);
 $("filter-system").addEventListener("change",onFilterChange);
 $("filter-status").addEventListener("change",onFilterChange);
-$("btn-clear-filters").onclick=()=>{$("filter-system").value=$("filter-status").value="";onFilterChange();};
+$("filter-custom-status").addEventListener("input",onFilterChange);
+$("filter-year").addEventListener("change",onFilterChange);
+$("btn-clear-filters").onclick=()=>{
+  $("filter-system").value=$("filter-status").value=$("filter-year").value="";
+  $("filter-custom-status").value="";
+  onFilterChange();
+};
 
-function setCustomField(selectId,inputId,list,val){
-  const v=val||(list[0]||(selectId==="f-system"?"PLC":"تەواوبوو"));
-  if(list.includes(v)){$(selectId).value=v;$(inputId).value="";}else{$(selectId).value=CUSTOM_OPT;$(inputId).value=v;}
-}
 function openModal(l=null){
   populateSelects();applyFormFieldLabels();setText("modal-title",l?t().modalEdit:t().modalAdd);
-  $("edit-id").value=l?l.id:"";$("f-save-system").checked=$("f-save-status").checked=true;
-  if(l){FIELDS.forEach(f=>$("f-"+f).value=l[f]||(f==="date"?todayISO():""));setCustomField("f-system","f-custom-system",getSystems(),l.system);setCustomField("f-status","f-custom-status",getStatuses(),l.status);}
-  else{$("log-form").reset();$("f-date").value=todayISO();$("f-system").value=getSystems()[0]||"PLC";$("f-status").value=getStatuses()[0]||"تەواوبوو";}
-  toggleCustomBoxes();$("log-modal").classList.remove("hidden");
+  $("edit-id").value=l?l.id:"";
+  if(l){
+    FIELDS.forEach(f=>$("f-"+f).value=l[f]||(f==="date"?todayISO():""));
+    const systems=getSystems(),statuses=getStatuses();
+    $("f-system").value=systems.includes(l.system)?l.system:(systems[0]||"PLC");
+    $("f-status").value=statuses.includes(l.status)?l.status:(statuses[0]||"تەواوبوو");
+  }else{
+    $("log-form").reset();$("f-date").value=todayISO();
+    $("f-system").value=getSystems()[0]||"PLC";$("f-status").value=getStatuses()[0]||"تەواوبوو";
+  }
+  $("log-modal").classList.remove("hidden");
 }
 const closeModal=()=>$("log-modal").classList.add("hidden");
 $("btn-open-add").onclick=()=>openModal();$("btn-close-modal").onclick=$("btn-cancel-modal").onclick=closeModal;
 
-function resolveCustom(selectId,inputId,checkId,storageKey,fb,errMsg){
-  let val=$(selectId).value;if(val!==CUSTOM_OPT)return val;
-  val=$(inputId).value.trim();if(!val){alert(errMsg);$(inputId).focus();return null;}
-  if($(checkId).checked){const cur=loadManagedList(storageKey,fb);if(!cur.includes(val))saveManagedList(storageKey,[...cur,val]);}
-  return val;
-}
-
 $("log-form").addEventListener("submit",async e=>{
   e.preventDefault();
-  const finalSystem=resolveCustom("f-system","f-custom-system","f-save-system",KEYS.sysList,DEFAULT_SYSTEMS,t().needCustomSystem);if(!finalSystem)return;
-  const finalStatus=resolveCustom("f-status","f-custom-status","f-save-status",KEYS.stList,DEFAULT_STATUSES,t().needCustomStatus);if(!finalStatus)return;
   const btn=$("btn-save-log");setBtn(btn,t().saving,true);
-  const payload={system:finalSystem,status:finalStatus,updatedAt:Date.now()};
+  const payload={system:$("f-system").value,status:$("f-status").value,updatedAt:Date.now()};
   FIELDS.forEach(f=>payload[f]=$("f-"+f).value.trim());
   const id=$("edit-id").value;
   try{
