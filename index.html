@@ -73,9 +73,9 @@ textarea{resize:vertical;min-height:90px}
 .compact-ta{min-height:48px}
 .form-group{margin-bottom:14px}
 
-.amount-row{display:grid;grid-template-columns:1fr 122px auto;gap:8px;align-items:center}
-.amount-row+.amount-row{margin-top:8px}
-.amount-row select{padding:11px 10px;font-weight:700}
+.currency-mode-box{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:start}
+.dual-amounts-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini-unit-lbl{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px;font-weight:600}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:transform .15s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;white-space:nowrap}
 .btn:active:not(:disabled){transform:scale(.97)}
@@ -194,6 +194,21 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 .set-list-row input,.set-add-row input{padding:8px 11px;font-size:.88rem;border-radius:8px}
 .set-sec-title{font-size:.88rem;font-weight:700;color:var(--accent);margin:10px 0 6px}
 
+.report-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;align-items:center}
+.report-filters select{padding:8px 12px;font-size:.86rem;border-radius:9px}
+.report-currency-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.report-cur-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.report-cur-lbl{font-size:.78rem;color:var(--muted);margin-bottom:4px;font-weight:600}
+.report-cur-val{font-size:1.25rem;font-weight:800;color:var(--accent)}
+.report-breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.report-box{background:var(--section-bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.report-box h4{font-size:.86rem;color:var(--accent);margin-bottom:8px}
+.report-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:.84rem}
+.report-row:last-child{border-bottom:none}
+.report-mini-list{max-height:200px;overflow-y:auto;background:var(--section-bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.report-job-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.84rem}
+.report-job-item:last-child{border-bottom:none}
+
 .empty-state{grid-column:1/-1;text-align:center;padding:44px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted);animation:fadeUp .24s ease}
 
 .skeleton-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
@@ -237,8 +252,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 
 @media(max-width:960px){.filter-popover{grid-template-columns:1fr 1fr auto}}
 @media(max-width:768px){
-  .form-grid-2,.pdf-grid,.pdf-sign-grid,.filter-popover{grid-template-columns:1fr}
-  .amount-row{grid-template-columns:1fr 106px auto}
+  .form-grid-2,.pdf-grid,.pdf-sign-grid,.filter-popover,.currency-mode-box,.dual-amounts-wrap,.report-filters,.report-currency-grid,.report-breakdown-grid{grid-template-columns:1fr}
   #pdf-paper{padding:16px}
   .top-logo-wrap{width:35px;height:35px}
   .icon-circle-btn{width:35px;height:35px;font-size:.98rem}
@@ -307,7 +321,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
         <button type="button" id="btn-open-settings" class="btn btn-secondary drawer-btn">⚙️ ڕێکخستنە گشتییەکان</button>
         <button type="button" class="btn btn-lang drawer-btn js-lang">🌐 عربي</button>
         <button type="button" class="btn btn-theme drawer-btn js-theme">☀️ دۆخی ڕۆژ</button>
-        <button type="button" id="btn-export-all-pdf" class="btn btn-pdf drawer-btn">📊 ڕاپۆرت و ئامار</button>
+        <button type="button" id="btn-open-report" class="btn btn-pdf drawer-btn">📊 ڕاپۆرت و ئامار</button>
         <button type="button" id="btn-open-trash" class="btn btn-secondary drawer-btn">🗑️ سەبەتەی سڕدراوەکان (0)</button>
       </div>
       <div class="drawer-footer">
@@ -321,6 +335,19 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
     <div id="status-tabs-bar" class="status-tabs-bar" role="tablist"></div>
     <div id="logs-container" class="logs-grid"></div>
   </main>
+</div>
+
+<div id="report-modal" class="modal-backdrop hidden">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="report-modal-title">ڕاپۆرت و ئامار</h3>
+      <button type="button" id="btn-close-report" class="btn btn-secondary btn-sm">✕</button>
+    </div>
+    <div class="modal-body" id="report-modal-body"></div>
+    <div class="modal-footer">
+      <button type="button" id="btn-report-to-pdf" class="btn btn-primary btn-sm">📄 دروستکردنی PDF بۆ ڕاپۆرت</button>
+    </div>
+  </div>
 </div>
 
 <div id="settings-modal" class="modal-backdrop hidden">
@@ -389,9 +416,23 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
         <div class="form-group"><label id="lbl-f-status" for="f-status"></label><select id="f-status"></select></div>
       </div>
       <div class="form-group">
-        <label id="lbl-f-amount" for="f-amount-0"></label>
-        <div id="amount-rows-wrap"></div>
-        <button type="button" id="btn-add-amount-row" class="btn btn-secondary btn-sm" style="margin-top:8px">+ بڕی تر / دراوی تر</button>
+        <label id="lbl-f-amount" for="f-currency-mode"></label>
+        <div class="currency-mode-box">
+          <select id="f-currency-mode"></select>
+          <div id="f-amount-single-wrap">
+            <input type="number" step="any" min="0" dir="ltr" id="f-amount-single"/>
+          </div>
+          <div id="f-amount-dual-wrap" class="dual-amounts-wrap hidden">
+            <div>
+              <span class="mini-unit-lbl" id="lbl-dual-usd">دۆلار</span>
+              <input type="number" step="any" min="0" dir="ltr" id="f-amount-usd"/>
+            </div>
+            <div>
+              <span class="mini-unit-lbl" id="lbl-dual-iqd">دینار</span>
+              <input type="number" step="any" min="0" dir="ltr" id="f-amount-iqd"/>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="form-group"><label id="lbl-f-payment" for="f-payment"></label><textarea id="f-payment" class="auto-dir compact-ta"></textarea></div>
       <div class="form-group"><label id="lbl-f-materials" for="f-materials"></label><textarea id="f-materials" class="auto-dir" style="min-height:72px"></textarea></div>
@@ -438,7 +479,6 @@ const todayISO=()=>new Date().toISOString().split("T")[0],TRASH_MS=30*24*60*60*1
 
 const DEFAULT_SYSTEMS=["PLC","HMI / SCADA","Inverter / VFD","تابڵۆی کارەبا","هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس"];
 const DEFAULT_STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی پارچە","کێشەی پارە","کێشەی هەیە"];
-const CURRENCIES=["USD","IQD"];
 const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting","کێشەی پارە":"status-payment","کێشەی هەیە":"status-issue"};
 const KEYS={sysList:"managed_systems_v1",stList:"managed_statuses_v1",theme:"app_theme_v1",lang:"app_lang",labels:"custom_field_labels_v1",contract:"custom_contract_v1"};
 
@@ -463,28 +503,49 @@ const fmtNum=n=>Number.isInteger(n)?n.toLocaleString("en-US"):n.toLocaleString("
 
 function normalizeCurrencyCode(raw){
   const s=String(raw||"").trim().toLowerCase();
+  if(s==="dual"||s==="جووت دراو"||s==="مزدوجة")return"DUAL";
   if(s==="iqd"||s==="دینار"||s==="دينار"||s.includes("iqd")||s.includes("دینار")||s.includes("دينار"))return"IQD";
   return"USD";
 }
 
 const currencyLabel=(code,l=lang)=>{
   const d=t(l);
-  return normalizeCurrencyCode(code)==="IQD"?d.curDinar:d.curDollar;
+  const norm=normalizeCurrencyCode(code);
+  if(norm==="DUAL")return d.curDual;
+  if(norm==="IQD")return d.curDinar;
+  return d.curDollar;
 };
 
 const fmtMoney=(amt,cur,l=lang)=>`${fmtNum(amt)} ${currencyLabel(cur,l)}`;
 
 function normalizeFeeItems(l){
   if(Array.isArray(l?.feeItems)&&l.feeItems.length){
-    return l.feeItems.map(it=>({amount:parseNum(it.amount),currency:normalizeCurrencyCode(it.currency)})).filter(it=>it.amount>0);
+    return l.feeItems.map(it=>({amount:parseNum(it.amount),currency:normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD"})).filter(it=>it.amount>0);
   }
   const raw=String(l?.amount??"").trim();
   if(!raw)return[];
+  const parts=raw.split("+").map(s=>s.trim()).filter(Boolean);
+  if(parts.length>1){
+    const out=[];
+    parts.forEach(p=>{
+      const n=parseNum(p);
+      if(n>0)out.push({amount:n,currency:/iqd|دینار|دينار/i.test(p)?"IQD":"USD"});
+    });
+    if(out.length)return out;
+  }
   const num=parseNum(raw);
   if(!num)return[];
-  const cur=/iqd|دینار|دينار/i.test(raw)?"IQD":"USD";
-  return[{amount:num,currency:cur}];
+  return[{amount:num,currency:/iqd|دینار|دينار/i.test(raw)?"IQD":"USD"}];
 }
+
+const detectFeeMode=l=>{
+  const items=normalizeFeeItems(l);
+  const hasUsd=items.some(x=>x.currency==="USD");
+  const hasIqd=items.some(x=>x.currency==="IQD");
+  if(hasUsd&&hasIqd)return"DUAL";
+  if(hasIqd)return"IQD";
+  return"USD";
+};
 
 const formatFeeDisplay=(l,targetLang=lang)=>{
   const items=normalizeFeeItems(l);
@@ -499,10 +560,10 @@ const sumFeeByCurrency=list=>{
 };
 
 const SHARED_CKB={
-  curDollar:"دۆلار",curDinar:"دینار",tabAll:"هەموو",
+  curDollar:"دۆلار",curDinar:"دینار",curDual:"جووت دراو",tabAll:"هەموو",
   contractSingle:t=>`عەقد و ڕاپۆرتی ئەنجامدانی کاری تەکنیکی - ${t}`,contractAll:"عەقد و لیستی گشتیی کارەکانی ئەندازیاری ئۆتۆمەیشن",
   contractSub:"سیستەمی تۆماری کار و عەقدی چاککردنەوە و ئەندازیاریی ئۆتۆمەیشن",
-  pdfDate:"بەرواری دەرچوون:",pdfCount:"ژمارەی تۆمار:",pdfTotalFee:"کۆی حەقدەست:",pdfSite:"شوێن / کارگە:",pdfWorkDate:"بەرواری کار:",
+  pdfDate:"بەرواری دەرچوون:",pdfCount:"ژمارەی تۆمار:",pdfTotalFee:"کۆی حەقدەست (بە جیا):",pdfSite:"شوێن / کارگە:",pdfWorkDate:"بەرواری کار:",
   pdfSystem:"جۆری سیستەم:",pdfBrand:"براند و مۆدێل:",pdfAmount:"حەقدەست / بڕی پارەی کار:",pdfPayment:"دۆخی پارەدان:",
   pdfMaterials:"مەوادی کڕدراو لەسەر حیسابی کڕیار (وایر، کێبڵ ترەی، ئەشیا...):",pdfUnspecified:"دیاری نەکراوە",
   pdfDetails:"وردەکاریی کار و کێشە تەکنیکییەکان:",pdfSolution:"چارەسەر و پارچە گۆڕدراوەکان:",pdfNotes:"تێبینی و ڕاسپاردەکانی کاری داهاتوو:",
@@ -535,6 +596,9 @@ const I18N={
     trashEmpty:"سەبەتەی سڕدراوەکان بەتاڵە.",trashDays:d=>`${d} ڕۆژ ماوە`,restoreBtn:"↩️ گەڕاندنەوە",permDelBtn:"❌ سڕینەوەی یەکجارەکی",
     restored:"پڕۆژەکە گەڕێندرایەوە بۆ لیستی سەرەکی.",movedTrash:"پڕۆژەکە برایە سەبەتەی سڕدراوەکان.",permDeleted:"پڕۆژەکە بە یەکجاری سڕایەوە.",
     logout:"🚪 دەرچوون",
+    reportTitle:"ڕاپۆرت و ئامار",reportTotalJobs:"کۆی کارەکان",reportTotalUsd:"کۆی گشتی بە دۆلار ($)",reportTotalIqd:"کۆی گشتی بە دینار (IQD)",
+    reportByStatus:"ئامار بەپێی دۆخ",reportBySystem:"ئامار بەپێی جۆری سیستەم",reportJobsList:"لیستی کارەکانی ئەم ڕاپۆرتە",
+    reportToPdf:"📄 دروستکردنی PDF بۆ ڕاپۆرت",reportNoItems:"هیچ کارێک بۆ ئەم فلتەرە نییە.",
     searchPh:"گەڕان بەدوای کارگە، ناونیشان، PLC...",allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
     allYears:"هەموو ساڵەکان",clearFilters:"پاککردنەوە",loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
     permErr:"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.",
@@ -549,8 +613,8 @@ const I18N={
     fTitle:"ناونیشانی کار / پڕۆژە *",fTitlePh:"نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١",
     fSite:"ناوی کارگە / شوێن / کڕیار *",fSitePh:"نموونە: کارگەی ئاسن - هەولێر",fDate:"بەروار *",fSystem:"جۆری سیستەم",
     fBrand:"براند و مۆدێلی ئامێر",fBrandPh:"نموونە: Siemens S7-1200 / Delta VFD",fStatus:"دۆخی کار",
-    fAmount:"حەقدەست / بڕی پارەی کار",fAmountPh:"بڕی پارە بنووسە (نموونە: 1500 یان 1200000)",addAmountRow:"+ بڕی تر / دراوی تر",
-    fPayment:"دۆخی پارەدان / بڕی دراو و ماوە",fPaymentPh:"نموونە: 500 دۆلار دراوە، 1,000 دۆلار ماوە",
+    fAmount:"حەقدەست / بڕی پارەی کار",fAmountPh:"بڕی پارە بنووسە (نموونە: 500)",fDualUsdPh:"بڕی دۆلار (نموونە: 500)",fDualIqdPh:"بڕی دینار (نموونە: 600000)",
+    fPayment:"دۆخی پارەدان / بڕی دراو و ماوە",fPaymentPh:"نموونە: 500 دۆلار دراوە، 600,000 دینار ماوە",
     fMaterials:"مەوادی کڕدراو بۆ کڕیار (وایر، کێبڵ ترەی، ئەشیا... بۆ گەڕاندنەوەی پارەکە)",
     fMaterialsPh:"نموونە: وایر و کێبڵ ترەی کڕدراو لە بازاڕ بۆ خاوەن کار، بڕی دراو بە فرۆشیار و بڕی داواکراو لە کڕیار...",
     fDetails:"وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)",fDetailsPh:"وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە...",
@@ -568,7 +632,7 @@ const I18N={
   },
   ar:{
     ...SHARED_CKB,
-    curDollar:"دولار",curDinar:"دينار",tabAll:"الكل",
+    curDollar:"دولار",curDinar:"دينار",curDual:"مزدوجة",tabAll:"الكل",
     langBtn:"🌐 کوردی",pdfLangBtn:"🌐 عقد كوردی",themeLight:"☀️ وضع النهار",themeDark:"🌙 وضع الليل",
     drawerTitle:"خيارات النظام",accountLbl:"الحساب النشط",docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",
     settingsBtn:"⚙️ الإعدادات العامة",settingsTitle:"الإعدادات العامة",
@@ -589,6 +653,9 @@ const I18N={
     trashEmpty:"سلة المحذوفات فارغة.",trashDays:d=>`متبقي ${d} يوم`,restoreBtn:"↩️ استعادة",permDelBtn:"❌ حذف نهائي",
     restored:"تمت استعادة المشروع إلى القائمة الرئيسية.",movedTrash:"تم نقل المشروع إلى سلة المحذوفات.",permDeleted:"تم حذف المشروع نهائياً.",
     logout:"🚪 تسجيل الخروج",
+    reportTitle:"التقرير والإحصاءات",reportTotalJobs:"إجمالي الأعمال",reportTotalUsd:"الإجمالي بالدولار ($)",reportTotalIqd:"الإجمالي بالدينار (IQD)",
+    reportByStatus:"الإحصاء حسب الحالة",reportBySystem:"الإحصاء حسب نوع النظام",reportJobsList:"قائمة الأعمال في هذا التقرير",
+    reportToPdf:"📄 إنشاء PDF للتقرير",reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",
     searchPh:"بحث عن مصنع، عنوان، PLC...",allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
     allYears:"جميع السنوات",clearFilters:"مسح",loadErr:"تعذر جلب البيانات.",
     permErr:"مشكلة في صلاحيات قاعدة البيانات (Rules): يرجى التأكد في Firebase ضمن Firestore > Rules من وجود allow read, write: if request.auth != null;.",
@@ -603,8 +670,8 @@ const I18N={
     fTitle:"عنوان العمل / المشروع *",fTitlePh:"نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١",
     fSite:"اسم المصنع / الموقع / العميل *",fSitePh:"نموونە: کارگەی ئاسن - هەولێر",fDate:"التاريخ *",fSystem:"نوع النظام",
     fBrand:"الماركة وموديل الجهاز",fBrandPh:"نموونە: Siemens S7-1200 / Delta VFD",fStatus:"حالة العمل",
-    fAmount:"الأجور / مبلغ العمل",fAmountPh:"اكتب المبلغ (مثال: 1500 أو 1200000)",addAmountRow:"+ مبلغ آخر / عملة أخرى",
-    fPayment:"حالة الدفع / المدفوع والمتبقي",fPaymentPh:"نموونە: 500 دولار دراوە، 1,000 دولار ماوە",
+    fAmount:"الأجور / مبلغ العمل",fAmountPh:"اكتب المبلغ (مثال: 500)",fDualUsdPh:"مبلغ الدولار (مثال: 500)",fDualIqdPh:"مبلغ الدينار (مثال: 600000)",
+    fPayment:"حالة الدفع / المدفوع والمتبقي",fPaymentPh:"نموونە: 500 دولار دراوە، 600,000 دینار ماوە",
     fMaterials:"مەوادی کڕدراو بۆ کڕیار (وایر، کێبڵ ترەی، ئەشیا... بۆ گەڕاندنەوەی پارەکە)",
     fMaterialsPh:"نموونە: وایر و کێبڵ ترەی کڕدراو لە بازاڕ بۆ خاوەن کار، بڕی دراو بە فرۆشیار و بڕی داواکراو لە کڕیار...",
     fDetails:"وردەکاریی کار و کێشە تەکنیکییەکان (I/O، IP، کۆدی هەڵە...)",fDetailsPh:"وردەکاریی تەکنیکی، ناونیشانی IP، یان جۆری کێشەکە لێرە بنووسە...",
@@ -678,55 +745,86 @@ function getAvailableYears(){
 }
 
 function populateSelects(){
-  const pfSys=$("filter-system").value,pfSt=$("filter-status").value,pfYr=$("filter-year").value,pmSys=$("f-system").value,pmSt=$("f-status").value;
+  const pfSys=$("filter-system").value,pfSt=$("filter-status").value,pfYr=$("filter-year").value,pmSys=$("f-system").value,pmSt=$("f-status").value,pmCur=$("f-currency-mode").value;
   const systems=getSystems(),statuses=getStatuses(),years=getAvailableYears();
   $("filter-system").innerHTML=`<option value="">${esc(t().allSystems)}</option>`+systems.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("");
   $("filter-status").innerHTML=`<option value="">${esc(t().allStatuses)}</option>`+statuses.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
   $("filter-year").innerHTML=`<option value="">${esc(t().allYears)}</option>`+years.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("");
   $("f-system").innerHTML=systems.map(v=>`<option value="${esc(v)}">${esc(trSys(v))}</option>`).join("");
   $("f-status").innerHTML=statuses.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
+  $("f-currency-mode").innerHTML=["USD","IQD","DUAL"].map(m=>`<option value="${m}">${esc(currencyLabel(m))}</option>`).join("");
   $("filter-system").value=systems.includes(pfSys)?pfSys:"";
   $("filter-status").value=statuses.includes(pfSt)?pfSt:"";
   $("filter-year").value=years.includes(pfYr)?pfYr:"";
   $("f-system").value=systems.includes(pmSys)?pmSys:(systems[0]||"PLC");
   $("f-status").value=statuses.includes(pmSt)?pmSt:(statuses[0]||"تەواوبوو");
+  $("f-currency-mode").value=["USD","IQD","DUAL"].includes(pmCur)?pmCur:"USD";
+  syncCurrencyInputs();
   syncSearchAndFilterUI();
+}
+
+function syncCurrencyInputs(){
+  const mode=normalizeCurrencyCode($("f-currency-mode").value);
+  const isDual=mode==="DUAL";
+  $("f-amount-single-wrap").classList.toggle("hidden",isDual);
+  $("f-amount-dual-wrap").classList.toggle("hidden",!isDual);
+  if(!isDual){
+    $("f-amount-single").placeholder=mode==="IQD"?t().fDualIqdPh:t().fDualUsdPh;
+  }
+}
+$("f-currency-mode").addEventListener("change",syncCurrencyInputs);
+
+function setAmountFormValues(l){
+  if(!l){
+    $("f-currency-mode").value="USD";
+    $("f-amount-single").value="";
+    $("f-amount-usd").value="";
+    $("f-amount-iqd").value="";
+    syncCurrencyInputs();
+    return;
+  }
+  const items=normalizeFeeItems(l);
+  const mode=detectFeeMode(l);
+  $("f-currency-mode").value=mode;
+  const usdItem=items.find(x=>x.currency==="USD");
+  const iqdItem=items.find(x=>x.currency==="IQD");
+  if(mode==="DUAL"){
+    $("f-amount-usd").value=usdItem?usdItem.amount:"";
+    $("f-amount-iqd").value=iqdItem?iqdItem.amount:"";
+    $("f-amount-single").value="";
+  }else if(mode==="IQD"){
+    $("f-amount-single").value=iqdItem?iqdItem.amount:"";
+    $("f-amount-usd").value="";
+    $("f-amount-iqd").value="";
+  }else{
+    $("f-amount-single").value=usdItem?usdItem.amount:"";
+    $("f-amount-usd").value="";
+    $("f-amount-iqd").value="";
+  }
+  syncCurrencyInputs();
+}
+
+function readAmountFormValues(){
+  const mode=normalizeCurrencyCode($("f-currency-mode").value);
+  const items=[];
+  if(mode==="DUAL"){
+    const u=parseNum($("f-amount-usd").value);
+    const d=parseNum($("f-amount-iqd").value);
+    if(u>0)items.push({amount:u,currency:"USD"});
+    if(d>0)items.push({amount:d,currency:"IQD"});
+  }else{
+    const val=parseNum($("f-amount-single").value);
+    if(val>0)items.push({amount:val,currency:mode});
+  }
+  return items;
 }
 
 const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText(labelIdForKey(k),fieldLabel(k)));
 const updateTrashCount=()=>setText("btn-open-trash",t().trashBtn(trashLogs().length));
 
-function renderAmountRows(items=[{amount:"",currency:"USD"}]){
-  const list=items.length?items:[{amount:"",currency:"USD"}];
-  $("amount-rows-wrap").innerHTML=list.map((it,idx)=>{
-    const code=normalizeCurrencyCode(it.currency);
-    return `<div class="amount-row" data-idx="${idx}"><input type="number" step="any" min="0" dir="ltr" class="amt-val" id="${idx===0?"f-amount-0":""}" value="${it.amount!==""&&it.amount!==undefined?esc(it.amount):""}" placeholder="${esc(t().fAmountPh)}"/><select class="amt-cur">${CURRENCIES.map(c=>`<option value="${c}"${code===c?" selected":""}>${esc(currencyLabel(c))}</option>`).join("")}</select>${list.length>1?`<button type="button" class="btn btn-danger btn-sm amt-del" aria-label="Remove">✕</button>`:`<span></span>`}</div>`;
-  }).join("");
-}
-
-function readAmountRows(){
-  return [...$("amount-rows-wrap").querySelectorAll(".amount-row")].map(row=>{
-    const amount=parseNum(row.querySelector(".amt-val")?.value);
-    const currency=normalizeCurrencyCode(row.querySelector(".amt-cur")?.value);
-    return amount>0?{amount,currency}:null;
-  }).filter(Boolean);
-}
-
-$("btn-add-amount-row").onclick=()=>{
-  const cur=readAmountRows();
-  const nextCur=cur.length===1&&cur[0].currency==="USD"?"IQD":"USD";
-  renderAmountRows([...cur,{amount:"",currency:nextCur}]);
-};
-
-$("amount-rows-wrap").addEventListener("click",e=>{
-  const del=e.target.closest(".amt-del");if(!del)return;
-  const rows=[...$("amount-rows-wrap").querySelectorAll(".amount-row")].map(r=>({amount:r.querySelector(".amt-val").value,currency:r.querySelector(".amt-cur").value}));
-  const idx=Number(del.closest(".amount-row").dataset.idx);
-  rows.splice(idx,1);renderAmountRows(rows);
-});
-
 function refreshLiveViews(){
   applyFormFieldLabels();populateSelects();renderStatsAndLogs();
+  if(!$("report-modal").classList.contains("hidden"))renderReportModal();
   if(!$("settings-modal").classList.contains("hidden"))renderSettingsTabs();
   if(!$("trash-modal").classList.contains("hidden"))renderTrashModal();
   if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
@@ -734,6 +832,110 @@ function refreshLiveViews(){
   }
   if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
 }
+
+function getReportFilteredList(){
+  const yr=$("rep-year")?.value||"";
+  const st=$("rep-status")?.value||"";
+  return activeLogs().filter(l=>{
+    if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
+    if(st&&l.status!==st)return false;
+    return true;
+  });
+}
+
+function renderReportModal(){
+  const d=t();
+  setText("report-modal-title",d.reportTitle);
+  setText("btn-report-to-pdf",d.reportToPdf);
+
+  const curYr=$("rep-year")?$("rep-year").value:$("filter-year").value;
+  const curSt=$("rep-status")?$("rep-status").value:$("filter-status").value;
+  const years=getAvailableYears(),statuses=getStatuses();
+
+  const list=activeLogs().filter(l=>{
+    if(curYr&&!(l.date||"").startsWith(curYr+"-"))return false;
+    if(curSt&&l.status!==curSt)return false;
+    return true;
+  });
+
+  const sums=sumFeeByCurrency(list);
+  const stCounts=statuses.map(s=>({label:trSt(s),count:list.filter(l=>l.status===s).length}));
+  const sysCounts=getSystems().map(s=>({label:trSys(s),count:list.filter(l=>l.system===s).length}));
+
+  $("report-modal-body").innerHTML=`
+    <div class="report-filters">
+      <select id="rep-year">
+        <option value="">${esc(d.allYears)}</option>
+        ${years.map(y=>`<option value="${esc(y)}"${curYr===y?" selected":""}>${esc(y)}</option>`).join("")}
+      </select>
+      <select id="rep-status">
+        <option value="">${esc(d.allStatuses)}</option>
+        ${statuses.map(s=>`<option value="${esc(s)}"${curSt===s?" selected":""}>${esc(trSt(s))}</option>`).join("")}
+      </select>
+      <button type="button" id="btn-rep-clear" class="btn btn-secondary btn-sm">${esc(d.clearFilters)}</button>
+    </div>
+
+    <div class="report-currency-grid">
+      <div class="report-cur-card">
+        <div class="report-cur-lbl">${esc(d.reportTotalUsd)}</div>
+        <div class="report-cur-val">${esc(fmtMoney(sums.USD,"USD"))}</div>
+      </div>
+      <div class="report-cur-card">
+        <div class="report-cur-lbl">${esc(d.reportTotalIqd)}</div>
+        <div class="report-cur-val">${esc(fmtMoney(sums.IQD,"IQD"))}</div>
+      </div>
+    </div>
+
+    <div class="detail-section" style="margin-bottom:14px">
+      <strong>${esc(d.reportTotalJobs)}:</strong>
+      <span>${list.length}</span>
+    </div>
+
+    <div class="report-breakdown-grid">
+      <div class="report-box">
+        <h4>${esc(d.reportByStatus)}</h4>
+        ${stCounts.map(r=>`<div class="report-row"><span>${esc(r.label)}</span><strong>${r.count}</strong></div>`).join("")}
+      </div>
+      <div class="report-box">
+        <h4>${esc(d.reportBySystem)}</h4>
+        ${sysCounts.map(r=>`<div class="report-row"><span>${esc(r.label)}</span><strong>${r.count}</strong></div>`).join("")}
+      </div>
+    </div>
+
+    <div class="report-box">
+      <h4>${esc(d.reportJobsList)} (${list.length})</h4>
+      <div class="report-mini-list">
+        ${list.length?list.map(l=>{
+          const fee=formatFeeDisplay(l);
+          return `<div class="report-job-item"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)} (${esc(l.date)})</span><span>${esc(fee||trSt(l.status))}</span></div>`;
+        }).join(""):`<div style="color:var(--muted);font-size:.84rem;padding:8px 0">${esc(d.reportNoItems)}</div>`}
+      </div>
+    </div>
+  `;
+
+  $("rep-year").onchange=renderReportModal;
+  $("rep-status").onchange=renderReportModal;
+  $("btn-rep-clear").onclick=()=>{if($("rep-year"))$("rep-year").value="";if($("rep-status"))$("rep-status").value="";renderReportModal();};
+}
+
+function openReportModal(){closeDrawer();renderReportModal();$("report-modal").classList.remove("hidden");}
+const closeReportModal=()=>$("report-modal").classList.add("hidden");
+$("btn-open-report").onclick=openReportModal;
+$("btn-close-report").onclick=closeReportModal;
+$("report-modal").addEventListener("click",e=>{if(e.target===$("report-modal"))closeReportModal();});
+
+$("btn-report-to-pdf").onclick=()=>{
+  const yr=$("rep-year")?.value||"";
+  const st=$("rep-status")?.value||"";
+  const list=activeLogs().filter(l=>{
+    if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
+    if(st&&l.status!==st)return false;
+    return true;
+  });
+  if(!list.length)return showAlert(t().noPdfData,"error");
+  closeReportModal();
+  openPdf(list,"all");
+};
 
 function renderSettingsTabs(){
   const d=t(),customLbl=loadCustomLabels(),cfg=loadContractCfg();
@@ -801,17 +1003,13 @@ function applyLang(){
   $("btn-toggle-filter").setAttribute("aria-label",d.filterAria);$("btn-toggle-filter").title=d.filterAria;
   $("btn-open-add").setAttribute("aria-label",d.addAria);$("btn-open-add").title=d.addAria;
   $("btn-open-drawer").setAttribute("aria-label",d.menuAria);$("btn-open-drawer").title=d.menuAria;
-  setText("drawer-title",d.drawerTitle);setText("drawer-account-lbl",d.accountLbl);setText("btn-export-all-pdf",d.exportAll);
+  setText("drawer-title",d.drawerTitle);setText("drawer-account-lbl",d.accountLbl);setText("btn-open-report",d.exportAll);
   setText("trash-modal-title",d.trashTitle);updateTrashCount();setText("btn-logout",d.logout);
-  setText("btn-add-amount-row",d.addAmountRow);
+  setText("lbl-dual-usd",d.curDollar);setText("lbl-dual-iqd",d.curDinar);
+  $("f-amount-usd").placeholder=d.fDualUsdPh;$("f-amount-iqd").placeholder=d.fDualIqdPh;
   $("search-input").placeholder=d.searchPh;setText("btn-clear-filters",d.clearFilters);
   const phMap={"f-title":d.fTitlePh,"f-site":d.fSitePh,"f-brand":d.fBrandPh,"f-payment":d.fPaymentPh,"f-materials":d.fMaterialsPh,"f-details":d.fDetailsPh,"f-solution":d.fSolutionPh,"f-notes":d.fNotesPh};
   Object.entries(phMap).forEach(([id,v])=>{if($(id))$(id).placeholder=v;});
-  $("amount-rows-wrap").querySelectorAll(".amt-val").forEach(inp=>inp.placeholder=d.fAmountPh);
-  $("amount-rows-wrap").querySelectorAll(".amt-cur").forEach(sel=>{
-    const curVal=normalizeCurrencyCode(sel.value);
-    sel.innerHTML=CURRENCIES.map(c=>`<option value="${c}"${curVal===c?" selected":""}>${esc(currencyLabel(c))}</option>`).join("");
-  });
   setText("btn-cancel-modal",d.cancel);setText("btn-save-log",d.save);setText("btn-view-pdf",d.btnPdf);setText("btn-view-edit",d.btnEdit);setText("btn-view-delete",d.btnDel);
   setText("pdf-modal-title",d.pdfModalTitle);setText("btn-download-pdf",d.pdfDownload);setText("btn-share-pdf",d.pdfShare);setText("btn-print-pdf",d.pdfPrint);
   if(!$("login-error").classList.contains("hidden"))setText("login-error",d.loginErr);
@@ -875,6 +1073,7 @@ onAuthStateChanged(auth,user=>{
       allLogs=snap.docs.map(d=>({id:d.id,...d.data()}));
       purgeExpiredTrash(trashLogs());populateSelects();renderStatsAndLogs();
       if(!$("trash-modal").classList.contains("hidden"))renderTrashModal();
+      if(!$("report-modal").classList.contains("hidden"))renderReportModal();
       if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
         const upd=activeLogs().find(x=>x.id===activeViewLogId);if(upd)openViewModal(upd);else closeViewModal();
       }
@@ -968,12 +1167,11 @@ function openModal(l=null){
     const systems=getSystems(),statuses=getStatuses();
     $("f-system").value=systems.includes(l.system)?l.system:(systems[0]||"PLC");
     $("f-status").value=statuses.includes(l.status)?l.status:(statuses[0]||"تەواوبوو");
-    const parsed=normalizeFeeItems(l);
-    renderAmountRows(parsed.length?parsed:[{amount:"",currency:"USD"}]);
+    setAmountFormValues(l);
   }else{
     $("log-form").reset();$("f-date").value=todayISO();
     $("f-system").value=getSystems()[0]||"PLC";$("f-status").value=getStatuses()[0]||"تەواوبوو";
-    renderAmountRows([{amount:"",currency:"USD"}]);
+    setAmountFormValues(null);
   }
   $("log-modal").classList.remove("hidden");
 }
@@ -983,7 +1181,7 @@ $("btn-open-add").onclick=()=>openModal();$("btn-close-modal").onclick=$("btn-ca
 $("log-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const btn=$("btn-save-log");setBtn(btn,t().saving,true);
-  const feeItems=readAmountRows();
+  const feeItems=readAmountFormValues();
   const payload={system:$("f-system").value,status:$("f-status").value,feeItems,amount:feeItems.map(it=>fmtMoney(it.amount,it.currency,"ckb")).join(" + "),updatedAt:Date.now()};
   FIELDS.forEach(f=>payload[f]=$("f-"+f).value.trim());
   const id=$("edit-id").value;
@@ -996,7 +1194,6 @@ $("log-form").addEventListener("submit",async e=>{
 });
 
 $("logs-container").addEventListener("click",e=>{const card=e.target.closest(".log-card"),l=card&&activeLogs().find(x=>x.id===card.dataset.id);if(l)openViewModal(l);});
-$("btn-export-all-pdf").onclick=()=>{closeDrawer();const list=getFiltered();if(!list.length)return showAlert(t().noPdfData,"error");openPdf(list,"all");};
 
 const appendColon=s=>{const tStr=String(s||"").trim();return(!tStr||tStr.endsWith(":")||tStr.endsWith("："))?tStr:`${tStr}:`;};
 
@@ -1008,13 +1205,11 @@ function renderPdfContent(){
   const blk=(val,color,key)=>val?`<div class="pdf-block"${color?` style="border-right-color:${color}"`:""}><strong>${esc(lbl(key))}</strong><span class="auto-dir">${esc(val)}</span></div>`:"";
 
   const sums=sumFeeByCurrency(list);
-  const sumParts=[];
-  if(sums.USD>0)sumParts.push(`<span>${esc(fmtMoney(sums.USD,"USD",pdfLang))}</span>`);
-  if(sums.IQD>0)sumParts.push(`<span>${esc(fmtMoney(sums.IQD,"IQD",pdfLang))}</span>`);
+  const sumParts=[`<span>${esc(fmtMoney(sums.USD,"USD",pdfLang))}</span>`,`<span>${esc(fmtMoney(sums.IQD,"IQD",pdfLang))}</span>`];
 
   setText("btn-pdf-lang",pdfLang==="ar"?d.pdfLangBtn:t("ar").pdfLangBtn);
   $("pdf-paper").innerHTML=`<div class="pdf-header"><div class="pdf-brand-row"><div class="pdf-logo-box">${logoHtml("22px")}</div><div><h1 class="auto-dir">${esc(title)}</h1><p class="auto-dir">${esc(cfg.sub||d.contractSub)}</p></div></div><div class="pdf-meta-box"><div><strong>${esc(d.pdfDate)}</strong> <span dir="ltr">${new Date().toLocaleDateString("en-GB")}</span></div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>`+
-  (sumParts.length?`<div class="pdf-summary-bar"><span>${esc(d.pdfTotalFee)}</span>${sumParts.join(" — ")}</div>`:"")+
+  `<div class="pdf-summary-bar"><span>${esc(d.pdfTotalFee)}</span>${sumParts.join(" | ")}</div>`+
   list.map((l,i)=>{
     const feeTxt=formatFeeDisplay(l,pdfLang);
     return `<div class="pdf-entry"><div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span></div><div class="pdf-grid"><div class="pdf-field"><b>${esc(lbl("fSite"))}</b> <span class="auto-dir">${esc(l.site)}</span></div><div class="pdf-field"><b>${esc(lbl("fDate"))}</b> <span dir="ltr">${esc(l.date)}</span></div><div class="pdf-field"><b>${esc(lbl("fSystem"))}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div><div class="pdf-field"><b>${esc(lbl("fBrand"))}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div>${feeTxt?`<div class="pdf-field"><b>${esc(lbl("fAmount"))}</b> <span class="auto-dir">${esc(feeTxt)}</span></div>`:""}${l.payment?`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${esc(l.payment)}</span></div>`:""}</div>${blk(l.materials,"#6b21a8","fMaterials")}${blk(l.details,"","fDetails")}${blk(l.solution,"#047857","fSolution")}${blk(l.notes,"#0e7490","fNotes")}</div>`;
