@@ -222,7 +222,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 .skel-pill{height:22px;width:78px;border-radius:7px}
 
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto;animation:backdropIn .2s ease}
-.modal{width:100%;max-width:700px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:modalPop .24s cubic-bezier(.22,1,.36,1)}.modal-lg{max-width:880px}
+.modal{width:100%;max-width:700px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:modalPop .24s cubic-bezier(.22,1,.36,1)}.modal-lg{max-width:880px}.modal-sm{max-width:440px}
 .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .modal-body{padding:18px 20px;overflow-y:auto}
 .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
@@ -320,6 +320,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
       </div>
       <div class="drawer-actions">
         <button type="button" id="btn-open-settings" class="btn btn-secondary drawer-btn">⚙️ ڕێکخستنە گشتییەکان</button>
+        <button type="button" id="btn-open-password" class="btn btn-secondary drawer-btn">🔑 گۆڕینی وشەی نهێنی</button>
         <button type="button" class="btn btn-lang drawer-btn js-lang">🌐 عربي</button>
         <button type="button" class="btn btn-theme drawer-btn js-theme">☀️ دۆخی ڕۆژ</button>
         <button type="button" id="btn-open-report" class="btn btn-pdf drawer-btn">📊 ڕاپۆرت و ئامار</button>
@@ -336,6 +337,34 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
     <div id="status-tabs-bar" class="status-tabs-bar" role="tablist"></div>
     <div id="logs-container" class="logs-grid"></div>
   </main>
+</div>
+
+<div id="password-modal" class="modal-backdrop hidden">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3 id="password-modal-title">گۆڕینی وشەی نهێنی</h3>
+      <button type="button" id="btn-close-password" class="btn btn-secondary btn-sm">✕</button>
+    </div>
+    <form id="password-form" class="modal-body">
+      <div id="password-feedback" class="alert hidden"></div>
+      <div class="form-group">
+        <label id="lbl-cur-pass" for="cur-password">وشەی نهێنیی ئێستا</label>
+        <input type="password" id="cur-password" dir="ltr" required autocomplete="current-password"/>
+      </div>
+      <div class="form-group">
+        <label id="lbl-new-pass" for="new-password">وشەی نهێنیی نوێ</label>
+        <input type="password" id="new-password" dir="ltr" required minlength="6" autocomplete="new-password"/>
+      </div>
+      <div class="form-group">
+        <label id="lbl-confirm-pass" for="confirm-password">دووبارەکردنەوەی وشەی نهێنیی نوێ</label>
+        <input type="password" id="confirm-password" dir="ltr" required minlength="6" autocomplete="new-password"/>
+      </div>
+      <div class="modal-footer" style="padding:14px 0 0;border-top:1px solid var(--border)">
+        <button type="button" id="btn-cancel-password" class="btn btn-secondary btn-sm">پاشگەزبوونەوە</button>
+        <button type="submit" id="btn-save-password" class="btn btn-primary btn-sm">💾 گۆڕینی پاسۆرد</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <div id="report-modal" class="modal-backdrop hidden">
@@ -466,7 +495,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,EmailAuthProvider,reauthenticateWithCredential,updatePassword}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,orderBy}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyAfeWmyFrBlrbhe1QXzn6Z2HkyXYGPzIgk",authDomain:"automation-log-51eb0.firebaseapp.com",projectId:"automation-log-51eb0",storageBucket:"automation-log-51eb0.firebasestorage.app",messagingSenderId:"789842627220",appId:"1:789842627220:web:162e73ac105681bd890281",measurementId:"G-PN7LPZ3HME"});
@@ -591,6 +620,15 @@ const I18N={
     langBtn:"🌐 عربي",pdfLangBtn:"🌐 عەقدی عەرەبی",themeLight:"☀️ دۆخی ڕۆژ",themeDark:"🌙 دۆخی شەو",
     drawerTitle:"بژاردەکانی سیستەم",accountLbl:"هەژماری چالاک",docTitle:"تۆماری کاری ئەندازیاری ئۆتۆمەیشن | Automation Log",
     settingsBtn:"⚙️ ڕێکخستنە گشتییەکان",settingsTitle:"ڕێکخستنە گشتییەکان",
+    passBtn:"🔑 گۆڕینی وشەی نهێنی",passTitle:"گۆڕینی وشەی نهێنی",
+    lblCurPass:"وشەی نهێنیی ئێستا",lblNewPass:"وشەی نهێنیی نوێ",lblConfirmPass:"دووبارەکردنەوەی وشەی نهێنیی نوێ",
+    savePass:"💾 گۆڕینی پاسۆرد",savingPass:"دەگۆڕدرێت...",
+    passMismatch:"وشەی نهێنیی نوێ و دووبارەکردنەوەکەی یەک نین.",
+    passShort:"وشەی نهێنیی نوێ دەبێت لانی کەم ٦ پیت یان ژمارە بێت.",
+    passWrongCur:"وشەی نهێنیی ئێستا هەڵەیە.",
+    passWeak:"وشەی نهێنیی نوێ لاوازە، پاسۆردێکی بەهێزتر هەڵبژێرە.",
+    passUpdated:"وشەی نهێنی بە سەرکەوتوویی گۆڕدرا.",
+    passErr:"نەتوانرا وشەی نهێنی بگۆڕدرێت: ",
     tabFields:"١. ناوی خانەکان",tabLists:"٢. سیستەم و دۆخەکان",tabContract:"٣. دەستکاری گرێبەست",
     saveSettings:"💾 پاشەکەوتکردن",resetSettings:"↩️ گەڕاندنەوەی بنەڕەت",
     settingsSaved:"ڕێکخستنە گشتییەکان پاشەکەوت کران و لە هەموو بەشەکان نوێ کرانەوە.",
@@ -648,6 +686,15 @@ const I18N={
     langBtn:"🌐 کوردی",pdfLangBtn:"🌐 عقد كوردی",themeLight:"☀️ وضع النهار",themeDark:"🌙 وضع الليل",
     drawerTitle:"خيارات النظام",accountLbl:"الحساب النشط",docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",
     settingsBtn:"⚙️ الإعدادات العامة",settingsTitle:"الإعدادات العامة",
+    passBtn:"🔑 تغيير كلمة المرور",passTitle:"تغيير كلمة المرور",
+    lblCurPass:"كلمة المرور الحالية",lblNewPass:"كلمة المرور الجديدة",lblConfirmPass:"تأكيد كلمة المرور الجديدة",
+    savePass:"💾 حفظ كلمة المرور",savingPass:"جاري التغيير...",
+    passMismatch:"كلمة المرور الجديدة وتأكيدها غير متطابقين.",
+    passShort:"يجب أن تتكون كلمة المرور الجديدة من ٦ أحرف أو أرقام على الأقل.",
+    passWrongCur:"كلمة المرور الحالية غير صحيحة.",
+    passWeak:"كلمة المرور الجديدة ضعيفة، يرجى اختيار كلمة أقوى.",
+    passUpdated:"تم تغيير كلمة المرور بنجاح.",
+    passErr:"تعذر تغيير كلمة المرور: ",
     tabFields:"١. أسماء الحقول",tabLists:"٢. الأنظمة والحالات",tabContract:"٣. تعديل العقد",
     saveSettings:"💾 حفظ الإعدادات",resetSettings:"↩️ استعادة الافتراضي",
     settingsSaved:"تم حفظ الإعدادات العامة وتحديثها في جميع الأقسام.",
@@ -735,6 +782,50 @@ function closeDrawer(){
 }
 $("btn-open-drawer").onclick=openDrawer;$("btn-close-drawer").onclick=closeDrawer;
 $("side-drawer").addEventListener("click",e=>{if(e.target===$("side-drawer"))closeDrawer();});
+
+function openPasswordModal(){
+  closeDrawer();
+  $("password-form").reset();
+  const fb=$("password-feedback");fb.textContent="";fb.className="alert hidden";
+  $("password-modal").classList.remove("hidden");
+}
+const closePasswordModal=()=>$("password-modal").classList.add("hidden");
+$("btn-open-password").onclick=openPasswordModal;
+$("btn-close-password").onclick=$("btn-cancel-password").onclick=closePasswordModal;
+$("password-modal").addEventListener("click",e=>{if(e.target===$("password-modal"))closePasswordModal();});
+
+function showPassFeedback(msg,type="error"){
+  const fb=$("password-feedback");fb.textContent=msg;fb.className=`alert alert-${type}`;
+}
+
+$("password-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const d=t();
+  const curPass=$("cur-password").value;
+  const newPass=$("new-password").value;
+  const confPass=$("confirm-password").value;
+  const user=auth.currentUser;
+
+  if(!user||!user.email){showPassFeedback(d.passErr+"No active user.");return;}
+  if(newPass.length<6){showPassFeedback(d.passShort);return;}
+  if(newPass!==confPass){showPassFeedback(d.passMismatch);return;}
+
+  const btn=$("btn-save-password");setBtn(btn,d.savingPass,true);
+  try{
+    const cred=EmailAuthProvider.credential(user.email,curPass);
+    await reauthenticateWithCredential(user,cred);
+    await updatePassword(user,newPass);
+    $("password-form").reset();
+    showPassFeedback(d.passUpdated,"success");
+    setTimeout(()=>{closePasswordModal();showAlert(d.passUpdated);},1100);
+  }catch(err){
+    if(err?.code==="auth/wrong-password"||err?.code==="auth/invalid-credential")showPassFeedback(d.passWrongCur);
+    else if(err?.code==="auth/weak-password")showPassFeedback(d.passWeak);
+    else showPassFeedback(d.passErr+(err?.message||""));
+  }finally{
+    setBtn(btn,d.savePass,false);
+  }
+});
 
 function applyTheme(){
   document.body.classList.toggle("light-mode",theme==="light");
@@ -1000,7 +1091,11 @@ function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir="rtl";document.title=t().docTitle;
   const d=t();
   document.querySelectorAll(".js-lang").forEach(b=>b.textContent=d.langBtn);
-  setText("btn-open-settings",d.settingsBtn);setText("login-title",d.loginTitle);setText("login-sub",d.loginSub);
+  setText("btn-open-settings",d.settingsBtn);setText("btn-open-password",d.passBtn);
+  setText("password-modal-title",d.passTitle);setText("lbl-cur-pass",d.lblCurPass);
+  setText("lbl-new-pass",d.lblNewPass);setText("lbl-confirm-pass",d.lblConfirmPass);
+  setText("btn-save-password",d.savePass);setText("btn-cancel-password",d.cancel);
+  setText("login-title",d.loginTitle);setText("login-sub",d.loginSub);
   setText("lbl-login-email",d.loginEmail);setText("lbl-login-pass",d.loginPass);setText("login-btn",d.loginBtn);
   $("btn-toggle-filter").setAttribute("aria-label",d.filterAria);$("btn-toggle-filter").title=d.filterAria;
   $("btn-open-add").setAttribute("aria-label",d.addAria);$("btn-open-add").title=d.addAria;
@@ -1085,7 +1180,7 @@ onAuthStateChanged(auth,user=>{
       $("logs-container").innerHTML=`<div class="empty-state">${esc(t().loadErr)}</div>`;
     });
   }else{
-    closeDrawer();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();
+    closeDrawer();closePasswordModal();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();
     $("app-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");
   }
 });
