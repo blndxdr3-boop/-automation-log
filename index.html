@@ -49,6 +49,7 @@ body.light-mode{
 body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background-color .25s ease,color .25s ease}
 .hidden{display:none!important}
 .auto-dir{unicode-bidi:plaintext;text-align:start}
+bdi.date-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -477,6 +478,17 @@ const labelIdForKey=k=>"lbl-f-"+k.slice(1).toLowerCase();
 const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]):"";
 const todayISO=()=>new Date().toISOString().split("T")[0],TRASH_MS=30*24*60*60*1000;
 
+function fmtDate(raw){
+  if(!raw)return"";
+  const s=String(raw).trim();
+  const iso=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if(iso)return`${iso[1]}-${iso[2].padStart(2,"0")}-${iso[3].padStart(2,"0")}`;
+  const dmy=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  if(dmy)return`${dmy[3]}-${dmy[2].padStart(2,"0")}-${dmy[1].padStart(2,"0")}`;
+  return s;
+}
+const dateTag=raw=>`<bdi class="date-ltr">${esc(fmtDate(raw))}</bdi>`;
+
 const DEFAULT_SYSTEMS=["PLC","HMI / SCADA","Inverter / VFD","تابڵۆی کارەبا","هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس"];
 const DEFAULT_STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی پارچە","کێشەی پارە","کێشەی هەیە"];
 const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting","کێشەی پارە":"status-payment","کێشەی هەیە":"status-issue"};
@@ -833,16 +845,6 @@ function refreshLiveViews(){
   if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
 }
 
-function getReportFilteredList(){
-  const yr=$("rep-year")?.value||"";
-  const st=$("rep-status")?.value||"";
-  return activeLogs().filter(l=>{
-    if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
-    if(st&&l.status!==st)return false;
-    return true;
-  });
-}
-
 function renderReportModal(){
   const d=t();
   setText("report-modal-title",d.reportTitle);
@@ -907,7 +909,7 @@ function renderReportModal(){
       <div class="report-mini-list">
         ${list.length?list.map(l=>{
           const fee=formatFeeDisplay(l);
-          return `<div class="report-job-item"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)} (${esc(l.date)})</span><span>${esc(fee||trSt(l.status))}</span></div>`;
+          return `<div class="report-job-item"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)} (${dateTag(l.date)})</span><span>${esc(fee||trSt(l.status))}</span></div>`;
         }).join(""):`<div style="color:var(--muted);font-size:.84rem;padding:8px 0">${esc(d.reportNoItems)}</div>`}
       </div>
     </div>
@@ -1098,10 +1100,10 @@ const getFiltered=()=>{
     if(st&&l.status!==st)return false;
     if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
     if(!q)return true;
-    return [l.title,l.site,l.brand,formatFeeDisplay(l,"ckb"),formatFeeDisplay(l,"ar"),l.payment,l.materials,l.details,l.solution,l.notes,l.date,trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
+    return [l.title,l.site,l.brand,formatFeeDisplay(l,"ckb"),formatFeeDisplay(l,"ar"),l.payment,l.materials,l.details,l.solution,l.notes,l.date,fmtDate(l.date),trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
   });
 };
-const metaPills=l=>`<span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill" dir="ltr">📅 ${esc(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}`;
+const metaPills=l=>`<span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill">📅 ${dateTag(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}`;
 
 function renderLogs(){
   const list=getFiltered(),d=t(),act=activeLogs();
@@ -1163,7 +1165,7 @@ function openModal(l=null){
   populateSelects();applyFormFieldLabels();setText("modal-title",l?t().modalEdit:t().modalAdd);
   $("edit-id").value=l?l.id:"";
   if(l){
-    FIELDS.forEach(f=>$("f-"+f).value=l[f]||(f==="date"?todayISO():""));
+    FIELDS.forEach(f=>$("f-"+f).value=f==="date"?fmtDate(l.date||todayISO()):(l[f]||""));
     const systems=getSystems(),statuses=getStatuses();
     $("f-system").value=systems.includes(l.system)?l.system:(systems[0]||"PLC");
     $("f-status").value=statuses.includes(l.status)?l.status:(statuses[0]||"تەواوبوو");
@@ -1184,6 +1186,7 @@ $("log-form").addEventListener("submit",async e=>{
   const feeItems=readAmountFormValues();
   const payload={system:$("f-system").value,status:$("f-status").value,feeItems,amount:feeItems.map(it=>fmtMoney(it.amount,it.currency,"ckb")).join(" + "),updatedAt:Date.now()};
   FIELDS.forEach(f=>payload[f]=$("f-"+f).value.trim());
+  if(payload.date)payload.date=fmtDate(payload.date);
   const id=$("edit-id").value;
   try{
     if(id){await updateDoc(doc(db,"automation_logs",id),payload);showAlert(t().savedEdit);}
@@ -1208,11 +1211,11 @@ function renderPdfContent(){
   const sumParts=[`<span>${esc(fmtMoney(sums.USD,"USD",pdfLang))}</span>`,`<span>${esc(fmtMoney(sums.IQD,"IQD",pdfLang))}</span>`];
 
   setText("btn-pdf-lang",pdfLang==="ar"?d.pdfLangBtn:t("ar").pdfLangBtn);
-  $("pdf-paper").innerHTML=`<div class="pdf-header"><div class="pdf-brand-row"><div class="pdf-logo-box">${logoHtml("22px")}</div><div><h1 class="auto-dir">${esc(title)}</h1><p class="auto-dir">${esc(cfg.sub||d.contractSub)}</p></div></div><div class="pdf-meta-box"><div><strong>${esc(d.pdfDate)}</strong> <span dir="ltr">${new Date().toLocaleDateString("en-GB")}</span></div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>`+
+  $("pdf-paper").innerHTML=`<div class="pdf-header"><div class="pdf-brand-row"><div class="pdf-logo-box">${logoHtml("22px")}</div><div><h1 class="auto-dir">${esc(title)}</h1><p class="auto-dir">${esc(cfg.sub||d.contractSub)}</p></div></div><div class="pdf-meta-box"><div><strong>${esc(d.pdfDate)}</strong> ${dateTag(todayISO())}</div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>`+
   `<div class="pdf-summary-bar"><span>${esc(d.pdfTotalFee)}</span>${sumParts.join(" | ")}</div>`+
   list.map((l,i)=>{
     const feeTxt=formatFeeDisplay(l,pdfLang);
-    return `<div class="pdf-entry"><div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span></div><div class="pdf-grid"><div class="pdf-field"><b>${esc(lbl("fSite"))}</b> <span class="auto-dir">${esc(l.site)}</span></div><div class="pdf-field"><b>${esc(lbl("fDate"))}</b> <span dir="ltr">${esc(l.date)}</span></div><div class="pdf-field"><b>${esc(lbl("fSystem"))}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div><div class="pdf-field"><b>${esc(lbl("fBrand"))}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div>${feeTxt?`<div class="pdf-field"><b>${esc(lbl("fAmount"))}</b> <span class="auto-dir">${esc(feeTxt)}</span></div>`:""}${l.payment?`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${esc(l.payment)}</span></div>`:""}</div>${blk(l.materials,"#6b21a8","fMaterials")}${blk(l.details,"","fDetails")}${blk(l.solution,"#047857","fSolution")}${blk(l.notes,"#0e7490","fNotes")}</div>`;
+    return `<div class="pdf-entry"><div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span></div><div class="pdf-grid"><div class="pdf-field"><b>${esc(lbl("fSite"))}</b> <span class="auto-dir">${esc(l.site)}</span></div><div class="pdf-field"><b>${esc(lbl("fDate"))}</b> ${dateTag(l.date)}</div><div class="pdf-field"><b>${esc(lbl("fSystem"))}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div><div class="pdf-field"><b>${esc(lbl("fBrand"))}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div>${feeTxt?`<div class="pdf-field"><b>${esc(lbl("fAmount"))}</b> <span class="auto-dir">${esc(feeTxt)}</span></div>`:""}${l.payment?`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${esc(l.payment)}</span></div>`:""}</div>${blk(l.materials,"#6b21a8","fMaterials")}${blk(l.details,"","fDetails")}${blk(l.solution,"#047857","fSolution")}${blk(l.notes,"#0e7490","fNotes")}</div>`;
   }).join("")+
   `<div class="pdf-sign-grid"><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signFirst||d.signFirst)}</strong></div><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signSecond||d.signSecond)}</strong></div></div><div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
 }
@@ -1221,7 +1224,7 @@ function openPdf(list,mode){pdfLang=lang;pdfState={list,mode};renderPdfContent()
 $("btn-pdf-lang").onclick=()=>{pdfLang=pdfLang==="ckb"?"ar":"ckb";renderPdfContent();};
 
 const pdfOpts=fn=>({margin:[10,10,10,10],filename:fn,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}});
-const pdfName=()=>`contract${pdfState?.mode==="single"?`-${pdfState.list[0]?.date||"job"}`:`-automation-${todayISO()}`}${pdfLang==="ar"?"-ar":"-ckb"}.pdf`;
+const pdfName=()=>`contract${pdfState?.mode==="single"?`-${fmtDate(pdfState.list[0]?.date)||"job"}`:`-automation-${todayISO()}`}${pdfLang==="ar"?"-ar":"-ckb"}.pdf`;
 
 $("btn-close-pdf").onclick=()=>$("pdf-modal").classList.add("hidden");
 $("btn-print-pdf").onclick=()=>window.print();
@@ -1235,7 +1238,7 @@ $("btn-share-pdf").onclick=async()=>{
   if(!pdfState)return;
   const btn=$("btn-share-pdf");setBtn(btn,t().pdfSharing,true);
   const fileName=pdfName(),d=t(pdfLang),first=pdfState.list[0]||{};
-  const summaryText=`${pdfState.mode==="single"?d.contractSingle(first.title||""):d.contractAll}\n${d.pdfSite} ${first.site||""}\n${d.pdfWorkDate} ${first.date||""}`;
+  const summaryText=`${pdfState.mode==="single"?d.contractSingle(first.title||""):d.contractAll}\n${d.pdfSite} ${first.site||""}\n${d.pdfWorkDate} ${fmtDate(first.date)||""}`;
   try{
     const pdfBlob=await html2pdf().set(pdfOpts(fileName)).from($("pdf-paper")).outputPdf("blob");
     const file=new File([pdfBlob],fileName,{type:"application/pdf"});
