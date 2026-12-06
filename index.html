@@ -16,7 +16,7 @@
 :root{
   --bg:#0b0f17;--surface:#131a26;--surface-2:#1b2434;--border:#263248;--text:#f1f5f9;--muted:#94a3b8;
   --accent:#f59e0b;--accent-hover:#d97706;--cyan:#06b6d4;--green:#10b981;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7;
-  --header-bg:rgba(11,15,23,.92);--card-hover:#3b4d6b;--section-bg:rgba(255,255,255,.03);
+  --header-bg:rgba(11,15,23,.92);--section-bg:rgba(255,255,255,.03);
   --skeleton-base:rgba(255,255,255,.04);--skeleton-shine:rgba(255,255,255,.11);--pdf-backdrop:#1e293b;--radius:14px;
   --lang-fg:#60a5fa;--lang-bg:rgba(59,130,246,.16);--lang-bd:rgba(59,130,246,.35);--lang-h:rgba(59,130,246,.28);
   --pdf-fg:#22d3ee;--pdf-bg:rgba(6,182,212,.16);--pdf-bd:rgba(6,182,212,.35);--pdf-h:rgba(6,182,212,.28);
@@ -32,7 +32,7 @@
 body.light-mode{
   --bg:#f1f5f9;--surface:#ffffff;--surface-2:#f8fafc;--border:#cbd5e1;--text:#0f172a;--muted:#475569;
   --accent:#d97706;--accent-hover:#b45309;--cyan:#0891b2;--green:#059669;--red:#dc2626;--blue:#2563eb;--purple:#7e22ce;
-  --header-bg:rgba(255,255,255,.94);--card-hover:#94a3b8;--section-bg:rgba(15,23,42,.03);
+  --header-bg:rgba(255,255,255,.94);--section-bg:rgba(15,23,42,.03);
   --skeleton-base:rgba(15,23,42,.05);--skeleton-shine:rgba(15,23,42,.12);--pdf-backdrop:#e2e8f0;
   --lang-fg:#1d4ed8;--lang-bg:rgba(37,99,235,.12);--lang-bd:rgba(37,99,235,.3);--lang-h:rgba(59,130,246,.28);
   --pdf-fg:#0e7490;--pdf-bg:rgba(8,145,178,.12);--pdf-bd:rgba(8,145,178,.3);--pdf-h:rgba(6,182,212,.28);
@@ -584,8 +584,7 @@ function fmtDate(raw){
   const iso=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
   if(iso)return`${iso[1]}-${iso[2].padStart(2,"0")}-${iso[3].padStart(2,"0")}`;
   const dmy=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-  if(dmy)return`${dmy[3]}-${dmy[2].padStart(2,"0")}-${dmy[1].padStart(2,"0")}`;
-  return s;
+  return dmy?`${dmy[3]}-${dmy[2].padStart(2,"0")}-${dmy[1].padStart(2,"0")}`:s;
 }
 const dateTag=raw=>`<bdi class="date-ltr">${esc(fmtDate(raw))}</bdi>`;
 
@@ -613,115 +612,77 @@ const parseNum=v=>{
 };
 const fmtNum=n=>Number.isInteger(n)?n.toLocaleString("en-US"):n.toLocaleString("en-US",{maximumFractionDigits:2});
 
-function normalizeCurrencyCode(raw){
+const normalizeCurrencyCode=raw=>{
   const s=String(raw||"").trim().toLowerCase();
   if(s==="dual"||s==="جووت دراو"||s==="مزدوجة")return"DUAL";
-  if(s==="iqd"||s==="دینار"||s==="دينار"||s.includes("iqd")||s.includes("دینار")||s.includes("دينار"))return"IQD";
-  return"USD";
-}
+  return(s==="iqd"||/iqd|دینار|دينار/.test(s))?"IQD":"USD";
+};
+const singleCur=c=>normalizeCurrencyCode(c)==="IQD"?"IQD":"USD";
 
 const currencyLabel=(code,l=lang)=>{
-  const d=t(l);
-  const norm=normalizeCurrencyCode(code);
-  if(norm==="DUAL")return d.curDual;
-  if(norm==="IQD")return d.curDinar;
-  return d.curDollar;
+  const d=t(l),norm=normalizeCurrencyCode(code);
+  return norm==="DUAL"?d.curDual:norm==="IQD"?d.curDinar:d.curDollar;
 };
-
 const fmtMoney=(amt,cur,l=lang)=>`${fmtNum(amt)} ${currencyLabel(cur,l)}`;
 
 function normalizeFeeItems(l){
-  if(Array.isArray(l?.feeItems)&&l.feeItems.length){
-    return l.feeItems.map(it=>({amount:parseNum(it.amount),currency:normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD"})).filter(it=>it.amount>0);
-  }
+  if(Array.isArray(l?.feeItems)&&l.feeItems.length)
+    return l.feeItems.map(it=>({amount:parseNum(it.amount),currency:singleCur(it.currency)})).filter(it=>it.amount>0);
   const raw=String(l?.amount??"").trim();
   if(!raw)return[];
   const parts=raw.split("+").map(s=>s.trim()).filter(Boolean);
   if(parts.length>1){
-    const out=[];
-    parts.forEach(p=>{
-      const n=parseNum(p);
-      if(n>0)out.push({amount:n,currency:/iqd|دینار|دينار/i.test(p)?"IQD":"USD"});
-    });
+    const out=parts.map(p=>({amount:parseNum(p),currency:/iqd|دینار|دينار/i.test(p)?"IQD":"USD"})).filter(it=>it.amount>0);
     if(out.length)return out;
   }
   const num=parseNum(raw);
-  if(!num)return[];
-  return[{amount:num,currency:/iqd|دینار|دينار/i.test(raw)?"IQD":"USD"}];
+  return num?[{amount:num,currency:/iqd|دینار|دينار/i.test(raw)?"IQD":"USD"}]:[];
 }
 
 const detectFeeMode=l=>{
-  const items=normalizeFeeItems(l);
-  const hasUsd=items.some(x=>x.currency==="USD");
-  const hasIqd=items.some(x=>x.currency==="IQD");
-  if(hasUsd&&hasIqd)return"DUAL";
-  if(hasIqd)return"IQD";
-  return"USD";
+  const items=normalizeFeeItems(l),hasUsd=items.some(x=>x.currency==="USD"),hasIqd=items.some(x=>x.currency==="IQD");
+  return hasUsd&&hasIqd?"DUAL":hasIqd?"IQD":"USD";
 };
-
 const formatFeeDisplay=(l,targetLang=lang)=>{
   const items=normalizeFeeItems(l);
-  if(items.length)return items.map(it=>fmtMoney(it.amount,it.currency,targetLang)).join(" + ");
-  return String(l?.amount??"").trim();
+  return items.length?items.map(it=>fmtMoney(it.amount,it.currency,targetLang)).join(" + "):String(l?.amount??"").trim();
 };
-
 const sumFeeByCurrency=list=>{
   const sums={USD:0,IQD:0};
-  list.forEach(l=>normalizeFeeItems(l).forEach(it=>{sums[it.currency]=(sums[it.currency]||0)+it.amount;}));
+  list.forEach(l=>normalizeFeeItems(l).forEach(it=>{sums[it.currency]+=it.amount;}));
+  return sums;
+};
+const sumPairList=arr=>{
+  const sums={USD:0,IQD:0};
+  (arr||[]).forEach(it=>{const n=Math.max(0,parseNum(it.amount));if(n>0)sums[singleCur(it.currency)]+=n;});
   return sums;
 };
 
 function getPaidSumsFromLog(l){
-  const sums={USD:0,IQD:0};
-  if(l?.paidAmounts&&typeof l.paidAmounts==="object"){
-    sums.USD=Math.max(0,parseNum(l.paidAmounts.USD));
-    sums.IQD=Math.max(0,parseNum(l.paidAmounts.IQD));
-    return sums;
-  }
-  if(Array.isArray(l?.paidHistory)&&l.paidHistory.length){
-    l.paidHistory.forEach(it=>{
-      const c=normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD";
-      sums[c]+=Math.max(0,parseNum(it.amount));
-    });
-    return sums;
-  }
-  return sums;
+  if(l?.paidAmounts&&typeof l.paidAmounts==="object")return{USD:Math.max(0,parseNum(l.paidAmounts.USD)),IQD:Math.max(0,parseNum(l.paidAmounts.IQD))};
+  return Array.isArray(l?.paidHistory)&&l.paidHistory.length?sumPairList(l.paidHistory):{USD:0,IQD:0};
 }
-
 function getRemainingSumsFromData(feeItems,paidSums){
   const total={USD:0,IQD:0};
-  feeItems.forEach(it=>{total[it.currency]=(total[it.currency]||0)+it.amount;});
-  return{
-    USD:Math.max(0,total.USD-(paidSums.USD||0)),
-    IQD:Math.max(0,total.IQD-(paidSums.IQD||0))
-  };
+  feeItems.forEach(it=>{total[it.currency]+=it.amount;});
+  return{USD:Math.max(0,total.USD-(paidSums.USD||0)),IQD:Math.max(0,total.IQD-(paidSums.IQD||0))};
 }
-
 function formatMoneyPairText(sums,mode="USD",targetLang=lang,zeroFallback=null){
-  const u=sums.USD||0,d=sums.IQD||0;
   const parts=[];
-  if(u>0)parts.push(fmtMoney(u,"USD",targetLang));
-  if(d>0)parts.push(fmtMoney(d,"IQD",targetLang));
-  if(parts.length)return parts.join(" + ");
-  if(zeroFallback)return zeroFallback;
-  return fmtMoney(0,mode==="IQD"?"IQD":"USD",targetLang);
+  if((sums.USD||0)>0)parts.push(fmtMoney(sums.USD,"USD",targetLang));
+  if((sums.IQD||0)>0)parts.push(fmtMoney(sums.IQD,"IQD",targetLang));
+  return parts.length?parts.join(" + "):(zeroFallback||fmtMoney(0,mode==="IQD"?"IQD":"USD",targetLang));
 }
 
 function getLogPaymentSummary(l,targetLang=lang){
-  const d=t(targetLang);
-  const feeItems=normalizeFeeItems(l);
-  const mode=detectFeeMode(l);
-  const paidSums=getPaidSumsFromLog(l);
-  const remSums=getRemainingSumsFromData(feeItems,paidSums);
-  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0);
-  const hasRem=(remSums.USD>0)||(remSums.IQD>0);
+  const d=t(targetLang),feeItems=normalizeFeeItems(l),mode=detectFeeMode(l);
+  const paidSums=getPaidSumsFromLog(l),remSums=getRemainingSumsFromData(feeItems,paidSums);
+  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0),hasRem=(remSums.USD>0)||(remSums.IQD>0);
   const hasStructured=(l?.paidAmounts&&typeof l.paidAmounts==="object")||(Array.isArray(l?.paidHistory)&&l.paidHistory.length)||feeItems.length>0;
   const legacyText=!hasStructured&&l?.payment?String(l.payment).trim():"";
-
   const paidText=hasPaid?formatMoneyPairText(paidSums,mode,targetLang):d.nothingPaid;
   const remText=formatMoneyPairText(remSums,mode,targetLang);
-  const fullText=legacyText?legacyText:`${d.lblPaid}: ${paidText} | ${d.lblRem}: ${remText}`;
-  return{hasPaid,hasRem,paidText,remText,fullText,legacyText};
+  return{hasPaid,hasRem,paidText,remText,fullText:legacyText||`${d.lblPaid}: ${paidText} | ${d.lblRem}: ${remText}`,legacyText};
 }
 
 const SHARED_CKB={
@@ -909,18 +870,26 @@ const I18N={
 
 let lang=localStorage.getItem(KEYS.lang)==="ar"?"ar":"ckb";
 let theme=localStorage.getItem(KEYS.theme)==="light"?"light":"dark";
-let pdfLang=lang,allLogs=[],unsub=null,pdfState=null,alertState=null,drawerTimer=null,activeViewLogId=null,purgedIds=new Set(),draftSys=[],draftSt=[];
-let formPaidHistory=[];
+let pdfLang=lang,allLogs=[],unsub=null,pdfState=null,alertState=null,drawerTimer=null,activeViewLogId=null,purgedIds=new Set(),draftSys=[],draftSt=[],formPaidHistory=[];
 
 const t=(l=lang)=>I18N[l],trSys=(v,l=lang)=>t(l).sysMap[v]||v||"",trSt=(v,l=lang)=>t(l).stMap[v]||v||"";
 const fieldLabel=k=>loadCustomLabels()[k]||t()[k];
 const activeLogs=()=>allLogs.filter(l=>!l.deletedAt);
 const trashLogs=()=>allLogs.filter(l=>Boolean(l.deletedAt));
+const getFormPaidSums=()=>sumPairList(formPaidHistory);
+
+function getReportFiltered(){
+  const yr=$("rep-year")?$("rep-year").value:$("filter-year").value;
+  const st=$("rep-status")?$("rep-status").value:$("filter-status").value;
+  return{
+    yr,st,
+    list:activeLogs().filter(l=>(!yr||(l.date||"").startsWith(yr+"-"))&&(!st||l.status===st))
+  };
+}
 
 function syncSearchAndFilterUI(){
   const hasQ=Boolean($("search-input").value.trim());
-  const stVal=$("filter-status").value;
-  const hasF=Boolean($("filter-system").value||stVal||$("filter-year").value);
+  const hasF=Boolean($("filter-system").value||$("filter-status").value||$("filter-year").value);
   $("btn-clear-search").classList.toggle("hidden",!hasQ);
   $("filter-active-dot").classList.toggle("hidden",!hasF);
   $("btn-toggle-filter").classList.toggle("active",hasF||!$("filter-popover").classList.contains("hidden"));
@@ -942,8 +911,7 @@ $("btn-open-drawer").onclick=openDrawer;$("btn-close-drawer").onclick=closeDrawe
 $("side-drawer").addEventListener("click",e=>{if(e.target===$("side-drawer"))closeDrawer();});
 
 function openPasswordModal(){
-  closeDrawer();
-  $("password-form").reset();
+  closeDrawer();$("password-form").reset();
   const fb=$("password-feedback");fb.textContent="";fb.className="alert hidden";
   $("password-modal").classList.remove("hidden");
 }
@@ -951,38 +919,25 @@ const closePasswordModal=()=>$("password-modal").classList.add("hidden");
 $("btn-open-password").onclick=openPasswordModal;
 $("btn-close-password").onclick=$("btn-cancel-password").onclick=closePasswordModal;
 $("password-modal").addEventListener("click",e=>{if(e.target===$("password-modal"))closePasswordModal();});
-
-function showPassFeedback(msg,type="error"){
-  const fb=$("password-feedback");fb.textContent=msg;fb.className=`alert alert-${type}`;
-}
+const showPassFeedback=(msg,type="error")=>{const fb=$("password-feedback");fb.textContent=msg;fb.className=`alert alert-${type}`;};
 
 $("password-form").addEventListener("submit",async e=>{
   e.preventDefault();
-  const d=t();
-  const curPass=$("cur-password").value;
-  const newPass=$("new-password").value;
-  const confPass=$("confirm-password").value;
-  const user=auth.currentUser;
-
-  if(!user||!user.email){showPassFeedback(d.passErr+"No active user.");return;}
-  if(newPass.length<6){showPassFeedback(d.passShort);return;}
-  if(newPass!==confPass){showPassFeedback(d.passMismatch);return;}
-
+  const d=t(),curPass=$("cur-password").value,newPass=$("new-password").value,confPass=$("confirm-password").value,user=auth.currentUser;
+  if(!user||!user.email)return showPassFeedback(d.passErr+"No active user.");
+  if(newPass.length<6)return showPassFeedback(d.passShort);
+  if(newPass!==confPass)return showPassFeedback(d.passMismatch);
   const btn=$("btn-save-password");setBtn(btn,d.savingPass,true);
   try{
-    const cred=EmailAuthProvider.credential(user.email,curPass);
-    await reauthenticateWithCredential(user,cred);
+    await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,curPass));
     await updatePassword(user,newPass);
-    $("password-form").reset();
-    showPassFeedback(d.passUpdated,"success");
+    $("password-form").reset();showPassFeedback(d.passUpdated,"success");
     setTimeout(()=>{closePasswordModal();showAlert(d.passUpdated);},1100);
   }catch(err){
     if(err?.code==="auth/wrong-password"||err?.code==="auth/invalid-credential")showPassFeedback(d.passWrongCur);
     else if(err?.code==="auth/weak-password")showPassFeedback(d.passWeak);
     else showPassFeedback(d.passErr+(err?.message||""));
-  }finally{
-    setBtn(btn,d.savePass,false);
-  }
+  }finally{setBtn(btn,d.savePass,false);}
 });
 
 function applyTheme(){
@@ -1002,7 +957,7 @@ function showAlert(msg,type="success"){
 function getAvailableYears(){
   const set=new Set([new Date().getFullYear().toString()]);
   activeLogs().forEach(l=>{const y=(l.date||"").slice(0,4);if(/^\d{4}$/.test(y))set.add(y);});
-  return [...set].sort((a,b)=>b.localeCompare(a));
+  return[...set].sort((a,b)=>b.localeCompare(a));
 }
 
 function populateSelects(){
@@ -1021,59 +976,31 @@ function populateSelects(){
   $("f-system").value=systems.includes(pmSys)?pmSys:(systems[0]||"PLC");
   $("f-status").value=statuses.includes(pmSt)?pmSt:(statuses[0]||"تەواوبوو");
   $("f-currency-mode").value=["USD","IQD","DUAL"].includes(pmCur)?pmCur:"USD";
-  syncCurrencyInputs();
-  syncSearchAndFilterUI();
-}
-
-function getFormPaidSums(){
-  const sums={USD:0,IQD:0};
-  formPaidHistory.forEach(it=>{
-    const c=normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD";
-    sums[c]+=Math.max(0,parseNum(it.amount));
-  });
-  return sums;
+  syncCurrencyInputs();syncSearchAndFilterUI();
 }
 
 function syncPaymentCalculator(){
-  const d=t();
-  const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  const feeItems=readAmountFormValues();
-  const paidSums=getFormPaidSums();
-  const remSums=getRemainingSumsFromData(feeItems,paidSums);
-
-  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0);
+  const d=t(),mode=normalizeCurrencyCode($("f-currency-mode").value),paidSums=getFormPaidSums(),remSums=getRemainingSumsFromData(readAmountFormValues(),paidSums);
+  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0),hasRem=(remSums.USD>0)||(remSums.IQD>0);
   const paidEl=$("paid-display-box");
-  if(hasPaid){
-    paidEl.textContent=formatMoneyPairText(paidSums,mode,lang);
-    paidEl.className="pay-val-display pay-val-green";
-  }else{
-    paidEl.textContent=d.nothingPaid;
-    paidEl.className="pay-val-display pay-val-red";
-  }
-
-  const hasRem=(remSums.USD>0)||(remSums.IQD>0);
+  paidEl.textContent=hasPaid?formatMoneyPairText(paidSums,mode,lang):d.nothingPaid;
+  paidEl.className=`pay-val-display ${hasPaid?"pay-val-green":"pay-val-red"}`;
   const remEl=$("rem-display-box");
   remEl.textContent=formatMoneyPairText(remSums,mode,lang);
   remEl.className=`pay-val-display ${hasRem?"pay-val-red":"pay-val-green"}`;
-
   $("btn-undo-paid").classList.toggle("hidden",formPaidHistory.length===0);
   $("paid-add-currency").classList.toggle("hidden",mode!=="DUAL");
 }
 
 function syncCurrencyInputs(){
-  const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  const isDual=mode==="DUAL";
+  const mode=normalizeCurrencyCode($("f-currency-mode").value),isDual=mode==="DUAL";
   $("f-amount-single-wrap").classList.toggle("hidden",isDual);
   $("f-amount-dual-wrap").classList.toggle("hidden",!isDual);
-  if(!isDual){
-    $("f-amount-single").placeholder=mode==="IQD"?t().fDualIqdPh:t().fDualUsdPh;
-  }
+  if(!isDual)$("f-amount-single").placeholder=mode==="IQD"?t().fDualIqdPh:t().fDualUsdPh;
   syncPaymentCalculator();
 }
 $("f-currency-mode").addEventListener("change",syncCurrencyInputs);
-$("f-amount-single").addEventListener("input",syncPaymentCalculator);
-$("f-amount-usd").addEventListener("input",syncPaymentCalculator);
-$("f-amount-iqd").addEventListener("input",syncPaymentCalculator);
+["f-amount-single","f-amount-usd","f-amount-iqd"].forEach(id=>$(id).addEventListener("input",syncPaymentCalculator));
 
 function openPaidPopover(){
   const mode=normalizeCurrencyCode($("f-currency-mode").value);
@@ -1087,82 +1014,51 @@ const closePaidPopover=()=>$("paid-add-popover").classList.add("hidden");
 
 function commitPaidAddition(){
   const val=parseNum($("paid-add-input").value);
-  if(val<=0){closePaidPopover();return;}
-  const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  const cur=mode==="DUAL"?(normalizeCurrencyCode($("paid-add-currency").value)==="IQD"?"IQD":"USD"):(mode==="IQD"?"IQD":"USD");
-  formPaidHistory.push({amount:val,currency:cur});
-  closePaidPopover();
-  syncPaymentCalculator();
+  if(val>0){
+    const mode=normalizeCurrencyCode($("f-currency-mode").value);
+    formPaidHistory.push({amount:val,currency:mode==="DUAL"?singleCur($("paid-add-currency").value):singleCur(mode)});
+  }
+  closePaidPopover();syncPaymentCalculator();
 }
 
-$("btn-open-add-paid").onclick=()=>{
-  if($("paid-add-popover").classList.contains("hidden"))openPaidPopover();
-  else closePaidPopover();
-};
+$("btn-open-add-paid").onclick=()=>$("paid-add-popover").classList.contains("hidden")?openPaidPopover():closePaidPopover();
 $("btn-cancel-add-paid").onclick=closePaidPopover;
 $("btn-confirm-add-paid").onclick=commitPaidAddition;
 $("paid-add-input").addEventListener("keydown",e=>{
   if(e.key==="Enter"){e.preventDefault();commitPaidAddition();}
   else if(e.key==="Escape"){e.preventDefault();closePaidPopover();}
 });
-$("btn-undo-paid").onclick=()=>{
-  if(formPaidHistory.length){formPaidHistory.pop();syncPaymentCalculator();}
-};
+$("btn-undo-paid").onclick=()=>{if(formPaidHistory.length){formPaidHistory.pop();syncPaymentCalculator();}};
 
 function setAmountFormValues(l){
   closePaidPopover();
-  if(!l){
-    $("f-currency-mode").value="USD";
-    $("f-amount-single").value="";
-    $("f-amount-usd").value="";
-    $("f-amount-iqd").value="";
-    formPaidHistory=[];
-    syncCurrencyInputs();
-    return;
-  }
-  const items=normalizeFeeItems(l);
-  const mode=detectFeeMode(l);
+  $("f-amount-single").value=$("f-amount-usd").value=$("f-amount-iqd").value="";
+  if(!l){$("f-currency-mode").value="USD";formPaidHistory=[];syncCurrencyInputs();return;}
+  const items=normalizeFeeItems(l),mode=detectFeeMode(l);
   $("f-currency-mode").value=mode;
-  const usdItem=items.find(x=>x.currency==="USD");
-  const iqdItem=items.find(x=>x.currency==="IQD");
-  if(mode==="DUAL"){
-    $("f-amount-usd").value=usdItem?usdItem.amount:"";
-    $("f-amount-iqd").value=iqdItem?iqdItem.amount:"";
-    $("f-amount-single").value="";
-  }else if(mode==="IQD"){
-    $("f-amount-single").value=iqdItem?iqdItem.amount:"";
-    $("f-amount-usd").value="";
-    $("f-amount-iqd").value="";
-  }else{
-    $("f-amount-single").value=usdItem?usdItem.amount:"";
-    $("f-amount-usd").value="";
-    $("f-amount-iqd").value="";
-  }
+  const usdItem=items.find(x=>x.currency==="USD"),iqdItem=items.find(x=>x.currency==="IQD");
+  if(mode==="DUAL"){$("f-amount-usd").value=usdItem?.amount??"";$("f-amount-iqd").value=iqdItem?.amount??"";}
+  else $("f-amount-single").value=(mode==="IQD"?iqdItem:usdItem)?.amount??"";
 
   if(Array.isArray(l.paidHistory)&&l.paidHistory.length){
-    formPaidHistory=l.paidHistory.map(it=>({amount:parseNum(it.amount),currency:normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD"})).filter(it=>it.amount>0);
+    formPaidHistory=l.paidHistory.map(it=>({amount:parseNum(it.amount),currency:singleCur(it.currency)})).filter(it=>it.amount>0);
   }else{
     const ps=getPaidSumsFromLog(l);
-    formPaidHistory=[];
-    if(ps.USD>0)formPaidHistory.push({amount:ps.USD,currency:"USD"});
-    if(ps.IQD>0)formPaidHistory.push({amount:ps.IQD,currency:"IQD"});
+    formPaidHistory=[...(ps.USD>0?[{amount:ps.USD,currency:"USD"}]:[]),...(ps.IQD>0?[{amount:ps.IQD,currency:"IQD"}]:[])];
   }
   syncCurrencyInputs();
 }
 
 function readAmountFormValues(){
   const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  const items=[];
   if(mode==="DUAL"){
-    const u=parseNum($("f-amount-usd").value);
-    const d=parseNum($("f-amount-iqd").value);
-    if(u>0)items.push({amount:u,currency:"USD"});
-    if(d>0)items.push({amount:d,currency:"IQD"});
-  }else{
-    const val=parseNum($("f-amount-single").value);
-    if(val>0)items.push({amount:val,currency:mode});
+    return[
+      ...(parseNum($("f-amount-usd").value)>0?[{amount:parseNum($("f-amount-usd").value),currency:"USD"}]:[]),
+      ...(parseNum($("f-amount-iqd").value)>0?[{amount:parseNum($("f-amount-iqd").value),currency:"IQD"}]:[])
+    ];
   }
-  return items;
+  const val=parseNum($("f-amount-single").value);
+  return val>0?[{amount:val,currency:mode}]:[];
 }
 
 const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText(labelIdForKey(k),fieldLabel(k)));
@@ -1181,97 +1077,42 @@ function refreshLiveViews(){
 }
 
 function renderReportModal(){
-  const d=t();
-  setText("report-modal-title",d.reportTitle);
-  setText("btn-report-to-pdf",d.reportToPdf);
-
-  const curYr=$("rep-year")?$("rep-year").value:$("filter-year").value;
-  const curSt=$("rep-status")?$("rep-status").value:$("filter-status").value;
-  const years=getAvailableYears(),statuses=getStatuses();
-
-  const list=activeLogs().filter(l=>{
-    if(curYr&&!(l.date||"").startsWith(curYr+"-"))return false;
-    if(curSt&&l.status!==curSt)return false;
-    return true;
-  });
-
-  const sums=sumFeeByCurrency(list);
-  const stCounts=statuses.map(s=>({label:trSt(s),count:list.filter(l=>l.status===s).length}));
-  const sysCounts=getSystems().map(s=>({label:trSys(s),count:list.filter(l=>l.system===s).length}));
+  const d=t(),{yr,st,list}=getReportFiltered(),years=getAvailableYears(),statuses=getStatuses(),sums=sumFeeByCurrency(list);
+  setText("report-modal-title",d.reportTitle);setText("btn-report-to-pdf",d.reportToPdf);
+  const breakdownRows=(arr,fn)=>arr.map(x=>`<div class="report-row"><span>${esc(fn(x))}</span><strong>${list.filter(l=>l.status===x||l.system===x).length}</strong></div>`).join("");
 
   $("report-modal-body").innerHTML=`
     <div class="report-filters">
-      <select id="rep-year">
-        <option value="">${esc(d.allYears)}</option>
-        ${years.map(y=>`<option value="${esc(y)}"${curYr===y?" selected":""}>${esc(y)}</option>`).join("")}
-      </select>
-      <select id="rep-status">
-        <option value="">${esc(d.allStatuses)}</option>
-        ${statuses.map(s=>`<option value="${esc(s)}"${curSt===s?" selected":""}>${esc(trSt(s))}</option>`).join("")}
-      </select>
+      <select id="rep-year"><option value="">${esc(d.allYears)}</option>${years.map(y=>`<option value="${esc(y)}"${yr===y?" selected":""}>${esc(y)}</option>`).join("")}</select>
+      <select id="rep-status"><option value="">${esc(d.allStatuses)}</option>${statuses.map(s=>`<option value="${esc(s)}"${st===s?" selected":""}>${esc(trSt(s))}</option>`).join("")}</select>
       <button type="button" id="btn-rep-clear" class="btn btn-secondary btn-sm">${esc(d.clearFilters)}</button>
     </div>
-
     <div class="report-currency-grid">
-      <div class="report-cur-card">
-        <div class="report-cur-lbl">${esc(d.reportTotalUsd)}</div>
-        <div class="report-cur-val">${esc(fmtMoney(sums.USD,"USD"))}</div>
-      </div>
-      <div class="report-cur-card">
-        <div class="report-cur-lbl">${esc(d.reportTotalIqd)}</div>
-        <div class="report-cur-val">${esc(fmtMoney(sums.IQD,"IQD"))}</div>
-      </div>
+      <div class="report-cur-card"><div class="report-cur-lbl">${esc(d.reportTotalUsd)}</div><div class="report-cur-val">${esc(fmtMoney(sums.USD,"USD"))}</div></div>
+      <div class="report-cur-card"><div class="report-cur-lbl">${esc(d.reportTotalIqd)}</div><div class="report-cur-val">${esc(fmtMoney(sums.IQD,"IQD"))}</div></div>
     </div>
-
-    <div class="detail-section" style="margin-bottom:14px">
-      <strong>${esc(d.reportTotalJobs)}:</strong>
-      <span>${list.length}</span>
-    </div>
-
+    <div class="detail-section" style="margin-bottom:14px"><strong>${esc(d.reportTotalJobs)}:</strong><span>${list.length}</span></div>
     <div class="report-breakdown-grid">
-      <div class="report-box">
-        <h4>${esc(d.reportByStatus)}</h4>
-        ${stCounts.map(r=>`<div class="report-row"><span>${esc(r.label)}</span><strong>${r.count}</strong></div>`).join("")}
-      </div>
-      <div class="report-box">
-        <h4>${esc(d.reportBySystem)}</h4>
-        ${sysCounts.map(r=>`<div class="report-row"><span>${esc(r.label)}</span><strong>${r.count}</strong></div>`).join("")}
-      </div>
+      <div class="report-box"><h4>${esc(d.reportByStatus)}</h4>${breakdownRows(statuses,trSt)}</div>
+      <div class="report-box"><h4>${esc(d.reportBySystem)}</h4>${breakdownRows(getSystems(),trSys)}</div>
     </div>
-
     <div class="report-box">
       <h4>${esc(d.reportJobsList)} (${list.length})</h4>
-      <div class="report-mini-list">
-        ${list.length?list.map(l=>{
-          const fee=formatFeeDisplay(l);
-          return `<div class="report-job-item"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)} (${dateTag(l.date)})</span><span>${esc(fee||trSt(l.status))}</span></div>`;
-        }).join(""):`<div style="color:var(--muted);font-size:.84rem;padding:8px 0">${esc(d.reportNoItems)}</div>`}
-      </div>
-    </div>
-  `;
+      <div class="report-mini-list">${list.length?list.map(l=>`<div class="report-job-item"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)} (${dateTag(l.date)})</span><span>${esc(formatFeeDisplay(l)||trSt(l.status))}</span></div>`).join(""):`<div style="color:var(--muted);font-size:.84rem;padding:8px 0">${esc(d.reportNoItems)}</div>`}</div>
+    </div>`;
 
-  $("rep-year").onchange=renderReportModal;
-  $("rep-status").onchange=renderReportModal;
+  $("rep-year").onchange=$("rep-status").onchange=renderReportModal;
   $("btn-rep-clear").onclick=()=>{if($("rep-year"))$("rep-year").value="";if($("rep-status"))$("rep-status").value="";renderReportModal();};
 }
 
 function openReportModal(){closeDrawer();renderReportModal();$("report-modal").classList.remove("hidden");}
 const closeReportModal=()=>$("report-modal").classList.add("hidden");
-$("btn-open-report").onclick=openReportModal;
-$("btn-close-report").onclick=closeReportModal;
+$("btn-open-report").onclick=openReportModal;$("btn-close-report").onclick=closeReportModal;
 $("report-modal").addEventListener("click",e=>{if(e.target===$("report-modal"))closeReportModal();});
-
 $("btn-report-to-pdf").onclick=()=>{
-  const yr=$("rep-year")?.value||"";
-  const st=$("rep-status")?.value||"";
-  const list=activeLogs().filter(l=>{
-    if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
-    if(st&&l.status!==st)return false;
-    return true;
-  });
+  const{list}=getReportFiltered();
   if(!list.length)return showAlert(t().noPdfData,"error");
-  closeReportModal();
-  openPdf(list,"all");
+  closeReportModal();openPdf(list,"all");
 };
 
 function renderSettingsTabs(){
@@ -1285,59 +1126,35 @@ function renderSettingsTabs(){
   const listBlock=(items,type,ph,addId,listId)=>items.map((val,idx)=>`<div class="set-list-row" data-type="${type}" data-idx="${idx}"><input type="text" class="auto-dir set-item-inp" value="${esc(val)}"/><button type="button" class="btn btn-danger btn-sm set-item-del">${esc(d.delItemBtn)}</button></div>`).join("")+`<div class="set-add-row"><input type="text" id="${addId}" class="auto-dir" placeholder="${esc(ph)}"/><button type="button" id="${listId}" class="btn btn-primary btn-sm">${esc(d.addItemBtn)}</button></div>`;
   $("tab-panel-lists").innerHTML=`<div class="set-sec-title">${esc(d.secSystems)}</div><div id="set-sys-list">${listBlock(draftSys,"sys",d.addSystemPh,"new-sys-inp","btn-add-sys")}</div><div class="set-sec-title">${esc(d.secStatuses)}</div><div id="set-st-list">${listBlock(draftSt,"st",d.addStatusPh,"new-st-inp","btn-add-st")}</div>`;
 
-  const cField=(id,lbl,val,ph)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><input type="text" id="${id}" class="auto-dir" value="${esc(val||"")}" placeholder="${esc(ph)}"/></div>`;
-  const cArea=(id,lbl,val,ph,rows=3)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><textarea id="${id}" class="auto-dir" style="min-height:${rows*26}px" placeholder="${esc(ph)}">${esc(val||"")}</textarea></div>`;
-  const showTotalChecked=cfg.showTotal!==false?" checked":"";
-
-  const secLabelsHtml=PDF_SEC_KEYS.map(k=>{
-    const defTitle=d[k.replace("f","lbl")];
-    return `<div class="form-group" style="margin-bottom:8px"><label for="c-sec-${k}">${esc(defTitle)}</label><input type="text" id="c-sec-${k}" class="auto-dir" value="${esc(secLbls[k]||"")}" placeholder="${esc(defTitle)}"/></div>`;
-  }).join("");
+  const cInput=(id,lbl,val,ph,isArea=false,rows=3)=>{
+    const el=isArea?`<textarea id="${id}" class="auto-dir" style="min-height:${rows*26}px" placeholder="${esc(ph)}">${esc(val||"")}</textarea>`:`<input type="text" id="${id}" class="auto-dir" value="${esc(val||"")}" placeholder="${esc(ph)}"/>`;
+    return`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label>${el}</div>`;
+  };
+  const secLabelsHtml=PDF_SEC_KEYS.map(k=>{const defTitle=d[k.replace("f","lbl")];return cInput("c-sec-"+k,defTitle,secLbls[k],defTitle);}).join("");
 
   $("tab-panel-contract").innerHTML=`
-    <details class="contract-acc" open>
-      <summary>${esc(d.cAccHead)}</summary>
-      <div class="contract-acc-body">
-        ${cField("c-single-title",d.cSingleTitle,cfg.singleTitle,d.contractSingle("{title}"))}
-        ${cField("c-all-title",d.cAllTitle,cfg.allTitle,d.contractAll)}
-        ${cField("c-sub",d.cSub,cfg.sub,d.contractSub)}
-        ${cArea("c-intro",d.cIntro,cfg.intro,d.cIntroPh,2)}
-        ${cField("c-total-lbl",d.cTotalLbl,cfg.totalLbl,d.pdfTotalFee)}
-        <label class="check-row" for="c-show-total">
-          <input type="checkbox" id="c-show-total"${showTotalChecked}/>
-          <span>${esc(d.cShowTotal)}</span>
-        </label>
+    <details class="contract-acc" open><summary>${esc(d.cAccHead)}</summary><div class="contract-acc-body">
+      ${cInput("c-single-title",d.cSingleTitle,cfg.singleTitle,d.contractSingle("{title}"))}
+      ${cInput("c-all-title",d.cAllTitle,cfg.allTitle,d.contractAll)}
+      ${cInput("c-sub",d.cSub,cfg.sub,d.contractSub)}
+      ${cInput("c-intro",d.cIntro,cfg.intro,d.cIntroPh,true,2)}
+      ${cInput("c-total-lbl",d.cTotalLbl,cfg.totalLbl,d.pdfTotalFee)}
+      <label class="check-row" for="c-show-total"><input type="checkbox" id="c-show-total"${cfg.showTotal!==false?" checked":""}/><span>${esc(d.cShowTotal)}</span></label>
+    </div></details>
+    <details class="contract-acc"><summary>${esc(d.cAccTerms)}</summary><div class="contract-acc-body">
+      ${cInput("c-terms-title",d.cTermsTitle,cfg.termsTitle,d.pdfTermsTitle)}
+      ${cInput("c-terms-body",d.cTermsBody,cfg.termsBody,d.cTermsBodyPh,true,4)}
+      ${cInput("c-handover",d.cHandover,cfg.handover,d.cHandoverPh,true,2)}
+      <div class="set-sec-title" style="margin-top:12px">${esc(d.cSecLabelsTitle)}</div>
+      <div class="form-grid-2">${secLabelsHtml}</div>
+    </div></details>
+    <details class="contract-acc"><summary>${esc(d.cAccSign)}</summary><div class="contract-acc-body">
+      <div class="form-grid-2">
+        <div>${cInput("c-sign1",d.cSignFirst,cfg.signFirst,d.signFirst)}${cInput("c-sign1-sub",d.cSignFirstSub,cfg.signFirstSub,d.cSignFirstSubPh,true,2)}</div>
+        <div>${cInput("c-sign2",d.cSignSecond,cfg.signSecond,d.signSecond)}${cInput("c-sign2-sub",d.cSignSecondSub,cfg.signSecondSub,d.cSignSecondSubPh,true,2)}</div>
       </div>
-    </details>
-
-    <details class="contract-acc">
-      <summary>${esc(d.cAccTerms)}</summary>
-      <div class="contract-acc-body">
-        ${cField("c-terms-title",d.cTermsTitle,cfg.termsTitle,d.pdfTermsTitle)}
-        ${cArea("c-terms-body",d.cTermsBody,cfg.termsBody,d.cTermsBodyPh,4)}
-        ${cArea("c-handover",d.cHandover,cfg.handover,d.cHandoverPh,2)}
-        <div class="set-sec-title" style="margin-top:12px">${esc(d.cSecLabelsTitle)}</div>
-        <div class="form-grid-2">${secLabelsHtml}</div>
-      </div>
-    </details>
-
-    <details class="contract-acc">
-      <summary>${esc(d.cAccSign)}</summary>
-      <div class="contract-acc-body">
-        <div class="form-grid-2">
-          <div>
-            ${cField("c-sign1",d.cSignFirst,cfg.signFirst,d.signFirst)}
-            ${cArea("c-sign1-sub",d.cSignFirstSub,cfg.signFirstSub,d.cSignFirstSubPh,2)}
-          </div>
-          <div>
-            ${cField("c-sign2",d.cSignSecond,cfg.signSecond,d.signSecond)}
-            ${cArea("c-sign2-sub",d.cSignSecondSub,cfg.signSecondSub,d.cSignSecondSubPh,2)}
-          </div>
-        </div>
-        ${cField("c-footer",d.cFooter,cfg.footer,d.pdfFooter)}
-      </div>
-    </details>
-  `;
+      ${cInput("c-footer",d.cFooter,cfg.footer,d.pdfFooter)}
+    </div></details>`;
 
   const syncDrafts=()=>{
     draftSys=[...$("tab-panel-lists").querySelectorAll('[data-type="sys"] .set-item-inp')].map(i=>i.value.trim()).filter(Boolean);
@@ -1345,10 +1162,9 @@ function renderSettingsTabs(){
   };
   $("tab-panel-lists").onclick=ev=>{
     const delBtn=ev.target.closest(".set-item-del");
-    if(delBtn){syncDrafts();const row=delBtn.closest(".set-list-row"),idx=Number(row.dataset.idx);if(row.dataset.type==="sys")draftSys.splice(idx,1);else draftSt.splice(idx,1);renderSettingsTabs();return;}
+    if(delBtn){syncDrafts();const row=delBtn.closest(".set-list-row"),idx=Number(row.dataset.idx);(row.dataset.type==="sys"?draftSys:draftSt).splice(idx,1);renderSettingsTabs();return;}
     if(ev.target.id==="btn-add-sys"||ev.target.id==="btn-add-st"){
-      syncDrafts();
-      const isSys=ev.target.id==="btn-add-sys",v=$(isSys?"new-sys-inp":"new-st-inp").value.trim();
+      syncDrafts();const isSys=ev.target.id==="btn-add-sys",v=$(isSys?"new-sys-inp":"new-st-inp").value.trim();
       if(v){(isSys?draftSys:draftSt).push(v);renderSettingsTabs();}
     }
   };
@@ -1375,22 +1191,14 @@ $("btn-save-settings").onclick=()=>{
 
   const secLabels={};
   PDF_SEC_KEYS.forEach(k=>{const v=$("c-sec-"+k)?.value.trim();if(v)secLabels[k]=v;});
-
   localStorage.setItem(KEYS.contract,JSON.stringify({
-    singleTitle:$("c-single-title")?.value.trim()||"",
-    allTitle:$("c-all-title")?.value.trim()||"",
-    sub:$("c-sub")?.value.trim()||"",
-    intro:$("c-intro")?.value.trim()||"",
-    totalLbl:$("c-total-lbl")?.value.trim()||"",
-    showTotal:$("c-show-total")?$("c-show-total").checked:true,
-    termsTitle:$("c-terms-title")?.value.trim()||"",
-    termsBody:$("c-terms-body")?.value.trim()||"",
-    handover:$("c-handover")?.value.trim()||"",
-    secLabels,
-    signFirst:$("c-sign1")?.value.trim()||"",
-    signFirstSub:$("c-sign1-sub")?.value.trim()||"",
-    signSecond:$("c-sign2")?.value.trim()||"",
-    signSecondSub:$("c-sign2-sub")?.value.trim()||"",
+    singleTitle:$("c-single-title")?.value.trim()||"",allTitle:$("c-all-title")?.value.trim()||"",
+    sub:$("c-sub")?.value.trim()||"",intro:$("c-intro")?.value.trim()||"",
+    totalLbl:$("c-total-lbl")?.value.trim()||"",showTotal:$("c-show-total")?$("c-show-total").checked:true,
+    termsTitle:$("c-terms-title")?.value.trim()||"",termsBody:$("c-terms-body")?.value.trim()||"",
+    handover:$("c-handover")?.value.trim()||"",secLabels,
+    signFirst:$("c-sign1")?.value.trim()||"",signFirstSub:$("c-sign1-sub")?.value.trim()||"",
+    signSecond:$("c-sign2")?.value.trim()||"",signSecondSub:$("c-sign2-sub")?.value.trim()||"",
     footer:$("c-footer")?.value.trim()||""
   }));
   refreshLiveViews();closeSettingsModal();showAlert(t().settingsSaved);
@@ -1406,26 +1214,15 @@ function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir="rtl";document.title=t().docTitle;
   const d=t();
   document.querySelectorAll(".js-lang").forEach(b=>b.textContent=d.langBtn);
-  setText("btn-open-settings",d.settingsBtn);setText("btn-open-password",d.passBtn);
-  setText("password-modal-title",d.passTitle);setText("lbl-cur-pass",d.lblCurPass);
-  setText("lbl-new-pass",d.lblNewPass);setText("lbl-confirm-pass",d.lblConfirmPass);
-  setText("btn-save-password",d.savePass);setText("btn-cancel-password",d.cancel);
-  setText("login-title",d.loginTitle);setText("login-sub",d.loginSub);
-  setText("lbl-login-email",d.loginEmail);setText("lbl-login-pass",d.loginPass);setText("login-btn",d.loginBtn);
+  const txtMap={"btn-open-settings":d.settingsBtn,"btn-open-password":d.passBtn,"password-modal-title":d.passTitle,"lbl-cur-pass":d.lblCurPass,"lbl-new-pass":d.lblNewPass,"lbl-confirm-pass":d.lblConfirmPass,"btn-save-password":d.savePass,"btn-cancel-password":d.cancel,"login-title":d.loginTitle,"login-sub":d.loginSub,"lbl-login-email":d.loginEmail,"lbl-login-pass":d.loginPass,"login-btn":d.loginBtn,"drawer-title":d.drawerTitle,"drawer-account-lbl":d.accountLbl,"btn-open-report":d.exportAll,"trash-modal-title":d.trashTitle,"btn-logout":d.logout,"lbl-dual-usd":d.curDollar,"lbl-dual-iqd":d.curDinar,"lbl-paid-title":d.lblPaid,"lbl-rem-title":d.lblRem,"btn-confirm-add-paid":d.addPaidBtn,"btn-clear-filters":d.clearFilters,"btn-cancel-modal":d.cancel,"btn-save-log":d.save,"btn-view-pdf":d.btnPdf,"btn-view-edit":d.btnEdit,"btn-view-delete":d.btnDel,"pdf-modal-title":d.pdfModalTitle,"btn-download-pdf":d.pdfDownload,"btn-share-pdf":d.pdfShare,"btn-print-pdf":d.pdfPrint};
+  Object.entries(txtMap).forEach(([id,v])=>setText(id,v));
   $("btn-toggle-filter").setAttribute("aria-label",d.filterAria);$("btn-toggle-filter").title=d.filterAria;
   $("btn-open-add").setAttribute("aria-label",d.addAria);$("btn-open-add").title=d.addAria;
   $("btn-open-drawer").setAttribute("aria-label",d.menuAria);$("btn-open-drawer").title=d.menuAria;
-  setText("drawer-title",d.drawerTitle);setText("drawer-account-lbl",d.accountLbl);setText("btn-open-report",d.exportAll);
-  setText("trash-modal-title",d.trashTitle);updateTrashCount();setText("btn-logout",d.logout);
-  setText("lbl-dual-usd",d.curDollar);setText("lbl-dual-iqd",d.curDinar);
-  setText("lbl-paid-title",d.lblPaid);setText("lbl-rem-title",d.lblRem);
-  setText("btn-confirm-add-paid",d.addPaidBtn);$("paid-add-input").placeholder=d.paidPh;
-  $("f-amount-usd").placeholder=d.fDualUsdPh;$("f-amount-iqd").placeholder=d.fDualIqdPh;
-  $("search-input").placeholder=d.searchPh;setText("btn-clear-filters",d.clearFilters);
+  updateTrashCount();
+  $("paid-add-input").placeholder=d.paidPh;$("f-amount-usd").placeholder=d.fDualUsdPh;$("f-amount-iqd").placeholder=d.fDualIqdPh;$("search-input").placeholder=d.searchPh;
   const phMap={"f-title":d.fTitlePh,"f-site":d.fSitePh,"f-brand":d.fBrandPh,"f-materials":d.fMaterialsPh,"f-details":d.fDetailsPh,"f-solution":d.fSolutionPh,"f-notes":d.fNotesPh};
   Object.entries(phMap).forEach(([id,v])=>{if($(id))$(id).placeholder=v;});
-  setText("btn-cancel-modal",d.cancel);setText("btn-save-log",d.save);setText("btn-view-pdf",d.btnPdf);setText("btn-view-edit",d.btnEdit);setText("btn-view-delete",d.btnDel);
-  setText("pdf-modal-title",d.pdfModalTitle);setText("btn-download-pdf",d.pdfDownload);setText("btn-share-pdf",d.pdfShare);setText("btn-print-pdf",d.pdfPrint);
   if(!$("login-error").classList.contains("hidden"))setText("login-error",d.loginErr);
   applyTheme();refreshLiveViews();
 }
@@ -1458,26 +1255,20 @@ async function purgeExpiredTrash(list){
 function renderStatusTabs(){
   const act=activeLogs(),selectedSt=$("filter-status").value,d=t();
   const extraStatuses=[...new Set(act.map(l=>l.status).filter(Boolean).filter(s=>!getStatuses().includes(s)))];
-  const allStList=[...getStatuses(),...extraStatuses];
-
   const allTab=`<button type="button" role="tab" aria-selected="${selectedSt===""}" class="status-tab${selectedSt===""?" active":""}" data-st=""><span>${esc(d.tabAll)}</span><span class="status-tab-count">${act.length}</span></button>`;
-  const stTabs=allStList.map(st=>{
-    const cnt=act.filter(l=>l.status===st).length;
+  const stTabs=[...getStatuses(),...extraStatuses].map(st=>{
     const isAct=selectedSt===st;
-    return `<button type="button" role="tab" aria-selected="${isAct}" class="status-tab${isAct?" active":""}" data-st="${esc(st)}"><span class="auto-dir">${esc(trSt(st))}</span><span class="status-tab-count">${cnt}</span></button>`;
+    return`<button type="button" role="tab" aria-selected="${isAct}" class="status-tab${isAct?" active":""}" data-st="${esc(st)}"><span class="auto-dir">${esc(trSt(st))}</span><span class="status-tab-count">${act.filter(l=>l.status===st).length}</span></button>`;
   }).join("");
   $("status-tabs-bar").innerHTML=allTab+stTabs;
 }
 
 $("status-tabs-bar").addEventListener("click",e=>{
   const tab=e.target.closest(".status-tab");if(!tab)return;
-  $("filter-status").value=tab.dataset.st||"";
-  syncSearchAndFilterUI();renderStatsAndLogs();
+  $("filter-status").value=tab.dataset.st||"";syncSearchAndFilterUI();renderStatsAndLogs();
 });
 
-function renderStatsAndLogs(){
-  updateTrashCount();renderStatusTabs();renderLogs();
-}
+function renderStatsAndLogs(){updateTrashCount();renderStatusTabs();renderLogs();}
 
 onAuthStateChanged(auth,user=>{
   if(user){
@@ -1503,18 +1294,11 @@ onAuthStateChanged(auth,user=>{
 });
 
 const getFiltered=()=>{
-  const q=$("search-input").value.trim().toLowerCase();
-  const sys=$("filter-system").value;
-  const st=$("filter-status").value;
-  const yr=$("filter-year").value;
+  const q=$("search-input").value.trim().toLowerCase(),sys=$("filter-system").value,st=$("filter-status").value,yr=$("filter-year").value;
   return activeLogs().filter(l=>{
-    if(sys&&l.system!==sys)return false;
-    if(st&&l.status!==st)return false;
-    if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
+    if((sys&&l.system!==sys)||(st&&l.status!==st)||(yr&&!(l.date||"").startsWith(yr+"-")))return false;
     if(!q)return true;
-    const payCkb=getLogPaymentSummary(l,"ckb").fullText;
-    const payAr=getLogPaymentSummary(l,"ar").fullText;
-    return [l.title,l.site,l.brand,formatFeeDisplay(l,"ckb"),formatFeeDisplay(l,"ar"),payCkb,payAr,l.payment,l.materials,l.details,l.solution,l.notes,l.date,fmtDate(l.date),trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
+    return[l.title,l.site,l.brand,formatFeeDisplay(l,"ckb"),formatFeeDisplay(l,"ar"),getLogPaymentSummary(l,"ckb").fullText,getLogPaymentSummary(l,"ar").fullText,l.payment,l.materials,l.details,l.solution,l.notes,l.date,fmtDate(l.date),trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
   });
 };
 const metaPills=l=>`<span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill">📅 ${dateTag(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}`;
@@ -1523,9 +1307,7 @@ function renderLogs(){
   const list=getFiltered(),d=t(),act=activeLogs();
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(act.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
   $("logs-container").innerHTML=list.map((l,idx)=>{
-    const feeTxt=formatFeeDisplay(l,lang);
-    const pay=getLogPaymentSummary(l,lang);
-    const flags=[];
+    const feeTxt=formatFeeDisplay(l,lang),pay=getLogPaymentSummary(l,lang),flags=[];
     if(feeTxt)flags.push(`<span class="mini-flag" dir="auto">💰 ${esc(feeTxt)}</span>`);
     if(feeTxt||pay.hasPaid||pay.legacyText){
       if(pay.legacyText)flags.push(`<span class="mini-flag" dir="auto">💳 ${esc(pay.legacyText)}</span>`);
@@ -1538,26 +1320,20 @@ function renderLogs(){
     if(l.details)flags.push(`<span class="mini-flag" dir="auto">📋 ${esc(d.flagDetails)}</span>`);
     if(l.solution)flags.push(`<span class="mini-flag" dir="auto">✅ ${esc(d.flagSolution)}</span>`);
     if(l.notes)flags.push(`<span class="mini-flag" dir="auto">📝 ${esc(d.flagNotes)}</span>`);
-    return `<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}"><div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="compact-footer"><div class="compact-tags">${flags.join("")}</div><span class="open-hint">${esc(d.openDetails)}</span></div></article>`;
+    return`<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}"><div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="compact-footer"><div class="compact-tags">${flags.join("")}</div><span class="open-hint">${esc(d.openDetails)}</span></div></article>`;
   }).join("");
 }
 
 function openViewModal(l){
   activeViewLogId=l.id;setText("view-modal-title",l.title);
-  const d=t();
-  const feeTxt=formatFeeDisplay(l,lang);
-  const pay=getLogPaymentSummary(l,lang);
+  const d=t(),feeTxt=formatFeeDisplay(l,lang),pay=getLogPaymentSummary(l,lang);
   const sec=(ok,color,icon,lbl,body)=>ok?`<div class="detail-section"${color?` style="border-right-color:${color}"`:""}><strong${color?` style="color:${color}"`:""}>${icon?icon+" ":""}${esc(lbl)}:</strong><span class="auto-dir">${body}</span></div>`:"";
 
   let payHtml="";
-  if(pay.legacyText){
-    payHtml=`\n💳 ${esc(fieldLabel("fPayment"))}: ${esc(pay.legacyText)}`;
-  }else if(feeTxt||pay.hasPaid){
-    payHtml=`<div class="detail-pay-pills"><span class="detail-pay-pill ${pay.hasPaid?"pay-val-green":"pay-val-red"}">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span><span class="detail-pay-pill ${pay.hasRem?"pay-val-red":"pay-val-green"}">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`;
-  }
-  const finBody=`${esc(feeTxt||"-")}${payHtml}`;
+  if(pay.legacyText)payHtml=`\n💳 ${esc(fieldLabel("fPayment"))}: ${esc(pay.legacyText)}`;
+  else if(feeTxt||pay.hasPaid)payHtml=`<div class="detail-pay-pills"><span class="detail-pay-pill ${pay.hasPaid?"pay-val-green":"pay-val-red"}">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span><span class="detail-pay-pill ${pay.hasRem?"pay-val-red":"pay-val-green"}">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`;
 
-  $("view-modal-body").innerHTML=`<div class="detail-meta"><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span>${metaPills(l)}</div>`+sec(feeTxt||pay.hasPaid||pay.legacyText,"var(--accent)","💰",fieldLabel("fAmount"),finBody)+sec(l.materials,"var(--purple)","🛒",fieldLabel("fMaterials"),esc(l.materials))+sec(l.details,"","",fieldLabel("fDetails"),esc(l.details))+sec(l.solution,"var(--green)","",fieldLabel("fSolution"),esc(l.solution))+sec(l.notes,"var(--cyan)","",fieldLabel("fNotes"),esc(l.notes));
+  $("view-modal-body").innerHTML=`<div class="detail-meta"><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span>${metaPills(l)}</div>`+sec(feeTxt||pay.hasPaid||pay.legacyText,"var(--accent)","💰",fieldLabel("fAmount"),`${esc(feeTxt||"-")}${payHtml}`)+sec(l.materials,"var(--purple)","🛒",fieldLabel("fMaterials"),esc(l.materials))+sec(l.details,"","",fieldLabel("fDetails"),esc(l.details))+sec(l.solution,"var(--green)","",fieldLabel("fSolution"),esc(l.solution))+sec(l.notes,"var(--cyan)","",fieldLabel("fNotes"),esc(l.notes));
   $("view-modal").classList.remove("hidden");
 }
 function closeViewModal(){activeViewLogId=null;$("view-modal").classList.add("hidden");}
@@ -1576,7 +1352,7 @@ function renderTrashModal(){
   if(!list.length){$("trash-modal-body").innerHTML=`<div class="empty-state">${esc(d.trashEmpty)}</div>`;return;}
   $("trash-modal-body").innerHTML=list.map(l=>{
     const rem=Math.max(1,Math.ceil((TRASH_MS-(Date.now()-l.deletedAt))/(24*60*60*1000)));
-    return `<div class="trash-card" data-id="${esc(l.id)}"><div class="trash-top"><strong class="auto-dir">${esc(l.title)}</strong><span class="trash-days">${esc(d.trashDays(rem))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="trash-actions"><button type="button" class="btn btn-primary btn-sm trash-restore">${esc(d.restoreBtn)}</button><button type="button" class="btn btn-danger btn-sm trash-perm-del">${esc(d.permDelBtn)}</button></div></div>`;
+    return`<div class="trash-card" data-id="${esc(l.id)}"><div class="trash-top"><strong class="auto-dir">${esc(l.title)}</strong><span class="trash-days">${esc(d.trashDays(rem))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="trash-actions"><button type="button" class="btn btn-primary btn-sm trash-restore">${esc(d.restoreBtn)}</button><button type="button" class="btn btn-danger btn-sm trash-perm-del">${esc(d.permDelBtn)}</button></div></div>`;
   }).join("");
 }
 $("btn-open-trash").onclick=()=>{closeDrawer();renderTrashModal();$("trash-modal").classList.remove("hidden");};
@@ -1590,13 +1366,8 @@ $("trash-modal-body").addEventListener("click",async e=>{
 
 const onFilterChange=()=>{syncSearchAndFilterUI();renderStatsAndLogs();};
 $("search-input").addEventListener("input",onFilterChange);
-$("filter-system").addEventListener("change",onFilterChange);
-$("filter-status").addEventListener("change",onFilterChange);
-$("filter-year").addEventListener("change",onFilterChange);
-$("btn-clear-filters").onclick=()=>{
-  $("filter-system").value=$("filter-status").value=$("filter-year").value="";
-  onFilterChange();
-};
+["filter-system","filter-status","filter-year"].forEach(id=>$(id).addEventListener("change",onFilterChange));
+$("btn-clear-filters").onclick()=>{$("filter-system").value=$("filter-status").value=$("filter-year").value="";onFilterChange();};
 
 function openModal(l=null){
   populateSelects();applyFormFieldLabels();setText("modal-title",l?t().modalEdit:t().modalAdd);
@@ -1620,22 +1391,14 @@ $("btn-open-add").onclick=()=>openModal();$("btn-close-modal").onclick=$("btn-ca
 $("log-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const btn=$("btn-save-log");setBtn(btn,t().saving,true);
-  const feeItems=readAmountFormValues();
-  const paidSums=getFormPaidSums();
-  const remSums=getRemainingSumsFromData(feeItems,paidSums);
-  const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0);
-  const paidTxt=hasPaid?formatMoneyPairText(paidSums,mode,"ckb"):I18N.ckb.nothingPaid;
-  const remTxt=formatMoneyPairText(remSums,mode,"ckb");
+  const feeItems=readAmountFormValues(),paidSums=getFormPaidSums(),remSums=getRemainingSumsFromData(feeItems,paidSums);
+  const mode=normalizeCurrencyCode($("f-currency-mode").value),hasPaid=(paidSums.USD>0)||(paidSums.IQD>0);
+  const paidTxt=hasPaid?formatMoneyPairText(paidSums,mode,"ckb"):I18N.ckb.nothingPaid,remTxt=formatMoneyPairText(remSums,mode,"ckb");
 
   const payload={
-    system:$("f-system").value,
-    status:$("f-status").value,
-    feeItems,
+    system:$("f-system").value,status:$("f-status").value,feeItems,
     amount:feeItems.map(it=>fmtMoney(it.amount,it.currency,"ckb")).join(" + "),
-    paidHistory:[...formPaidHistory],
-    paidAmounts:paidSums,
-    remainingAmounts:remSums,
+    paidHistory:[...formPaidHistory],paidAmounts:paidSums,remainingAmounts:remSums,
     payment:(feeItems.length||hasPaid)?`${I18N.ckb.lblPaid}: ${paidTxt} | ${I18N.ckb.lblRem}: ${remTxt}`:"",
     updatedAt:Date.now()
   };
@@ -1656,35 +1419,26 @@ const appendColon=s=>{const tStr=String(s||"").trim();return(!tStr||tStr.endsWit
 
 function renderPdfContent(){
   if(!pdfState)return;
-  const d=t(pdfLang),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{},
-        {list,mode}=pdfState,firstTitle=list[0]?.title||"";
+  const d=t(pdfLang),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{},{list,mode}=pdfState,firstTitle=list[0]?.title||"";
   const title=mode==="single"?(cfg.singleTitle?cfg.singleTitle.replaceAll("{title}",firstTitle):d.contractSingle(firstTitle)):(cfg.allTitle||d.contractAll);
   const lbl=k=>appendColon(secLbls[k]||customLbl[k]||d[k.replace("f","lbl")]);
   const blk=(val,color,key)=>val?`<div class="pdf-block"${color?` style="border-right-color:${color}"`:""}><strong>${esc(lbl(key))}</strong><span class="auto-dir">${esc(val)}</span></div>`:"";
-
   const sums=sumFeeByCurrency(list);
-  const sumParts=[`<span>${esc(fmtMoney(sums.USD,"USD",pdfLang))}</span>`,`<span>${esc(fmtMoney(sums.IQD,"IQD",pdfLang))}</span>`];
   const totalLabel=appendColon(cfg.totalLbl||d.pdfTotalFee);
-
-  const introHtml=cfg.intro?`<div class="pdf-intro-box auto-dir">${esc(cfg.intro)}</div>`:"";
-  const summaryHtml=cfg.showTotal!==false?`<div class="pdf-summary-bar"><span>${esc(totalLabel)}</span>${sumParts.join(" | ")}</div>`:"";
-  const termsHtml=cfg.termsBody?`<div class="pdf-terms-box"><strong class="auto-dir">${esc(appendColon(cfg.termsTitle||d.pdfTermsTitle))}</strong><div class="auto-dir">${esc(cfg.termsBody)}</div></div>`:"";
-  const handoverHtml=cfg.handover?`<div class="pdf-handover-box auto-dir">${esc(cfg.handover)}</div>`:"";
 
   setText("btn-pdf-lang",pdfLang==="ar"?d.pdfLangBtn:t("ar").pdfLangBtn);
   $("pdf-paper").innerHTML=`<div class="pdf-header"><div class="pdf-brand-row"><div class="pdf-logo-box">${logoHtml("22px")}</div><div><h1 class="auto-dir">${esc(title)}</h1><p class="auto-dir">${esc(cfg.sub||d.contractSub)}</p></div></div><div class="pdf-meta-box"><div><strong>${esc(d.pdfDate)}</strong> ${dateTag(todayISO())}</div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>`+
-  introHtml+
-  summaryHtml+
+  (cfg.intro?`<div class="pdf-intro-box auto-dir">${esc(cfg.intro)}</div>`:"")+
+  (cfg.showTotal!==false?`<div class="pdf-summary-bar"><span>${esc(totalLabel)}</span><span>${esc(fmtMoney(sums.USD,"USD",pdfLang))}</span> | <span>${esc(fmtMoney(sums.IQD,"IQD",pdfLang))}</span></div>`:"")+
   list.map((l,i)=>{
-    const feeTxt=formatFeeDisplay(l,pdfLang);
-    const pay=getLogPaymentSummary(l,pdfLang);
+    const feeTxt=formatFeeDisplay(l,pdfLang),pay=getLogPaymentSummary(l,pdfLang);
     const payPdfHtml=pay.legacyText
       ?`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${esc(pay.legacyText)}</span></div>`
       :(feeTxt||pay.hasPaid?`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir"><span style="color:${pay.hasPaid?"#047857":"#b91c1c"};font-weight:700">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span> | <span style="color:${pay.hasRem?"#b91c1c":"#047857"};font-weight:700">${esc(d.lblRem)}: ${esc(pay.remText)}</span></span></div>`:"");
-    return `<div class="pdf-entry"><div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span></div><div class="pdf-grid"><div class="pdf-field"><b>${esc(lbl("fSite"))}</b> <span class="auto-dir">${esc(l.site)}</span></div><div class="pdf-field"><b>${esc(lbl("fDate"))}</b> ${dateTag(l.date)}</div><div class="pdf-field"><b>${esc(lbl("fSystem"))}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div><div class="pdf-field"><b>${esc(lbl("fBrand"))}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div>${feeTxt?`<div class="pdf-field"><b>${esc(lbl("fAmount"))}</b> <span class="auto-dir">${esc(feeTxt)}</span></div>`:""}${payPdfHtml}</div>${blk(l.materials,"#6b21a8","fMaterials")}${blk(l.details,"","fDetails")}${blk(l.solution,"#047857","fSolution")}${blk(l.notes,"#0e7490","fNotes")}</div>`;
+    return`<div class="pdf-entry"><div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span></div><div class="pdf-grid"><div class="pdf-field"><b>${esc(lbl("fSite"))}</b> <span class="auto-dir">${esc(l.site)}</span></div><div class="pdf-field"><b>${esc(lbl("fDate"))}</b> ${dateTag(l.date)}</div><div class="pdf-field"><b>${esc(lbl("fSystem"))}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div><div class="pdf-field"><b>${esc(lbl("fBrand"))}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div>${feeTxt?`<div class="pdf-field"><b>${esc(lbl("fAmount"))}</b> <span class="auto-dir">${esc(feeTxt)}</span></div>`:""}${payPdfHtml}</div>${blk(l.materials,"#6b21a8","fMaterials")}${blk(l.details,"","fDetails")}${blk(l.solution,"#047857","fSolution")}${blk(l.notes,"#0e7490","fNotes")}</div>`;
   }).join("")+
-  termsHtml+
-  handoverHtml+
+  (cfg.termsBody?`<div class="pdf-terms-box"><strong class="auto-dir">${esc(appendColon(cfg.termsTitle||d.pdfTermsTitle))}</strong><div class="auto-dir">${esc(cfg.termsBody)}</div></div>`:"")+
+  (cfg.handover?`<div class="pdf-handover-box auto-dir">${esc(cfg.handover)}</div>`:"")+
   `<div class="pdf-sign-grid"><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signFirst||d.signFirst)}</strong>${cfg.signFirstSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signFirstSub)}</div>`:""}</div><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signSecond||d.signSecond)}</strong>${cfg.signSecondSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signSecondSub)}</div>`:""}</div></div><div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
 }
 
@@ -1693,14 +1447,11 @@ $("btn-pdf-lang").onclick=()=>{pdfLang=pdfLang==="ckb"?"ar":"ckb";renderPdfConte
 
 const pdfOpts=fn=>({margin:[10,10,10,10],filename:fn,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}});
 const pdfName=()=>`contract${pdfState?.mode==="single"?`-${fmtDate(pdfState.list[0]?.date)||"job"}`:`-automation-${todayISO()}`}${pdfLang==="ar"?"-ar":"-ckb"}.pdf`;
+const savePdfFallback=async fn=>{try{await html2pdf().set(pdfOpts(fn)).from($("pdf-paper")).save();}catch{alert(t().pdfFallback);}};
 
 $("btn-close-pdf").onclick=()=>$("pdf-modal").classList.add("hidden");
 $("btn-print-pdf").onclick=()=>window.print();
-
-$("btn-download-pdf").onclick=async()=>{
-  const btn=$("btn-download-pdf");setBtn(btn,t().pdfDownloading,true);
-  try{await html2pdf().set(pdfOpts(pdfName())).from($("pdf-paper")).save();}catch{alert(t().pdfFallback);}finally{setBtn(btn,t().pdfDownload,false);}
-};
+$("btn-download-pdf").onclick=async()=>{const btn=$("btn-download-pdf");setBtn(btn,t().pdfDownloading,true);try{await savePdfFallback(pdfName());}finally{setBtn(btn,t().pdfDownload,false);}};
 
 $("btn-share-pdf").onclick=async()=>{
   if(!pdfState)return;
@@ -1717,7 +1468,7 @@ $("btn-share-pdf").onclick=async()=>{
       if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(summaryText).catch(()=>{});
       alert(t().pdfShareFallback);
     }
-  }catch(err){if(err?.name!=="AbortError"){try{await html2pdf().set(pdfOpts(fileName)).from($("pdf-paper")).save();}catch{alert(t().pdfFallback);}}}
+  }catch(err){if(err?.name!=="AbortError")await savePdfFallback(fileName);}
   finally{setBtn(btn,t().pdfShare,false);}
 };
 
