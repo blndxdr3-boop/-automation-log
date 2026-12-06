@@ -195,6 +195,17 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 .set-list-row input,.set-add-row input{padding:8px 11px;font-size:.88rem;border-radius:8px}
 .set-sec-title{font-size:.88rem;font-weight:700;color:var(--accent);margin:10px 0 6px}
 
+.contract-acc{border:1px solid var(--border);border-radius:12px;background:var(--surface-2);margin-bottom:10px;overflow:hidden}
+.contract-acc summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:.9rem;font-weight:700;color:var(--accent);display:flex;align-items:center;justify-content:space-between;user-select:none}
+.contract-acc summary::-webkit-details-marker{display:none}
+.contract-acc summary::after{content:"▾";font-size:.95rem;transition:transform .2s ease}
+.contract-acc[open] summary::after{transform:rotate(180deg)}
+.contract-acc-body{padding:12px 14px;border-top:1px solid var(--border);background:var(--surface)}
+.contract-acc-body input,.contract-acc-body textarea{padding:9px 12px;font-size:.88rem}
+.check-row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;cursor:pointer}
+.check-row input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.check-row span{font-size:.86rem;font-weight:600;color:var(--text)}
+
 .report-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;align-items:center}
 .report-filters select{padding:8px 12px;font-size:.86rem;border-radius:9px}
 .report-currency-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
@@ -230,13 +241,14 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 
 #pdf-paper{--pdf-font:'IBM Plex Sans Arabic','Noto Naskh Arabic','Vazirmatn',serif;background:#ffffff;color:#090d16;padding:28px;border-radius:8px;direction:rtl;font-family:var(--pdf-font);animation:fadeUp .22s ease}
 #pdf-paper *,#pdf-paper *::before,#pdf-paper *::after{font-family:var(--pdf-font)}
-.pdf-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #0f172a;padding-bottom:14px;margin-bottom:18px;gap:14px}
+.pdf-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #0f172a;padding-bottom:14px;margin-bottom:16px;gap:14px}
 .pdf-brand-row{display:flex;align-items:center;gap:12px}
 .pdf-logo-box{width:50px;height:50px;border-radius:12px;border:1.5px solid #0f172a;background:#f8fafc;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .pdf-logo-box img{width:100%;height:100%;object-fit:cover;display:block}
 .pdf-header h1{font-size:1.22rem;font-weight:700;color:#090d16;margin-bottom:3px;line-height:1.4}
 .pdf-header p{font-size:.84rem;font-weight:500;color:#1e293b}
 .pdf-meta-box{text-align:left;font-size:.82rem;color:#0f172a;font-weight:600}
+.pdf-intro-box{background:#f8fafc;border:1px solid #94a3b8;border-right:4px solid #0f172a;border-radius:6px;padding:9px 12px;margin-bottom:14px;font-size:.85rem;color:#090d16;white-space:pre-wrap;word-break:break-word}
 .pdf-summary-bar{display:flex;flex-wrap:wrap;gap:8px;background:#f1f5f9;border:1.5px solid #334155;border-radius:8px;padding:9px 12px;margin-bottom:14px;font-size:.85rem;font-weight:700;color:#090d16}
 .pdf-entry{border:1.5px solid #334155;border-radius:8px;padding:14px;margin-bottom:14px;page-break-inside:avoid;background:#ffffff}
 .pdf-entry-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #475569;padding-bottom:8px;margin-bottom:10px;gap:8px}
@@ -247,8 +259,12 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 .pdf-field b{color:#090d16;font-weight:700;margin-inline-end:4px}
 .pdf-block{margin-top:8px;padding:9px 11px;background:#f8fafc;border:1px solid #94a3b8;border-right:4px solid #b45309;border-radius:4px;font-size:.88rem;color:#090d16;white-space:pre-wrap;word-break:break-word}
 .pdf-block strong{display:block;font-size:.82rem;font-weight:700;color:#0f172a;margin-bottom:4px}
-.pdf-sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;padding-top:12px;border-top:1.5px dashed #334155;font-size:.85rem;color:#090d16;font-weight:600}
-.pdf-sign-box{background:#f8fafc;border:1.5px solid #475569;border-radius:6px;padding:10px 12px;min-height:68px}
+.pdf-terms-box{margin-top:14px;padding:11px 13px;background:#f8fafc;border:1.5px solid #475569;border-right:4px solid #1d4ed8;border-radius:6px;font-size:.85rem;color:#090d16;white-space:pre-wrap;word-break:break-word;page-break-inside:avoid}
+.pdf-terms-box strong{display:block;font-size:.88rem;font-weight:700;color:#0f172a;margin-bottom:5px}
+.pdf-handover-box{margin-top:12px;padding:9px 12px;background:#f1f5f9;border:1px solid #64748b;border-radius:6px;font-size:.84rem;font-weight:600;color:#090d16;white-space:pre-wrap;word-break:break-word;page-break-inside:avoid}
+.pdf-sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;padding-top:12px;border-top:1.5px dashed #334155;font-size:.85rem;color:#090d16;font-weight:600;page-break-inside:avoid}
+.pdf-sign-box{background:#f8fafc;border:1.5px solid #475569;border-radius:6px;padding:10px 12px;min-height:76px;display:flex;flex-direction:column;justify-content:space-between}
+.pdf-sign-sub{font-size:.78rem;font-weight:500;color:#334155;margin-top:4px;white-space:pre-wrap}
 .pdf-footer{margin-top:16px;padding-top:10px;border-top:1.5px solid #334155;text-align:center;font-size:.78rem;font-weight:600;color:#1e293b}
 
 @media(max-width:960px){.filter-popover{grid-template-columns:1fr 1fr auto}}
@@ -503,6 +519,7 @@ const auth=getAuth(app),db=getFirestore(app),logsRef=collection(db,"automation_l
 const $=id=>document.getElementById(id),setText=(id,v)=>{if($(id))$(id).textContent=v;};
 const FIELDS=["title","site","date","brand","payment","materials","details","solution","notes"];
 const FIELD_KEYS=["fTitle","fSite","fDate","fSystem","fBrand","fStatus","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
+const PDF_SEC_KEYS=["fSite","fDate","fSystem","fBrand","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
 const labelIdForKey=k=>"lbl-f-"+k.slice(1).toLowerCase();
 const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]):"";
 const todayISO=()=>new Date().toISOString().split("T")[0],TRASH_MS=30*24*60*60*1000;
@@ -608,6 +625,7 @@ const SHARED_CKB={
   pdfSystem:"جۆری سیستەم:",pdfBrand:"براند و مۆدێل:",pdfAmount:"حەقدەست / بڕی پارەی کار:",pdfPayment:"دۆخی پارەدان:",
   pdfMaterials:"مەوادی کڕدراو لەسەر حیسابی کڕیار (وایر، کێبڵ ترەی، ئەشیا...):",pdfUnspecified:"دیاری نەکراوە",
   pdfDetails:"وردەکاریی کار و کێشە تەکنیکییەکان:",pdfSolution:"چارەسەر و پارچە گۆڕدراوەکان:",pdfNotes:"تێبینی و ڕاسپاردەکانی کاری داهاتوو:",
+  pdfTermsTitle:"مەرج و بڕگەکانی گرێبەست:",
   signFirst:"لایەنی یەکەم (ئەندازیاری ئۆتۆمەیشن): واژۆ / مۆر",signSecond:"لایەنی دووەم (کڕیار / نوێنەری کارگە): واژۆ / مۆر",
   pdfFooter:"ئامادەکراوە لە ڕێگەی سیستەمی تۆماری ئەندازیاری ئۆتۆمەیشن (Automation Log)",
   sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"تابڵۆی کارەبا","هەستەوەر و وایەرینگ":"هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر":"ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس":"چاککردنەوە و سێرڤس"},
@@ -635,9 +653,24 @@ const I18N={
     settingsReset:"ڕێکخستنەکان گەڕێندرانەوە بۆ دۆخی بنەڕەت.",
     secSystems:"لیستی جۆری سیستەمەکان",secStatuses:"لیستی دۆخەکانی کار",
     addSystemPh:"سیستەمی نوێ بنووسە...",addStatusPh:"دۆخی نوێ بنووسە...",addItemBtn:"+ زیادکردن",delItemBtn:"🗑️",
+    cAccHead:"١. سەردێڕ و زانیاریی سەرەوەی گرێبەست",
+    cAccTerms:"٢. ناونیشانی بەشەکان و مەرجەکانی گرێبەست",
+    cAccSign:"٣. واژۆ و کۆتایی لاپەڕە",
     cSingleTitle:"سەردێڕی گرێبەستی تاک (بەکارهێنانی {title} بۆ ناوی کار)",
     cAllTitle:"سەردێڕی گرێبەستی گشتی",cSub:"ژێرسەردێڕ / پێناسەی گرێبەست",
-    cSignFirst:"دەقی واژۆی لایەنی یەکەم",cSignSecond:"دەقی واژۆی لایەنی دووەم",cFooter:"دەقی خوارەوەی گرێبەست (فوتر)",
+    cIntro:"دەقی سەرووی گرێبەست (ناوی کۆمپانیا / تیم یان پێشەکییەک پێش خشتەکان)",
+    cIntroPh:"نموونە: تیمی ئەندازیاریی ئۆتۆمەیشن - هەولێر | ژ. مۆبایل: ...",
+    cTotalLbl:"ناونیشانی شریتی کۆی حەقدەست",
+    cShowTotal:"پیشاندانی شریتی کۆی گشتیی حەقدەست لە گرێبەست (PDF)",
+    cSecLabelsTitle:"دەستکاریکردنی ناونیشانی بەشەکانی ناو گرێبەست:",
+    cTermsTitle:"ناونیشانی بەشی مەرجەکانی گرێبەست",
+    cTermsBody:"مەرج و بڕگەکانی گرێبەست (بۆ نموونە: مەرجی پارەدان، گەرەنتی، بەرپرسیارێتی...)",
+    cTermsBodyPh:"١. گەرەنتیی کاری ئەنجامدراو بۆ ماوەی ... مانگە.\n٢. بڕی پارەی ماوە لە کاتی ڕادەستکردنی کارەکەدا دەدرێت.\n٣. هەر دەستکارییەکی دەرەکی دوای ڕادەستکردن لە دەرەوەی گەرەنتییە.",
+    cHandover:"دەقی وەرگرتن و ڕادەستکردنی کار (پێش خانەی واژۆکان)",
+    cHandoverPh:"نموونە: هەردوو لا پشتڕاستی دەکەنەوە کە کارە تەکنیکییەکانی سەرەوە بە تەواوی ئەنجام دراون و وەرگیراون.",
+    cSignFirst:"ناونیشانی واژۆی لایەنی یەکەم",cSignFirstSub:"ژێردەق / ناو و پۆستی لایەنی یەکەم",cSignFirstSubPh:"نموونە: ناو: ... | ئەندازیاری ئۆتۆمەیشن",
+    cSignSecond:"ناونیشانی واژۆی لایەنی دووەم",cSignSecondSub:"ژێردەق / ناو و پۆستی لایەنی دووەم",cSignSecondSubPh:"نموونە: ناو: ... | بەڕێوەبەری کارگە / کڕیار",
+    cFooter:"دەقی خوارەوەی گرێبەست (فوتر)",
     loginTitle:"تۆماری ئەندازیاری ئۆتۆمەیشن",loginSub:"چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان",
     loginEmail:"ئیمەیڵ",loginPass:"وشەی نهێنی",loginBtn:"چوونەژوورەوە",loginWait:"چاوەڕێ بە...",
     loginErr:"ئیمەیڵ یان وشەی نهێنی هەڵەیە، تکایە دڵنیابەرەوە و دووبارە هەوڵ بدە.",
@@ -701,9 +734,24 @@ const I18N={
     settingsReset:"تمت استعادة الإعدادات إلى الوضع الافتراضي.",
     secSystems:"قائمة أنواع الأنظمة",secStatuses:"قائمة حالات العمل",
     addSystemPh:"اكتب نظاماً جديداً...",addStatusPh:"اكتب حالة جديدة...",addItemBtn:"+ إضافة",delItemBtn:"🗑️",
+    cAccHead:"١. العنوان ومعلومات أعلى العقد",
+    cAccTerms:"٢. عناوين الأقسام وشروط العقد",
+    cAccSign:"٣. التوقيع ونهاية الصفحة",
     cSingleTitle:"عنوان عقد الفرد (استخدم {title} لاسم العمل)",
     cAllTitle:"عنوان العقد العام",cSub:"العنوان الفرعي / وصف العقد",
-    cSignFirst:"نص توقيع الطرف الأول",cSignSecond:"نص توقيع الطرف الثاني",cFooter:"نص أسفل العقد (التذييل)",
+    cIntro:"نص أعلى العقد (اسم الشركة / الفريق أو مقدمة قبل الجداول)",
+    cIntroPh:"مثال: فريق هندسة الأتمتة - أربيل | هاتف: ...",
+    cTotalLbl:"عنوان شريط إجمالي الأجور",
+    cShowTotal:"إظهار شريط إجمالي الأجور في العقد (PDF)",
+    cSecLabelsTitle:"تعديل عناوين الأقسام داخل العقد:",
+    cTermsTitle:"عنوان قسم شروط وبنود العقد",
+    cTermsBody:"شروط وبنود العقد (مثل: شروط الدفع، الضمان، المسؤولية...)",
+    cTermsBodyPh:"١. ضمان العمل المنفذ لمدة ... أشهر.\n٢. يُدفع المبلغ المتبقي عند تسليم العمل.\n٣. أي تعديل خارجي بعد التسليم يخرج عن الضمان.",
+    cHandover:"نص الاستلام والتسليم (قبل خانة التواقيع)",
+    cHandoverPh:"مثال: يقر الطرفان بأن الأعمال الفنية المذكورة أعلاه قد أُنجزت وتم استلامها بالكامل.",
+    cSignFirst:"عنوان توقيع الطرف الأول",cSignFirstSub:"النص الفرعي / اسم وصفة الطرف الأول",cSignFirstSubPh:"مثال: الاسم: ... | مهندس الأتمتة",
+    cSignSecond:"عنوان توقيع الطرف الثاني",cSignSecondSub:"النص الفرعي / اسم وصفة الطرف الثاني",cSignSecondSubPh:"مثال: الاسم: ... | مدير المصنع / العميل",
+    cFooter:"نص أسفل العقد (التذييل)",
     loginTitle:"سجل مهندس الأتمتة",loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",
     loginEmail:"البريد الإلكتروني",loginPass:"كلمة المرور",loginBtn:"تسجيل الدخول",loginWait:"يرجى الانتظار...",
     loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
@@ -1031,7 +1079,7 @@ $("btn-report-to-pdf").onclick=()=>{
 };
 
 function renderSettingsTabs(){
-  const d=t(),customLbl=loadCustomLabels(),cfg=loadContractCfg();
+  const d=t(),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{};
   setText("settings-modal-title",d.settingsTitle);
   setText("tab-btn-fields",d.tabFields);setText("tab-btn-lists",d.tabLists);setText("tab-btn-contract",d.tabContract);
   setText("btn-reset-settings",d.resetSettings);setText("btn-save-settings",d.saveSettings);
@@ -1041,8 +1089,59 @@ function renderSettingsTabs(){
   const listBlock=(items,type,ph,addId,listId)=>items.map((val,idx)=>`<div class="set-list-row" data-type="${type}" data-idx="${idx}"><input type="text" class="auto-dir set-item-inp" value="${esc(val)}"/><button type="button" class="btn btn-danger btn-sm set-item-del">${esc(d.delItemBtn)}</button></div>`).join("")+`<div class="set-add-row"><input type="text" id="${addId}" class="auto-dir" placeholder="${esc(ph)}"/><button type="button" id="${listId}" class="btn btn-primary btn-sm">${esc(d.addItemBtn)}</button></div>`;
   $("tab-panel-lists").innerHTML=`<div class="set-sec-title">${esc(d.secSystems)}</div><div id="set-sys-list">${listBlock(draftSys,"sys",d.addSystemPh,"new-sys-inp","btn-add-sys")}</div><div class="set-sec-title">${esc(d.secStatuses)}</div><div id="set-st-list">${listBlock(draftSt,"st",d.addStatusPh,"new-st-inp","btn-add-st")}</div>`;
 
-  const cField=(id,lbl,val,ph)=>`<div class="form-group"><label for="${id}">${esc(lbl)}</label><input type="text" id="${id}" class="auto-dir" value="${esc(val||"")}" placeholder="${esc(ph)}"/></div>`;
-  $("tab-panel-contract").innerHTML=cField("c-single-title",d.cSingleTitle,cfg.singleTitle,d.contractSingle("{title}"))+cField("c-all-title",d.cAllTitle,cfg.allTitle,d.contractAll)+cField("c-sub",d.cSub,cfg.sub,d.contractSub)+`<div class="form-grid-2">${cField("c-sign1",d.cSignFirst,cfg.signFirst,d.signFirst)}${cField("c-sign2",d.cSignSecond,cfg.signSecond,d.signSecond)}</div>`+cField("c-footer",d.cFooter,cfg.footer,d.pdfFooter);
+  const cField=(id,lbl,val,ph)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><input type="text" id="${id}" class="auto-dir" value="${esc(val||"")}" placeholder="${esc(ph)}"/></div>`;
+  const cArea=(id,lbl,val,ph,rows=3)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><textarea id="${id}" class="auto-dir" style="min-height:${rows*26}px" placeholder="${esc(ph)}">${esc(val||"")}</textarea></div>`;
+  const showTotalChecked=cfg.showTotal!==false?" checked":"";
+
+  const secLabelsHtml=PDF_SEC_KEYS.map(k=>{
+    const defTitle=d[k.replace("f","lbl")];
+    return `<div class="form-group" style="margin-bottom:8px"><label for="c-sec-${k}">${esc(defTitle)}</label><input type="text" id="c-sec-${k}" class="auto-dir" value="${esc(secLbls[k]||"")}" placeholder="${esc(defTitle)}"/></div>`;
+  }).join("");
+
+  $("tab-panel-contract").innerHTML=`
+    <details class="contract-acc" open>
+      <summary>${esc(d.cAccHead)}</summary>
+      <div class="contract-acc-body">
+        ${cField("c-single-title",d.cSingleTitle,cfg.singleTitle,d.contractSingle("{title}"))}
+        ${cField("c-all-title",d.cAllTitle,cfg.allTitle,d.contractAll)}
+        ${cField("c-sub",d.cSub,cfg.sub,d.contractSub)}
+        ${cArea("c-intro",d.cIntro,cfg.intro,d.cIntroPh,2)}
+        ${cField("c-total-lbl",d.cTotalLbl,cfg.totalLbl,d.pdfTotalFee)}
+        <label class="check-row" for="c-show-total">
+          <input type="checkbox" id="c-show-total"${showTotalChecked}/>
+          <span>${esc(d.cShowTotal)}</span>
+        </label>
+      </div>
+    </details>
+
+    <details class="contract-acc">
+      <summary>${esc(d.cAccTerms)}</summary>
+      <div class="contract-acc-body">
+        ${cField("c-terms-title",d.cTermsTitle,cfg.termsTitle,d.pdfTermsTitle)}
+        ${cArea("c-terms-body",d.cTermsBody,cfg.termsBody,d.cTermsBodyPh,4)}
+        ${cArea("c-handover",d.cHandover,cfg.handover,d.cHandoverPh,2)}
+        <div class="set-sec-title" style="margin-top:12px">${esc(d.cSecLabelsTitle)}</div>
+        <div class="form-grid-2">${secLabelsHtml}</div>
+      </div>
+    </details>
+
+    <details class="contract-acc">
+      <summary>${esc(d.cAccSign)}</summary>
+      <div class="contract-acc-body">
+        <div class="form-grid-2">
+          <div>
+            ${cField("c-sign1",d.cSignFirst,cfg.signFirst,d.signFirst)}
+            ${cArea("c-sign1-sub",d.cSignFirstSub,cfg.signFirstSub,d.cSignFirstSubPh,2)}
+          </div>
+          <div>
+            ${cField("c-sign2",d.cSignSecond,cfg.signSecond,d.signSecond)}
+            ${cArea("c-sign2-sub",d.cSignSecondSub,cfg.signSecondSub,d.cSignSecondSubPh,2)}
+          </div>
+        </div>
+        ${cField("c-footer",d.cFooter,cfg.footer,d.pdfFooter)}
+      </div>
+    </details>
+  `;
 
   const syncDrafts=()=>{
     draftSys=[...$("tab-panel-lists").querySelectorAll('[data-type="sys"] .set-item-inp')].map(i=>i.value.trim()).filter(Boolean);
@@ -1077,7 +1176,27 @@ $("btn-save-settings").onclick=()=>{
   if(addS)sysRows.push(addS);if(addT)stRows.push(addT);
   saveManagedList(KEYS.sysList,sysRows.length?sysRows:[...DEFAULT_SYSTEMS]);
   saveManagedList(KEYS.stList,stRows.length?stRows:[...DEFAULT_STATUSES]);
-  localStorage.setItem(KEYS.contract,JSON.stringify({singleTitle:$("c-single-title")?.value.trim()||"",allTitle:$("c-all-title")?.value.trim()||"",sub:$("c-sub")?.value.trim()||"",signFirst:$("c-sign1")?.value.trim()||"",signSecond:$("c-sign2")?.value.trim()||"",footer:$("c-footer")?.value.trim()||""}));
+
+  const secLabels={};
+  PDF_SEC_KEYS.forEach(k=>{const v=$("c-sec-"+k)?.value.trim();if(v)secLabels[k]=v;});
+
+  localStorage.setItem(KEYS.contract,JSON.stringify({
+    singleTitle:$("c-single-title")?.value.trim()||"",
+    allTitle:$("c-all-title")?.value.trim()||"",
+    sub:$("c-sub")?.value.trim()||"",
+    intro:$("c-intro")?.value.trim()||"",
+    totalLbl:$("c-total-lbl")?.value.trim()||"",
+    showTotal:$("c-show-total")?$("c-show-total").checked:true,
+    termsTitle:$("c-terms-title")?.value.trim()||"",
+    termsBody:$("c-terms-body")?.value.trim()||"",
+    handover:$("c-handover")?.value.trim()||"",
+    secLabels,
+    signFirst:$("c-sign1")?.value.trim()||"",
+    signFirstSub:$("c-sign1-sub")?.value.trim()||"",
+    signSecond:$("c-sign2")?.value.trim()||"",
+    signSecondSub:$("c-sign2-sub")?.value.trim()||"",
+    footer:$("c-footer")?.value.trim()||""
+  }));
   refreshLiveViews();closeSettingsModal();showAlert(t().settingsSaved);
 };
 
@@ -1297,22 +1416,32 @@ const appendColon=s=>{const tStr=String(s||"").trim();return(!tStr||tStr.endsWit
 
 function renderPdfContent(){
   if(!pdfState)return;
-  const d=t(pdfLang),customLbl=loadCustomLabels(),cfg=loadContractCfg(),{list,mode}=pdfState,firstTitle=list[0]?.title||"";
+  const d=t(pdfLang),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{},
+        {list,mode}=pdfState,firstTitle=list[0]?.title||"";
   const title=mode==="single"?(cfg.singleTitle?cfg.singleTitle.replaceAll("{title}",firstTitle):d.contractSingle(firstTitle)):(cfg.allTitle||d.contractAll);
-  const lbl=k=>appendColon(customLbl[k]||d[k.replace("f","lbl")]);
+  const lbl=k=>appendColon(secLbls[k]||customLbl[k]||d[k.replace("f","lbl")]);
   const blk=(val,color,key)=>val?`<div class="pdf-block"${color?` style="border-right-color:${color}"`:""}><strong>${esc(lbl(key))}</strong><span class="auto-dir">${esc(val)}</span></div>`:"";
 
   const sums=sumFeeByCurrency(list);
   const sumParts=[`<span>${esc(fmtMoney(sums.USD,"USD",pdfLang))}</span>`,`<span>${esc(fmtMoney(sums.IQD,"IQD",pdfLang))}</span>`];
+  const totalLabel=appendColon(cfg.totalLbl||d.pdfTotalFee);
+
+  const introHtml=cfg.intro?`<div class="pdf-intro-box auto-dir">${esc(cfg.intro)}</div>`:"";
+  const summaryHtml=cfg.showTotal!==false?`<div class="pdf-summary-bar"><span>${esc(totalLabel)}</span>${sumParts.join(" | ")}</div>`:"";
+  const termsHtml=cfg.termsBody?`<div class="pdf-terms-box"><strong class="auto-dir">${esc(appendColon(cfg.termsTitle||d.pdfTermsTitle))}</strong><div class="auto-dir">${esc(cfg.termsBody)}</div></div>`:"";
+  const handoverHtml=cfg.handover?`<div class="pdf-handover-box auto-dir">${esc(cfg.handover)}</div>`:"";
 
   setText("btn-pdf-lang",pdfLang==="ar"?d.pdfLangBtn:t("ar").pdfLangBtn);
   $("pdf-paper").innerHTML=`<div class="pdf-header"><div class="pdf-brand-row"><div class="pdf-logo-box">${logoHtml("22px")}</div><div><h1 class="auto-dir">${esc(title)}</h1><p class="auto-dir">${esc(cfg.sub||d.contractSub)}</p></div></div><div class="pdf-meta-box"><div><strong>${esc(d.pdfDate)}</strong> ${dateTag(todayISO())}</div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>`+
-  `<div class="pdf-summary-bar"><span>${esc(d.pdfTotalFee)}</span>${sumParts.join(" | ")}</div>`+
+  introHtml+
+  summaryHtml+
   list.map((l,i)=>{
     const feeTxt=formatFeeDisplay(l,pdfLang);
     return `<div class="pdf-entry"><div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div><span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span></div><div class="pdf-grid"><div class="pdf-field"><b>${esc(lbl("fSite"))}</b> <span class="auto-dir">${esc(l.site)}</span></div><div class="pdf-field"><b>${esc(lbl("fDate"))}</b> ${dateTag(l.date)}</div><div class="pdf-field"><b>${esc(lbl("fSystem"))}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div><div class="pdf-field"><b>${esc(lbl("fBrand"))}</b> <span class="auto-dir">${esc(l.brand||d.pdfUnspecified)}</span></div>${feeTxt?`<div class="pdf-field"><b>${esc(lbl("fAmount"))}</b> <span class="auto-dir">${esc(feeTxt)}</span></div>`:""}${l.payment?`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${esc(l.payment)}</span></div>`:""}</div>${blk(l.materials,"#6b21a8","fMaterials")}${blk(l.details,"","fDetails")}${blk(l.solution,"#047857","fSolution")}${blk(l.notes,"#0e7490","fNotes")}</div>`;
   }).join("")+
-  `<div class="pdf-sign-grid"><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signFirst||d.signFirst)}</strong></div><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signSecond||d.signSecond)}</strong></div></div><div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
+  termsHtml+
+  handoverHtml+
+  `<div class="pdf-sign-grid"><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signFirst||d.signFirst)}</strong>${cfg.signFirstSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signFirstSub)}</div>`:""}</div><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signSecond||d.signSecond)}</strong>${cfg.signSecondSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signSecondSub)}</div>`:""}</div></div><div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
 }
 
 function openPdf(list,mode){pdfLang=lang;pdfState={list,mode};renderPdfContent();$("pdf-modal").classList.remove("hidden");}
