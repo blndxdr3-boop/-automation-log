@@ -17,6 +17,7 @@
 :root{
   --bg:#f8f7fc;--surface:#ffffff;--surface-2:#f1eef9;--border:#ddd6fe;--text:#1e1b4b;--muted:#5b547a;
   --accent:#7c3aed;--accent-hover:#6d28d9;--accent-ink:#ffffff;--focus-ring:rgba(124,58,237,.18);
+  --pill-bg:rgba(124,58,237,.12);
   --cyan:#6d28d9;--green:#059669;--red:#dc2626;--blue:#5b21b6;--purple:#7e22ce;
   --header-bg:rgba(255,255,255,.94);--card-hover:#a78bfa;--section-bg:rgba(124,58,237,.04);
   --skeleton-base:rgba(124,58,237,.07);--skeleton-shine:rgba(124,58,237,.16);--pdf-backdrop:#ede9fe;--radius:14px;
@@ -34,6 +35,7 @@
 body.dark-mode{
   --bg:#120e1f;--surface:#1d1730;--surface-2:#271f40;--border:#3c2f63;--text:#f5f3ff;--muted:#b7add9;
   --accent:#a78bfa;--accent-hover:#8b5cf6;--accent-ink:#120e1f;--focus-ring:rgba(167,139,250,.22);
+  --pill-bg:rgba(167,139,250,.18);
   --cyan:#c4b5fd;--green:#10b981;--red:#ef4444;--blue:#a78bfa;--purple:#c084fc;
   --header-bg:rgba(18,14,31,.92);--card-hover:#8b5cf6;--section-bg:rgba(167,139,250,.07);
   --skeleton-base:rgba(167,139,250,.08);--skeleton-shine:rgba(167,139,250,.18);--pdf-backdrop:#251c40;
@@ -141,7 +143,7 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .filter-popover{max-width:1120px;margin:8px auto 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;animation:fadeUp .18s ease}
 .filter-popover select,.filter-popover input{padding:8px 12px;font-size:.86rem;border-radius:9px}
 
-/* Bottom Navigation Bar (Lucide Icons) */
+/* Bottom Navigation Bar (Pill Active Tab + Center +) */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
   background:var(--header-bg);backdrop-filter:blur(14px);
@@ -151,49 +153,46 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
   transition:background-color .25s ease,border-color .25s ease;
 }
 .bottom-nav-inner{
-  max-width:680px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:center;
+  max-width:740px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
 }
 .bnav-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  padding:4px;border-radius:12px;border:none;background:transparent;
-  color:var(--muted);font-size:.72rem;font-weight:600;cursor:pointer;
-  transition:color .18s ease,background-color .18s ease,transform .14s ease;
-  position:relative;min-width:0;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:44px;padding:0 12px;border-radius:999px;border:none;background:transparent;
+  color:var(--muted);font-size:.82rem;font-weight:700;cursor:pointer;
+  transition:color .18s ease,background-color .2s ease,transform .14s ease,padding .2s ease;
+  position:relative;min-width:0;flex-shrink:1;
 }
-.bnav-btn svg{width:23px;height:23px;stroke-width:1.9;transition:transform .16s ease,color .18s ease}
+.bnav-btn svg{width:21px;height:21px;stroke-width:1.9;flex-shrink:0;transition:transform .16s ease,color .18s ease}
 .bnav-btn:hover{color:var(--text);background:var(--section-bg)}
-.bnav-btn:active{transform:scale(.94)}
-.bnav-btn.active{color:var(--accent)}
-.bnav-btn.active svg{stroke-width:2.3}
-.bnav-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bnav-btn:active{transform:scale(.95)}
+.bnav-lbl{display:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:105px}
+.bnav-btn.active{background:var(--pill-bg);color:var(--accent);padding:0 16px}
+.bnav-btn.active svg{stroke-width:2.4}
+.bnav-btn.active .bnav-lbl{display:inline}
 .bnav-plus{
-  width:52px;height:52px;border-radius:50%;margin:0 auto;padding:0;
+  width:50px;height:50px;border-radius:50%;padding:0;flex-shrink:0;
   background:var(--accent);color:var(--accent-ink);
   box-shadow:0 6px 16px rgba(124,58,237,.35);
 }
-.bnav-plus svg{width:26px;height:26px;stroke-width:2.5}
+.bnav-plus svg{width:25px;height:25px;stroke-width:2.5}
 .bnav-plus:hover{background:var(--accent-hover);color:var(--accent-ink);transform:translateY(-2px)}
 .bnav-badge-dot{
-  position:absolute;top:2px;inset-inline-end:24%;
+  position:absolute;top:8px;inset-inline-end:10px;
   width:8px;height:8px;border-radius:50%;background:var(--accent);
 }
 
-.drawer-backdrop{position:fixed;inset:0;background:rgba(18,14,31,.62);backdrop-filter:blur(3px);z-index:60;display:flex;justify-content:flex-start;opacity:0;pointer-events:none;transition:opacity .24s ease}
-.drawer-backdrop.open{opacity:1;pointer-events:auto}
-.drawer-panel{width:100%;max-width:320px;height:100%;background:var(--surface);border-left:1px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;box-shadow:12px 0 40px rgba(76,29,149,.28);transform:translateX(-100%);transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .25s ease}
-.drawer-backdrop.open .drawer-panel{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.drawer-brand{display:flex;align-items:center;gap:10px}
-.drawer-brand-title{font-size:.95rem;font-weight:700}
-.drawer-user-box{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
-.drawer-user-lbl{font-size:.75rem;color:var(--muted);display:block;margin-bottom:2px}
-.drawer-user-email{font-size:.82rem;font-weight:600;color:var(--text);word-break:break-all}
-.drawer-actions{display:flex;flex-direction:column;gap:10px}
-.drawer-btn{width:100%;justify-content:flex-start;padding:11px 14px;border-radius:11px;font-size:.9rem}
-.drawer-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
+main{max-width:1120px;margin:0 auto;padding:14px 16px 98px}
+.view-panel{animation:fadeUp .2s ease}
+.view-card-shell{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(76,29,149,.08)}
+.view-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+.view-head h2{font-size:1.12rem;font-weight:800;color:var(--text)}
+.view-actions{display:flex;gap:8px;flex-wrap:wrap}
 
-main{max-width:1120px;margin:0 auto;padding:14px 16px 96px}
+.account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.account-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.account-lbl{font-size:.78rem;color:var(--muted);font-weight:600}
+.account-val{font-size:.92rem;font-weight:700;color:var(--text);word-break:break-all}
 
 .status-tabs-bar{
   display:flex;align-items:center;gap:8px;overflow-x:auto;
@@ -349,7 +348,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 96px}
   .top-logo-wrap{width:35px;height:35px}
   .icon-circle-btn{width:35px;height:35px;font-size:.98rem}
   .top-search-input{height:35px;font-size:.82rem}
-  .bnav-lbl{font-size:.68rem}
+  .bnav-btn.active{padding:0 12px}
+  .bnav-lbl{font-size:.76rem;max-width:78px}
 }
 @media print{body *{visibility:hidden}.bottom-nav{display:none!important}#pdf-paper,#pdf-paper *{visibility:visible;color:#000000!important}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0;background:#ffffff!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -395,57 +395,97 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 96px}
     </div>
   </header>
 
-  <aside id="side-drawer" class="drawer-backdrop hidden" aria-hidden="true">
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <div class="drawer-brand">
-          <div class="top-logo-wrap" style="width:34px;height:34px"><span class="js-logo" data-size="16px"></span></div>
-          <span class="drawer-brand-title" id="drawer-title">بژاردەکانی سیستەم</span>
-        </div>
-        <button type="button" id="btn-close-drawer" class="btn btn-secondary btn-sm">✕</button>
-      </div>
-      <div class="drawer-user-box">
-        <span class="drawer-user-lbl" id="drawer-account-lbl">هەژماری چالاک</span>
-        <div class="drawer-user-email" id="user-email-display" dir="ltr"></div>
-      </div>
-      <div class="drawer-actions">
-        <button type="button" id="btn-open-password" class="btn btn-secondary drawer-btn">🔑 گۆڕینی وشەی نهێنی</button>
-        <button type="button" class="btn btn-lang drawer-btn js-lang">🌐 عربي</button>
-        <button type="button" class="btn btn-theme drawer-btn js-theme">🌙 دۆخی شەو</button>
-        <button type="button" id="btn-open-trash" class="btn btn-secondary drawer-btn">🗑️ سەبەتەی سڕدراوەکان (0)</button>
-      </div>
-      <div class="drawer-footer">
-        <button type="button" id="btn-logout" class="btn btn-danger drawer-btn">🚪 دەرچوون</button>
-      </div>
-    </div>
-  </aside>
-
   <main>
     <div id="app-alert" class="alert hidden"></div>
-    <div id="status-tabs-bar" class="status-tabs-bar" role="tablist"></div>
-    <div id="logs-container" class="logs-grid"></div>
+
+    <!-- View 1: Jobs -->
+    <section id="view-home" class="view-panel">
+      <div id="status-tabs-bar" class="status-tabs-bar" role="tablist"></div>
+      <div id="logs-container" class="logs-grid"></div>
+    </section>
+
+    <!-- View 2: Report -->
+    <section id="view-report" class="view-panel hidden">
+      <div class="view-card-shell">
+        <div class="view-head">
+          <h2 id="report-view-title">ڕاپۆرت و ئاماری گشتگیر</h2>
+          <div class="view-actions">
+            <button type="button" id="btn-report-csv" class="btn btn-share btn-sm">📥 CSV / Excel</button>
+            <button type="button" id="btn-report-to-pdf" class="btn btn-primary btn-sm">📄 دروستکردنی PDF بۆ ڕاپۆرت</button>
+          </div>
+        </div>
+        <div id="report-view-body"></div>
+      </div>
+    </section>
+
+    <!-- View 3: Settings -->
+    <section id="view-settings" class="view-panel hidden">
+      <div class="view-card-shell">
+        <div class="view-head">
+          <h2 id="settings-view-title">ڕێکخستنە گشتییەکان</h2>
+          <div class="view-actions">
+            <button type="button" id="btn-reset-settings" class="btn btn-secondary btn-sm">↩️ گەڕاندنەوەی بنەڕەت</button>
+            <button type="button" id="btn-save-settings" class="btn btn-primary btn-sm">💾 پاشەکەوتکردن</button>
+          </div>
+        </div>
+        <div class="settings-tabs">
+          <button type="button" class="tab-btn active" data-tab="fields" id="tab-btn-fields">١. ناوی خانەکان</button>
+          <button type="button" class="tab-btn" data-tab="lists" id="tab-btn-lists">٢. سیستەم و دۆخەکان</button>
+          <button type="button" class="tab-btn" data-tab="contract" id="tab-btn-contract">٣. دەستکاری گرێبەست</button>
+        </div>
+        <div id="tab-panel-fields"></div>
+        <div id="tab-panel-lists" class="hidden"></div>
+        <div id="tab-panel-contract" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- View 4: Account -->
+    <section id="view-account" class="view-panel hidden">
+      <div class="view-card-shell">
+        <div class="view-head">
+          <h2 id="account-view-title">بژاردەکانی هەژمار و سیستەم</h2>
+          <button type="button" id="btn-logout" class="btn btn-danger btn-sm">🚪 دەرچوون</button>
+        </div>
+        <div class="account-grid">
+          <div class="account-box">
+            <span class="account-lbl" id="account-lbl">هەژماری چالاک</span>
+            <div class="account-val" id="user-email-display" dir="ltr"></div>
+            <button type="button" id="btn-open-password" class="btn btn-secondary btn-sm">🔑 گۆڕینی وشەی نهێنی</button>
+          </div>
+          <div class="account-box">
+            <span class="account-lbl" id="account-pref-lbl">ڕووکار و زمان</span>
+            <button type="button" class="btn btn-lang btn-sm js-lang">🌐 عربي</button>
+            <button type="button" class="btn btn-theme btn-sm js-theme">🌙 دۆخی شەو</button>
+          </div>
+          <div class="account-box">
+            <span class="account-lbl" id="account-trash-lbl">سڕدراوەکان</span>
+            <button type="button" id="btn-open-trash" class="btn btn-secondary btn-sm">🗑️ سەبەتەی سڕدراوەکان (0)</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <nav class="bottom-nav" aria-label="Bottom Navigation">
     <div class="bottom-nav-inner">
-      <button type="button" id="bnav-home" class="bnav-btn active">
+      <button type="button" id="bnav-home" class="bnav-btn active" data-view="home">
         <i data-lucide="clipboard-list" aria-hidden="true"></i>
         <span class="bnav-lbl" id="bnav-lbl-home">کارەکان</span>
       </button>
-      <button type="button" id="bnav-report" class="bnav-btn">
+      <button type="button" id="bnav-report" class="bnav-btn" data-view="report">
         <i data-lucide="bar-chart-2" aria-hidden="true"></i>
         <span class="bnav-lbl" id="bnav-lbl-report">ڕاپۆرت</span>
       </button>
       <button type="button" id="bnav-add" class="bnav-btn bnav-plus" aria-label="Add">
         <i data-lucide="plus" aria-hidden="true"></i>
       </button>
-      <button type="button" id="bnav-settings" class="bnav-btn">
+      <button type="button" id="bnav-settings" class="bnav-btn" data-view="settings">
         <i data-lucide="settings" aria-hidden="true"></i>
         <span class="bnav-lbl" id="bnav-lbl-settings">ڕێکخستن</span>
       </button>
-      <button type="button" id="bnav-more" class="bnav-btn">
+      <button type="button" id="bnav-account" class="bnav-btn" data-view="account">
         <i data-lucide="user" aria-hidden="true"></i>
-        <span class="bnav-lbl" id="bnav-lbl-more">هەژمار</span>
+        <span class="bnav-lbl" id="bnav-lbl-account">هەژمار</span>
         <span id="bnav-trash-dot" class="bnav-badge-dot hidden"></span>
       </button>
     </div>
@@ -477,43 +517,6 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 96px}
         <button type="submit" id="btn-save-password" class="btn btn-primary btn-sm">💾 گۆڕینی پاسۆرد</button>
       </div>
     </form>
-  </div>
-</div>
-
-<div id="report-modal" class="modal-backdrop hidden">
-  <div class="modal modal-lg">
-    <div class="modal-header">
-      <h3 id="report-modal-title">ڕاپۆرت و ئامار</h3>
-      <button type="button" id="btn-close-report" class="btn btn-secondary btn-sm">✕</button>
-    </div>
-    <div class="modal-body" id="report-modal-body"></div>
-    <div class="modal-footer">
-      <button type="button" id="btn-report-csv" class="btn btn-share btn-sm">📥 CSV / Excel</button>
-      <button type="button" id="btn-report-to-pdf" class="btn btn-primary btn-sm">📄 دروستکردنی PDF بۆ ڕاپۆرت</button>
-    </div>
-  </div>
-</div>
-
-<div id="settings-modal" class="modal-backdrop hidden">
-  <div class="modal modal-lg">
-    <div class="modal-header">
-      <h3 id="settings-modal-title">ڕێکخستنە گشتییەکان</h3>
-      <button type="button" id="btn-close-settings" class="btn btn-secondary btn-sm">✕</button>
-    </div>
-    <div class="modal-body" id="settings-modal-body">
-      <div class="settings-tabs">
-        <button type="button" class="tab-btn active" data-tab="fields" id="tab-btn-fields">١. ناوی خانەکان</button>
-        <button type="button" class="tab-btn" data-tab="lists" id="tab-btn-lists">٢. سیستەم و دۆخەکان</button>
-        <button type="button" class="tab-btn" data-tab="contract" id="tab-btn-contract">٣. دەستکاری گرێبەست</button>
-      </div>
-      <div id="tab-panel-fields"></div>
-      <div id="tab-panel-lists" class="hidden"></div>
-      <div id="tab-panel-contract" class="hidden"></div>
-    </div>
-    <div class="modal-footer">
-      <button type="button" id="btn-reset-settings" class="btn btn-secondary btn-sm">↩️ گەڕاندنەوەی بنەڕەت</button>
-      <button type="button" id="btn-save-settings" class="btn btn-primary btn-sm">💾 پاشەکەوتکردن</button>
-    </div>
   </div>
 </div>
 
@@ -801,7 +804,8 @@ function getLogPaymentSummary(l,targetLang=lang){
 
 const SHARED_CKB={
   curDollar:"دۆلار",curDinar:"دینار",curDual:"جووت دراو",tabAll:"هەموو",
-  bnavHome:"کارەکان",bnavReport:"ڕاپۆرت",bnavSettings:"ڕێکخستن",bnavMore:"هەژمار",
+  bnavHome:"کارەکان",bnavReport:"ڕاپۆرت",bnavSettings:"ڕێکخستن",bnavAccount:"هەژمار",
+  accountViewTitle:"بژاردەکانی هەژمار و سیستەم",accountPrefLbl:"ڕووکار و زمان",accountTrashLbl:"سڕدراوەکان",
   lblPaid:"دراوە",lblRem:"ماوە",nothingPaid:"هیچ نەدراوە",addPaidBtn:"✓ زیادکردن",paidPh:"بڕی دراو بنووسە...",
   contractSingle:t=>`عەقد و ڕاپۆرتی ئەنجامدانی کاری تەکنیکی - ${t}`,contractAll:"عەقد و لیستی گشتیی کارەکانی ئەندازیاری ئۆتۆمەیشن",
   contractSub:"سیستەمی تۆماری کار و عەقدی چاککردنەوە و ئەندازیاریی ئۆتۆمەیشن",
@@ -819,9 +823,9 @@ const SHARED_CKB={
 const I18N={
   ckb:{
     ...SHARED_CKB,
-    langBtn:"🌐 عربي",pdfLangBtn:"🌐 عەقدی عەرەبی",themeLight:"☀️ دۆخی مۆر و سپی",themeDark:"🌙 دۆخی شەو",
-    drawerTitle:"بژاردەکانی سیستەم",accountLbl:"هەژماری چالاک",docTitle:"تۆماری کاری ئەندازیاری ئۆتۆمەیشن | Automation Log",
-    settingsBtn:"⚙️ ڕێکخستنە گشتییەکان",settingsTitle:"ڕێکخستنە گشتییەکان",
+    langBtn:"🌐 عربي",pdfLangBtn:"🌐 عەقدی عەرەبی",themeLight:"☀️ دۆخی ڕۆژ",themeDark:"🌙 دۆخی شەو",
+    accountLbl:"هەژماری چالاک",docTitle:"تۆماری کاری ئەندازیاری ئۆتۆمەیشن | Automation Log",
+    settingsTitle:"ڕێکخستنە گشتییەکان",
     passBtn:"🔑 گۆڕینی وشەی نهێنی",passTitle:"گۆڕینی وشەی نهێنی",
     lblCurPass:"وشەی نهێنیی ئێستا",lblNewPass:"وشەی نهێنیی نوێ",lblConfirmPass:"دووبارەکردنەوەی وشەی نهێنیی نوێ",
     savePass:"💾 گۆڕینی پاسۆرد",savingPass:"دەگۆڕدرێت...",
@@ -858,7 +862,7 @@ const I18N={
     loginTitle:"تۆماری ئەندازیاری ئۆتۆمەیشن",loginSub:"چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان",
     loginEmail:"ئیمەیڵ",loginPass:"وشەی نهێنی",loginBtn:"چوونەژوورەوە",loginWait:"چاوەڕێ بە...",
     loginErr:"ئیمەیڵ یان وشەی نهێنی هەڵەیە، تکایە دڵنیابەرەوە و دووبارە هەوڵ بدە.",
-    appTitle:"تۆماری کاری ئۆتۆمەیشن",addAria:"تۆمارکردنی کاری نوێ",filterAria:"فلتەرکردن",
+    addAria:"تۆمارکردنی کاری نوێ",filterAria:"فلتەرکردن",
     trashBtn:n=>`🗑️ سەبەتەی سڕدراوەکان (${n})`,trashTitle:"سەبەتەی سڕدراوەکان (ماوەی ٣٠ ڕۆژ)",
     trashEmpty:"سەبەتەی سڕدراوەکان بەتاڵە.",trashDays:d=>`${d} ڕۆژ ماوە`,restoreBtn:"↩️ گەڕاندنەوە",permDelBtn:"❌ سڕینەوەی یەکجارەکی",
     restored:"پڕۆژەکە گەڕێندرایەوە بۆ لیستی سەرەکی.",movedTrash:"پڕۆژەکە برایە سەبەتەی سڕدراوەکان.",permDeleted:"پڕۆژەکە بە یەکجاری سڕایەوە.",
@@ -874,7 +878,7 @@ const I18N={
     repTrashAlert:n=>`ئاگاداری: ${n} تۆمار لە سەبەتەی سڕدراوەکانن و لەم ڕاپۆرتەدا حیساب نەکراون.`,
     repColTitle:"ناونیشان",repColSite:"شوێن",repColDate:"بەروار",repColStatus:"دۆخ",repColFee:"حەقدەست",repColPaid:"دراوە",repColRem:"ماوە",repColMat:"مەوادی کڕدراو",
     repCsvBtn:"📥 CSV / Excel",repCsvSaved:"فایلی CSV بە سەرکەوتوویی داگیرا.",
-    reportByStatus:"ئامار بەپێی دۆخ",reportBySystem:"ئامار بەپێی جۆری سیستەم",reportJobsList:"لیستی کارەکانی ئەم ڕاپۆرتە",
+    reportByStatus:"ئامار بەپێی دۆخ",reportBySystem:"ئامار بەپێی جۆری سیستەم",
     reportToPdf:"📄 دروستکردنی PDF بۆ ڕاپۆرت",reportNoItems:"هیچ کارێک بۆ ئەم فلتەرە نییە.",
     searchPh:"گەڕان بەدوای کارگە، ناونیشان، PLC...",allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
     allYears:"هەموو ساڵەکان",clearFilters:"پاککردنەوە",loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
@@ -910,11 +914,12 @@ const I18N={
   ar:{
     ...SHARED_CKB,
     curDollar:"دولار",curDinar:"دينار",curDual:"مزدوجة",tabAll:"الكل",
-    bnavHome:"الأعمال",bnavReport:"التقرير",bnavSettings:"الإعدادات",bnavMore:"الحساب",
+    bnavHome:"الأعمال",bnavReport:"التقرير",bnavSettings:"الإعدادات",bnavAccount:"الحساب",
+    accountViewTitle:"خيارات الحساب والنظام",accountPrefLbl:"المظهر واللغة",accountTrashLbl:"المحذوفات",
     lblPaid:"المدفوع",lblRem:"المتبقي",nothingPaid:"لم يُدفع شيء",addPaidBtn:"✓ إضافة",paidPh:"اكتب المبلغ المدفوع...",
-    langBtn:"🌐 کوردی",pdfLangBtn:"🌐 عقد كوردی",themeLight:"☀️ وضع البنفسجي والأبيض",themeDark:"🌙 وضع الليل",
-    drawerTitle:"خيارات النظام",accountLbl:"الحساب النشط",docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",
-    settingsBtn:"⚙️ الإعدادات العامة",settingsTitle:"الإعدادات العامة",
+    langBtn:"🌐 کوردی",pdfLangBtn:"🌐 عقد كوردی",themeLight:"☀️ وضع النهار",themeDark:"🌙 وضع الليل",
+    accountLbl:"الحساب النشط",docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",
+    settingsTitle:"الإعدادات العامة",
     passBtn:"🔑 تغيير كلمة المرور",passTitle:"تغيير كلمة المرور",
     lblCurPass:"كلمة المرور الحالية",lblNewPass:"كلمة المرور الجديدة",lblConfirmPass:"تأكيد كلمة المرور الجديدة",
     savePass:"💾 حفظ كلمة المرور",savingPass:"جاري التغيير...",
@@ -951,7 +956,7 @@ const I18N={
     loginTitle:"سجل مهندس الأتمتة",loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",
     loginEmail:"البريد الإلكتروني",loginPass:"كلمة المرور",loginBtn:"تسجيل الدخول",loginWait:"يرجى الانتظار...",
     loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
-    appTitle:"سجل أعمال الأتمتة",addAria:"تسجيل عمل جديد",filterAria:"تصفية",
+    addAria:"تسجيل عمل جديد",filterAria:"تصفية",
     trashBtn:n=>`🗑️ سلة المحذوفات (${n})`,trashTitle:"سلة المحذوفات (لمدة ٣٠ يوماً)",
     trashEmpty:"سلة المحذوفات فارغة.",trashDays:d=>`متبقي ${d} يوم`,restoreBtn:"↩️ استعادة",permDelBtn:"❌ حذف نهائي",
     restored:"تمت استعادة المشروع إلى القائمة الرئيسية.",movedTrash:"تم نقل المشروع إلى سلة المحذوفات.",permDeleted:"تم حذف المشروع نهائياً.",
@@ -967,7 +972,7 @@ const I18N={
     repTrashAlert:n=>`تنبيه: يوجد ${n} سجل في سلة المحذوفات ولم يُحتسب في هذا التقرير.`,
     repColTitle:"العنوان",repColSite:"الموقع",repColDate:"التاريخ",repColStatus:"الحالة",repColFee:"الأجور",repColPaid:"المدفوع",repColRem:"المتبقي",repColMat:"المواد المشتراة",
     repCsvBtn:"📥 CSV / Excel",repCsvSaved:"تم تحميل ملف CSV بنجاح.",
-    reportByStatus:"الإحصاء حسب الحالة",reportBySystem:"الإحصاء حسب نوع النظام",reportJobsList:"قائمة الأعمال في هذا التقرير",
+    reportByStatus:"الإحصاء حسب الحالة",reportBySystem:"الإحصاء حسب نوع النظام",
     reportToPdf:"📄 إنشاء PDF للتقرير",reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",
     searchPh:"بحث عن مصنع، عنوان، PLC...",allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
     allYears:"جميع السنوات",clearFilters:"مسح",loadErr:"تعذر جلب البيانات.",
@@ -1004,7 +1009,8 @@ const I18N={
 
 let lang=localStorage.getItem(KEYS.lang)==="ar"?"ar":"ckb";
 let theme=localStorage.getItem(KEYS.theme)==="dark"?"dark":"light";
-let pdfLang=lang,allLogs=[],unsub=null,pdfState=null,alertState=null,drawerTimer=null,activeViewLogId=null,purgedIds=new Set(),draftSys=[],draftSt=[];
+let currentView="home";
+let pdfLang=lang,allLogs=[],unsub=null,pdfState=null,alertState=null,activeViewLogId=null,purgedIds=new Set(),draftSys=[],draftSt=[];
 let formPaidHistory=[];
 let reportTab="overview";
 let reportFilters={year:"",status:"",system:"",site:"",payFilter:"",from:"",to:""};
@@ -1014,12 +1020,23 @@ const fieldLabel=k=>loadCustomLabels()[k]||t()[k];
 const activeLogs=()=>allLogs.filter(l=>!l.deletedAt);
 const trashLogs=()=>allLogs.filter(l=>Boolean(l.deletedAt));
 
-function setActiveNav(key){
-  ["home","report","settings","more"].forEach(k=>{
-    const el=$("bnav-"+k);
-    if(el)el.classList.toggle("active",k===key);
+function switchView(viewName){
+  currentView=viewName;
+  ["home","report","settings","account"].forEach(v=>{
+    const panel=$("view-"+v);
+    if(panel)panel.classList.toggle("hidden",v!==viewName);
+    const btn=$("bnav-"+v);
+    if(btn)btn.classList.toggle("active",v===viewName);
   });
+  if(viewName==="report")renderReportView();
+  if(viewName==="settings"){draftSys=[...getSystems()];draftSt=[...getStatuses()];renderSettingsTabs();}
+  if(viewName==="account")updateTrashCount();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
+
+document.querySelectorAll(".bottom-nav .bnav-btn[data-view]").forEach(btn=>{
+  btn.onclick=()=>switchView(btn.dataset.view);
+});
 
 function syncSearchAndFilterUI(){
   const hasQ=Boolean($("search-input").value.trim());
@@ -1032,24 +1049,7 @@ function syncSearchAndFilterUI(){
 $("btn-toggle-filter").onclick=()=>{$("filter-popover").classList.toggle("hidden");syncSearchAndFilterUI();};
 $("btn-clear-search").onclick=()=>{$("search-input").value="";syncSearchAndFilterUI();renderLogs();};
 
-function openDrawer(){
-  if(drawerTimer){clearTimeout(drawerTimer);drawerTimer=null;}
-  const el=$("side-drawer");el.classList.remove("hidden");el.setAttribute("aria-hidden","false");
-  setActiveNav("more");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("open")));
-}
-function closeDrawer(){
-  const el=$("side-drawer");if(el.classList.contains("hidden"))return;
-  el.classList.remove("open");el.setAttribute("aria-hidden","true");
-  setActiveNav("home");
-  drawerTimer=setTimeout(()=>{if(!el.classList.contains("open"))el.classList.add("hidden");drawerTimer=null;},280);
-}
-$("bnav-more").onclick=openDrawer;$("btn-close-drawer").onclick=closeDrawer;
-$("side-drawer").addEventListener("click",e=>{if(e.target===$("side-drawer"))closeDrawer();});
-$("bnav-home").onclick=()=>{closeDrawer();setActiveNav("home");window.scrollTo({top:0,behavior:"smooth"});};
-
 function openPasswordModal(){
-  closeDrawer();
   $("password-form").reset();
   const fb=$("password-feedback");fb.textContent="";fb.className="alert hidden";
   $("password-modal").classList.remove("hidden");
@@ -1288,8 +1288,8 @@ function updateTrashCount(){
 function refreshLiveViews(){
   applyFormFieldLabels();populateSelects();renderStatsAndLogs();
   if(!$("log-modal").classList.contains("hidden"))syncPaymentCalculator();
-  if(!$("report-modal").classList.contains("hidden"))renderReportModal();
-  if(!$("settings-modal").classList.contains("hidden"))renderSettingsTabs();
+  if(currentView==="report")renderReportView();
+  if(currentView==="settings")renderSettingsTabs();
   if(!$("trash-modal").classList.contains("hidden"))renderTrashModal();
   if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
     const cur=activeLogs().find(x=>x.id===activeViewLogId);if(cur)openViewModal(cur);
@@ -1358,9 +1358,9 @@ function getFilteredReportLogs(){
   });
 }
 
-function renderReportModal(){
+function renderReportView(){
   const d=t();
-  setText("report-modal-title",d.reportTitle);
+  setText("report-view-title",d.reportTitle);
   setText("btn-report-to-pdf",d.reportToPdf);
   setText("btn-report-csv",d.repCsvBtn);
 
@@ -1468,7 +1468,7 @@ function renderReportModal(){
     `;
   }
 
-  $("report-modal-body").innerHTML=`
+  $("report-view-body").innerHTML=`
     <div class="report-filters-grid">
       <select id="rep-year">
         <option value="">${esc(d.allYears)}</option>
@@ -1538,30 +1538,17 @@ function renderReportModal(){
     ${tabBodyHtml}
   `;
 
-  const bindF=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{reportFilters[key]=el.value;renderReportModal();};};
+  const bindF=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{reportFilters[key]=el.value;renderReportView();};};
   bindF("rep-year","year");bindF("rep-status","status");bindF("rep-system","system");
   bindF("rep-site","site");bindF("rep-from","from");bindF("rep-to","to");bindF("rep-pay-filter","payFilter");
 
-  $("btn-rep-clear").onclick=()=>{reportFilters={year:"",status:"",system:"",site:"",payFilter:"",from:"",to:""};renderReportModal();};
-  $("report-modal-body").querySelectorAll("[data-rtab]").forEach(b=>b.onclick=()=>{reportTab=b.dataset.rtab;renderReportModal();});
-  $("report-modal-body").querySelectorAll("[data-open-id]").forEach(el=>el.onclick=()=>{
+  $("btn-rep-clear").onclick=()=>{reportFilters={year:"",status:"",system:"",site:"",payFilter:"",from:"",to:""};renderReportView();};
+  $("report-view-body").querySelectorAll("[data-rtab]").forEach(b=>b.onclick=()=>{reportTab=b.dataset.rtab;renderReportView();});
+  $("report-view-body").querySelectorAll("[data-open-id]").forEach(el=>el.onclick=()=>{
     const found=activeLogs().find(x=>x.id===el.dataset.openId);
-    if(found){closeReportModal();openViewModal(found);}
+    if(found)openViewModal(found);
   });
 }
-
-function openReportModal(){
-  closeDrawer();
-  setActiveNav("report");
-  if(!reportFilters.year&&$("filter-year").value)reportFilters.year=$("filter-year").value;
-  if(!reportFilters.status&&$("filter-status").value)reportFilters.status=$("filter-status").value;
-  renderReportModal();
-  $("report-modal").classList.remove("hidden");
-}
-const closeReportModal=()=>{$("report-modal").classList.add("hidden");setActiveNav("home");};
-$("bnav-report").onclick=openReportModal;
-$("btn-close-report").onclick=closeReportModal;
-$("report-modal").addEventListener("click",e=>{if(e.target===$("report-modal"))closeReportModal();});
 
 $("btn-report-csv").onclick=()=>{
   const list=getFilteredReportLogs();
@@ -1584,13 +1571,12 @@ $("btn-report-csv").onclick=()=>{
 $("btn-report-to-pdf").onclick=()=>{
   const list=getFilteredReportLogs();
   if(!list.length)return showAlert(t().noPdfData,"error");
-  closeReportModal();
   openPdf(list,"all");
 };
 
 function renderSettingsTabs(){
   const d=t(),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{};
-  setText("settings-modal-title",d.settingsTitle);
+  setText("settings-view-title",d.settingsTitle);
   setText("tab-btn-fields",d.tabFields);setText("tab-btn-lists",d.tabLists);setText("tab-btn-contract",d.tabContract);
   setText("btn-reset-settings",d.resetSettings);setText("btn-save-settings",d.saveSettings);
 
@@ -1668,12 +1654,8 @@ function renderSettingsTabs(){
   };
 }
 
-function openSettingsModal(){closeDrawer();setActiveNav("settings");draftSys=[...getSystems()];draftSt=[...getStatuses()];renderSettingsTabs();$("settings-modal").classList.remove("hidden");}
-const closeSettingsModal=()=>{$("settings-modal").classList.add("hidden");setActiveNav("home");};
-$("bnav-settings").onclick=openSettingsModal;$("btn-close-settings").onclick=closeSettingsModal;
-$("settings-modal").addEventListener("click",e=>{if(e.target===$("settings-modal"))closeSettingsModal();});
-$("settings-modal").querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=()=>{
-  $("settings-modal").querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+$("view-settings").querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=()=>{
+  $("view-settings").querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
   ["fields","lists","contract"].forEach(p=>$("tab-panel-"+p).classList.toggle("hidden",p!==btn.dataset.tab));
 });
 
@@ -1707,7 +1689,7 @@ $("btn-save-settings").onclick=()=>{
     signSecondSub:$("c-sign2-sub")?.value.trim()||"",
     footer:$("c-footer")?.value.trim()||""
   }));
-  refreshLiveViews();closeSettingsModal();showAlert(t().settingsSaved);
+  refreshLiveViews();showAlert(t().settingsSaved);
 };
 
 $("btn-reset-settings").onclick=()=>{
@@ -1721,7 +1703,9 @@ function applyLang(){
   const d=t();
   document.querySelectorAll(".js-lang").forEach(b=>b.textContent=d.langBtn);
   setText("bnav-lbl-home",d.bnavHome);setText("bnav-lbl-report",d.bnavReport);
-  setText("bnav-lbl-settings",d.bnavSettings);setText("bnav-lbl-more",d.bnavMore);
+  setText("bnav-lbl-settings",d.bnavSettings);setText("bnav-lbl-account",d.bnavAccount);
+  setText("account-view-title",d.accountViewTitle);setText("account-lbl",d.accountLbl);
+  setText("account-pref-lbl",d.accountPrefLbl);setText("account-trash-lbl",d.accountTrashLbl);
   setText("btn-open-password",d.passBtn);
   setText("password-modal-title",d.passTitle);setText("lbl-cur-pass",d.lblCurPass);
   setText("lbl-new-pass",d.lblNewPass);setText("lbl-confirm-pass",d.lblConfirmPass);
@@ -1730,7 +1714,6 @@ function applyLang(){
   setText("lbl-login-email",d.loginEmail);setText("lbl-login-pass",d.loginPass);setText("login-btn",d.loginBtn);
   $("btn-toggle-filter").setAttribute("aria-label",d.filterAria);$("btn-toggle-filter").title=d.filterAria;
   $("bnav-add").setAttribute("aria-label",d.addAria);$("bnav-add").title=d.addAria;
-  setText("drawer-title",d.drawerTitle);setText("drawer-account-lbl",d.accountLbl);
   setText("trash-modal-title",d.trashTitle);updateTrashCount();setText("btn-logout",d.logout);
   setText("lbl-dual-usd",d.curDollar);setText("lbl-dual-iqd",d.curDinar);
   setText("lbl-paid-title",d.lblPaid);setText("lbl-rem-title",d.lblRem);
@@ -1755,7 +1738,7 @@ $("login-form").addEventListener("submit",async e=>{
   catch{setText("login-error",t().loginErr);$("login-error").classList.remove("hidden");}
   finally{setBtn(btn,t().loginBtn,false);}
 });
-$("btn-logout").onclick=async()=>{closeDrawer();await signOut(auth);};
+$("btn-logout").onclick=async()=>{await signOut(auth);};
 
 function renderSkeletons(){
   $("logs-container").innerHTML=[0,1,2].map(i=>`<div class="skeleton-card" style="animation-delay:${i*80}ms" aria-hidden="true"><div class="skel-head">${logoHtml("22px","skel-logo")}<div class="skel-line skel-title"></div></div><div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div></div></div>`).join("");
@@ -1798,13 +1781,13 @@ function renderStatsAndLogs(){
 onAuthStateChanged(auth,user=>{
   if(user){
     $("login-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");
-    setText("user-email-display",user.email);setActiveNav("home");renderSkeletons();
+    setText("user-email-display",user.email);switchView(currentView);renderSkeletons();
     if(window.lucide)lucide.createIcons();
     unsub=onSnapshot(query(logsRef,orderBy("createdAt","desc")),snap=>{
       allLogs=snap.docs.map(d=>({id:d.id,...d.data()}));
       purgeExpiredTrash(trashLogs());populateSelects();renderStatsAndLogs();
       if(!$("trash-modal").classList.contains("hidden"))renderTrashModal();
-      if(!$("report-modal").classList.contains("hidden"))renderReportModal();
+      if(currentView==="report")renderReportView();
       if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
         const upd=activeLogs().find(x=>x.id===activeViewLogId);if(upd)openViewModal(upd);else closeViewModal();
       }
@@ -1814,7 +1797,8 @@ onAuthStateChanged(auth,user=>{
       $("logs-container").innerHTML=`<div class="empty-state">${esc(t().loadErr)}</div>`;
     });
   }else{
-    closeDrawer();closePasswordModal();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();
+    closePasswordModal();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();
+    currentView="home";
     $("app-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");
   }
 });
@@ -1896,7 +1880,7 @@ function renderTrashModal(){
     return `<div class="trash-card" data-id="${esc(l.id)}"><div class="trash-top"><strong class="auto-dir">${esc(l.title)}</strong><span class="trash-days">${esc(d.trashDays(rem))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="trash-actions"><button type="button" class="btn btn-primary btn-sm trash-restore">${esc(d.restoreBtn)}</button><button type="button" class="btn btn-danger btn-sm trash-perm-del">${esc(d.permDelBtn)}</button></div></div>`;
   }).join("");
 }
-$("btn-open-trash").onclick=()=>{closeDrawer();renderTrashModal();$("trash-modal").classList.remove("hidden");};
+$("btn-open-trash").onclick=()=>{renderTrashModal();$("trash-modal").classList.remove("hidden");};
 $("btn-close-trash").onclick=()=>$("trash-modal").classList.add("hidden");
 $("trash-modal").addEventListener("click",e=>{if(e.target===$("trash-modal"))$("trash-modal").classList.add("hidden");});
 $("trash-modal-body").addEventListener("click",async e=>{
