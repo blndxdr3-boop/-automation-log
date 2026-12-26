@@ -229,20 +229,34 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 .check-row input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
 .check-row span{font-size:.86rem;font-weight:600;color:var(--text)}
 
-.report-filters{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px;align-items:center}
-.report-filters select{padding:8px 12px;font-size:.86rem;border-radius:9px}
-.report-currency-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.report-cur-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-.report-cur-lbl{font-size:.78rem;color:var(--muted);margin-bottom:4px;font-weight:600}
-.report-cur-val{font-size:1.25rem;font-weight:800;color:var(--accent)}
-.report-breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.report-box{background:var(--section-bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-.report-box h4{font-size:.86rem;color:var(--accent);margin-bottom:8px}
-.report-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:.84rem}
+/* Standard Tiered Report Styles */
+.report-filters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.report-filters-grid2{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:12px;align-items:center}
+.report-filters-grid select,.report-filters-grid input,.report-filters-grid2 select,.report-filters-grid2 input{padding:8px 10px;font-size:.84rem;border-radius:9px}
+.report-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.report-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.report-kpi-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.report-kpi-lbl{font-size:.75rem;color:var(--muted);font-weight:600;margin-bottom:4px}
+.report-kpi-num{font-size:1.18rem;font-weight:800;color:var(--text)}
+.report-kpi-sub{font-size:.78rem;font-weight:700;margin-top:3px;display:flex;flex-direction:column;gap:1px}
+.report-kpi-usd{color:var(--accent)}
+.report-kpi-iqd{color:var(--cyan)}
+.report-kpi-green{color:var(--done-fg)}
+.report-kpi-red{color:var(--iss-fg)}
+.report-compare-bar{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--accent);border-radius:9px;padding:8px 12px;font-size:.82rem;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.report-breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.report-box{background:var(--section-bg);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:10px}
+.report-box h4{font-size:.85rem;color:var(--accent);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.report-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.82rem}
 .report-row:last-child{border-bottom:none}
-.report-mini-list{max-height:200px;overflow-y:auto;background:var(--section-bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
-.report-job-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.84rem}
-.report-job-item:last-child{border-bottom:none}
+.report-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.report-table{width:100%;border-collapse:collapse;font-size:.79rem;min-width:760px}
+.report-table th,.report-table td{padding:8px 9px;border-bottom:1px solid var(--border);text-align:start;vertical-align:top}
+.report-table th{background:var(--surface);color:var(--accent);font-weight:700;position:sticky;top:0;white-space:nowrap}
+.report-table tr.clickable-row{cursor:pointer}
+.report-table tr.clickable-row:hover td{background:var(--section-bg)}
+.report-mat-cell{max-width:190px;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+.report-trash-note{font-size:.79rem;color:var(--muted);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:9px;padding:8px 12px;margin-top:8px}
 
 .empty-state{grid-column:1/-1;text-align:center;padding:44px 20px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted);animation:fadeUp .24s ease}
 
@@ -256,7 +270,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 .skel-pill{height:22px;width:78px;border-radius:7px}
 
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto;animation:backdropIn .2s ease}
-.modal{width:100%;max-width:700px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:modalPop .24s cubic-bezier(.22,1,.36,1)}.modal-lg{max-width:880px}.modal-sm{max-width:440px}
+.modal{width:100%;max-width:700px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:modalPop .24s cubic-bezier(.22,1,.36,1)}.modal-lg{max-width:980px}.modal-sm{max-width:440px}
 .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .modal-body{padding:18px 20px;overflow-y:auto}
 .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
@@ -290,9 +304,9 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
 .pdf-sign-sub{font-size:.78rem;font-weight:500;color:#334155;margin-top:4px;white-space:pre-wrap}
 .pdf-footer{margin-top:16px;padding-top:10px;border-top:1.5px solid #334155;text-align:center;font-size:.78rem;font-weight:600;color:#1e293b}
 
-@media(max-width:960px){.filter-popover{grid-template-columns:1fr 1fr auto}}
+@media(max-width:960px){.filter-popover,.report-kpi-grid,.report-filters-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:768px){
-  .form-grid-2,.pdf-grid,.pdf-sign-grid,.filter-popover,.currency-mode-box,.dual-amounts-wrap,.pay-status-grid,.report-filters,.report-currency-grid,.report-breakdown-grid{grid-template-columns:1fr}
+  .form-grid-2,.pdf-grid,.pdf-sign-grid,.filter-popover,.currency-mode-box,.dual-amounts-wrap,.pay-status-grid,.report-filters-grid,.report-filters-grid2,.report-kpi-grid,.report-breakdown-grid{grid-template-columns:1fr}
   #pdf-paper{padding:16px}
   .top-logo-wrap{width:35px;height:35px}
   .icon-circle-btn{width:35px;height:35px;font-size:.98rem}
@@ -414,6 +428,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 60px}
     </div>
     <div class="modal-body" id="report-modal-body"></div>
     <div class="modal-footer">
+      <button type="button" id="btn-report-csv" class="btn btn-share btn-sm">📥 CSV / Excel</button>
       <button type="button" id="btn-report-to-pdf" class="btn btn-primary btn-sm">📄 دروستکردنی PDF بۆ ڕاپۆرت</button>
     </div>
   </div>
@@ -721,7 +736,7 @@ function getLogPaymentSummary(l,targetLang=lang){
   const paidText=hasPaid?formatMoneyPairText(paidSums,mode,targetLang):d.nothingPaid;
   const remText=formatMoneyPairText(remSums,mode,targetLang);
   const fullText=legacyText?legacyText:`${d.lblPaid}: ${paidText} | ${d.lblRem}: ${remText}`;
-  return{hasPaid,hasRem,paidText,remText,fullText,legacyText};
+  return{hasPaid,hasRem,paidSums,remSums,paidText,remText,fullText,legacyText};
 }
 
 const SHARED_CKB={
@@ -787,7 +802,17 @@ const I18N={
     trashEmpty:"سەبەتەی سڕدراوەکان بەتاڵە.",trashDays:d=>`${d} ڕۆژ ماوە`,restoreBtn:"↩️ گەڕاندنەوە",permDelBtn:"❌ سڕینەوەی یەکجارەکی",
     restored:"پڕۆژەکە گەڕێندرایەوە بۆ لیستی سەرەکی.",movedTrash:"پڕۆژەکە برایە سەبەتەی سڕدراوەکان.",permDeleted:"پڕۆژەکە بە یەکجاری سڕایەوە.",
     logout:"🚪 دەرچوون",
-    reportTitle:"ڕاپۆرت و ئامار",reportTotalJobs:"کۆی کارەکان",reportTotalUsd:"کۆی گشتی بە دۆلار ($)",reportTotalIqd:"کۆی گشتی بە دینار (IQD)",
+    reportTitle:"ڕاپۆرت و ئاماری گشتگیر",
+    repTabOverview:"گشتی",repTabFinance:"دارایی و قەرز",repTabTech:"تەکنیکی و مەواد",repTabList:"لیستی کارەکان",
+    repFrom:"لە بەرواری",repTo:"تا بەرواری",repAllSites:"هەموو شوێن/کارگەکان",repPayAll:"هەموو دۆخی دارایی",
+    repPayPaidFull:"تەواو دراوە",repPayPartial:"بەشێک دراوە",repPayNone:"هیچ نەدراوە",repPayHasRem:"ماوەی هەیە",
+    reportTotalJobs:"کۆی کارەکان",reportTotalFee:"کۆی حەقدەست",reportTotalPaid:"کۆی دراوە",reportTotalRem:"کۆی ماوە",
+    repCollectionRate:"ڕێژەی وەرگرتن",repComparePrev:"بەراورد بە ساڵی پێشوو",repDebtorsTitle:"کارەکانی خاوەن ماوە / قەرز (بە جیا)",
+    repTopSitesTitle:"زۆرترین شوێن / کارگە (بەپێی ژمارەی کار)",repBrandStatsTitle:"براند و مۆدێلی زۆرترین بەکارهاتوو",
+    repMatSummary:"کورتەی مەوادی کڕدراو و کێشەکان",repWithMat:"کارەکانی خاوەن مەواد",repWithIssue:"کێشە / چاوەڕێی پارچە",
+    repTrashAlert:n=>`ئاگاداری: ${n} تۆمار لە سەبەتەی سڕدراوەکانن و لەم ڕاپۆرتەدا حیساب نەکراون.`,
+    repColTitle:"ناونیشان",repColSite:"شوێن",repColDate:"بەروار",repColStatus:"دۆخ",repColFee:"حەقدەست",repColPaid:"دراوە",repColRem:"ماوە",repColMat:"مەوادی کڕدراو",
+    repCsvBtn:"📥 CSV / Excel",repCsvSaved:"فایلی CSV بە سەرکەوتوویی داگیرا.",
     reportByStatus:"ئامار بەپێی دۆخ",reportBySystem:"ئامار بەپێی جۆری سیستەم",reportJobsList:"لیستی کارەکانی ئەم ڕاپۆرتە",
     reportToPdf:"📄 دروستکردنی PDF بۆ ڕاپۆرت",reportNoItems:"هیچ کارێک بۆ ئەم فلتەرە نییە.",
     searchPh:"گەڕان بەدوای کارگە، ناونیشان، PLC...",allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
@@ -869,7 +894,17 @@ const I18N={
     trashEmpty:"سلة المحذوفات فارغة.",trashDays:d=>`متبقي ${d} يوم`,restoreBtn:"↩️ استعادة",permDelBtn:"❌ حذف نهائي",
     restored:"تمت استعادة المشروع إلى القائمة الرئيسية.",movedTrash:"تم نقل المشروع إلى سلة المحذوفات.",permDeleted:"تم حذف المشروع نهائياً.",
     logout:"🚪 تسجيل الخروج",
-    reportTitle:"التقرير والإحصاءات",reportTotalJobs:"إجمالي الأعمال",reportTotalUsd:"الإجمالي بالدولار ($)",reportTotalIqd:"الإجمالي بالدينار (IQD)",
+    reportTitle:"التقرير والإحصاءات الشاملة",
+    repTabOverview:"عام",repTabFinance:"المالية والمتبقي",repTabTech:"الفنية والمواد",repTabList:"قائمة الأعمال",
+    repFrom:"من تاريخ",repTo:"إلى تاريخ",repAllSites:"جميع المواقع/المصانع",repPayAll:"جميع حالات الدفع",
+    repPayPaidFull:"مدفوع بالكامل",repPayPartial:"مدفوع جزئياً",repPayNone:"لم يُدفع شيء",repPayHasRem:"عليه متبقي",
+    reportTotalJobs:"إجمالي الأعمال",reportTotalFee:"إجمالي الأجور",reportTotalPaid:"إجمالي المدفوع",reportTotalRem:"إجمالي المتبقي",
+    repCollectionRate:"نسبة التحصيل",repComparePrev:"مقارنة بالعام السابق",repDebtorsTitle:"الأعمال ذات المتبقي (منفصل)",
+    repTopSitesTitle:"أكثر المواقع / المصانع (حسب العدد)",repBrandStatsTitle:"الماركات والموديلات الأكثر استخداماً",
+    repMatSummary:"ملخص المواد المشتراة والأعطال",repWithMat:"أعمال فيها مواد مشتراة",repWithIssue:"أعطال / بانتظار قطعة",
+    repTrashAlert:n=>`تنبيه: يوجد ${n} سجل في سلة المحذوفات ولم يُحتسب في هذا التقرير.`,
+    repColTitle:"العنوان",repColSite:"الموقع",repColDate:"التاريخ",repColStatus:"الحالة",repColFee:"الأجور",repColPaid:"المدفوع",repColRem:"المتبقي",repColMat:"المواد المشتراة",
+    repCsvBtn:"📥 CSV / Excel",repCsvSaved:"تم تحميل ملف CSV بنجاح.",
     reportByStatus:"الإحصاء حسب الحالة",reportBySystem:"الإحصاء حسب نوع النظام",reportJobsList:"قائمة الأعمال في هذا التقرير",
     reportToPdf:"📄 إنشاء PDF للتقرير",reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",
     searchPh:"بحث عن مصنع، عنوان، PLC...",allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
@@ -901,9 +936,7 @@ const I18N={
     pdfDownload:"⬇️ داگرتنی فایلی PDF",pdfDownloading:"دروست دەکرێت...",pdfShare:"📤 شێر / ناردن",pdfSharing:"ئامادە دەکرێت...",
     pdfShared:"فایلەکە ئامادە کرا بۆ ناردن.",
     pdfShareFallback:"فایلی PDF داگیرا و دەقی عەقدەکە کۆپی کرا؛ ئێستا دەتوانیت لە واتسئەپ یان تێلێگرام بیلکێنیت و بینێریت.",
-    pdfPrint:"🖨️ چاپکردن",pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە.",
-    sysMap:{"PLC":"PLC","HMI / SCADA":"HMI / SCADA","Inverter / VFD":"Inverter / VFD","تابڵۆی کارەبا":"لوحة تحكم كهربائية","هەستەوەر و وایەرینگ":"حساسات وتمديدات","ماتۆڕ و ستارتەر":"محركات وستارترات","چاککردنەوە و سێرڤس":"صيانة وخدمة"},
-    stMap:{"تەواوبوو":"مكتمل","لە کاردایە":"قيد التنفيذ","چاوەڕێی پارچە":"بانتظار قطعة","کێشەی پارە":"مشكلة مالية","کێشەی هەیە":"يوجد عطل"}
+    pdfPrint:"🖨️ چاپکردن",pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە."
   }
 };
 
@@ -911,6 +944,8 @@ let lang=localStorage.getItem(KEYS.lang)==="ar"?"ar":"ckb";
 let theme=localStorage.getItem(KEYS.theme)==="light"?"light":"dark";
 let pdfLang=lang,allLogs=[],unsub=null,pdfState=null,alertState=null,drawerTimer=null,activeViewLogId=null,purgedIds=new Set(),draftSys=[],draftSt=[];
 let formPaidHistory=[];
+let reportTab="overview";
+let reportFilters={year:"",status:"",system:"",site:"",payFilter:"",from:"",to:""};
 
 const t=(l=lang)=>I18N[l],trSys=(v,l=lang)=>t(l).sysMap[v]||v||"",trSt=(v,l=lang)=>t(l).stMap[v]||v||"";
 const fieldLabel=k=>loadCustomLabels()[k]||t()[k];
@@ -1003,6 +1038,12 @@ function getAvailableYears(){
   const set=new Set([new Date().getFullYear().toString()]);
   activeLogs().forEach(l=>{const y=(l.date||"").slice(0,4);if(/^\d{4}$/.test(y))set.add(y);});
   return [...set].sort((a,b)=>b.localeCompare(a));
+}
+
+function getAvailableSites(){
+  const set=new Set();
+  activeLogs().forEach(l=>{const s=(l.site||"").trim();if(s)set.add(s);});
+  return [...set].sort((a,b)=>a.localeCompare(b));
 }
 
 function populateSelects(){
@@ -1180,95 +1221,292 @@ function refreshLiveViews(){
   if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
 }
 
+function computeReportData(list){
+  const fee={USD:0,IQD:0},paid={USD:0,IQD:0},rem={USD:0,IQD:0};
+  let withMat=0,withIssue=0,paidFull=0,paidPartial=0,paidNone=0;
+  const siteMap=new Map(),brandMap=new Map(),debtors=[];
+
+  list.forEach(l=>{
+    const items=normalizeFeeItems(l);
+    items.forEach(it=>{fee[it.currency]=(fee[it.currency]||0)+it.amount;});
+    const pay=getLogPaymentSummary(l,lang);
+    paid.USD+=pay.paidSums.USD||0;
+    paid.IQD+=pay.paidSums.IQD||0;
+    rem.USD+=pay.remSums.USD||0;
+    rem.IQD+=pay.remSums.IQD||0;
+
+    if(pay.hasRem)debtors.push({log:l,pay});
+    if(!pay.hasPaid&&items.length)paidNone++;
+    else if(pay.hasRem)paidPartial++;
+    else if(items.length)paidFull++;
+
+    if((l.materials||"").trim())withMat++;
+    if(l.status==="کێشەی هەیە"||l.status==="چاوەڕێی پارچە"||l.status==="کێشەی پارە")withIssue++;
+
+    const site=(l.site||"").trim();
+    if(site){
+      const cur=siteMap.get(site)||{count:0,USD:0,IQD:0};
+      cur.count++;
+      items.forEach(it=>{cur[it.currency]=(cur[it.currency]||0)+it.amount;});
+      siteMap.set(site,cur);
+    }
+    const brand=(l.brand||"").trim();
+    if(brand)brandMap.set(brand,(brandMap.get(brand)||0)+1);
+  });
+
+  const rate=(cur)=>fee[cur]>0?Math.min(100,Math.round((paid[cur]/fee[cur])*100)):0;
+  const topSites=[...siteMap.entries()].sort((a,b)=>b[1].count-a[1].count).slice(0,6);
+  const topBrands=[...brandMap.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6);
+  return{fee,paid,rem,withMat,withIssue,paidFull,paidPartial,paidNone,rateUsd:rate("USD"),rateIqd:rate("IQD"),topSites,topBrands,debtors};
+}
+
+function getFilteredReportLogs(){
+  const f=reportFilters;
+  return activeLogs().filter(l=>{
+    const dStr=fmtDate(l.date||"");
+    if(f.year&&!dStr.startsWith(f.year+"-"))return false;
+    if(f.from&&dStr&&dStr<f.from)return false;
+    if(f.to&&dStr&&dStr>f.to)return false;
+    if(f.status&&l.status!==f.status)return false;
+    if(f.system&&l.system!==f.system)return false;
+    if(f.site&&(l.site||"").trim()!==f.site)return false;
+    if(f.payFilter){
+      const pay=getLogPaymentSummary(l,lang);
+      const hasFee=normalizeFeeItems(l).length>0;
+      if(f.payFilter==="paid_full"&&!(hasFee&&!pay.hasRem))return false;
+      if(f.payFilter==="partial"&&!(pay.hasPaid&&pay.hasRem))return false;
+      if(f.payFilter==="none"&&!(hasFee&&!pay.hasPaid))return false;
+      if(f.payFilter==="has_rem"&&!pay.hasRem)return false;
+    }
+    return true;
+  });
+}
+
 function renderReportModal(){
   const d=t();
   setText("report-modal-title",d.reportTitle);
   setText("btn-report-to-pdf",d.reportToPdf);
+  setText("btn-report-csv",d.repCsvBtn);
 
-  const curYr=$("rep-year")?$("rep-year").value:$("filter-year").value;
-  const curSt=$("rep-status")?$("rep-status").value:$("filter-status").value;
-  const years=getAvailableYears(),statuses=getStatuses();
+  const years=getAvailableYears(),statuses=getStatuses(),systems=getSystems(),sites=getAvailableSites();
+  const list=getFilteredReportLogs();
+  const m=computeReportData(list);
 
-  const list=activeLogs().filter(l=>{
-    if(curYr&&!(l.date||"").startsWith(curYr+"-"))return false;
-    if(curSt&&l.status!==curSt)return false;
-    return true;
-  });
+  // Simple comparison vs previous year if year filter is selected
+  let compareHtml="";
+  if(reportFilters.year){
+    const prevYr=String(Number(reportFilters.year)-1);
+    const prevList=activeLogs().filter(l=>fmtDate(l.date||"").startsWith(prevYr+"-"));
+    const prevM=computeReportData(prevList);
+    const diffJobs=list.length-prevList.length;
+    compareHtml=`<div class="report-compare-bar">
+      <span><strong>${esc(d.repComparePrev)} (${prevYr}):</strong> ${diffJobs>=0?"+":""}${diffJobs} ${esc(d.reportTotalJobs)}</span>
+      <span><span class="report-kpi-usd">${esc(fmtMoney(prevM.fee.USD,"USD"))}</span> | <span class="report-kpi-iqd">${esc(fmtMoney(prevM.fee.IQD,"IQD"))}</span></span>
+    </div>`;
+  }
 
-  const sums=sumFeeByCurrency(list);
-  const stCounts=statuses.map(s=>({label:trSt(s),count:list.filter(l=>l.status===s).length}));
-  const sysCounts=getSystems().map(s=>({label:trSys(s),count:list.filter(l=>l.system===s).length}));
+  const trashCount=trashLogs().length;
+  const trashAlertHtml=trashCount?`<div class="report-trash-note">${esc(d.repTrashAlert(trashCount))}</div>`:"";
+
+  let tabBodyHtml="";
+  if(reportTab==="overview"){
+    const stRows=statuses.map(s=>`<div class="report-row"><span class="auto-dir">${esc(trSt(s))}</span><strong>${list.filter(l=>l.status===s).length}</strong></div>`).join("");
+    const sysRows=systems.map(s=>`<div class="report-row"><span class="auto-dir">${esc(trSys(s))}</span><strong>${list.filter(l=>l.system===s).length}</strong></div>`).join("");
+    tabBodyHtml=`
+      ${compareHtml}
+      <div class="report-breakdown-grid">
+        <div class="report-box"><h4>${esc(d.reportByStatus)}</h4>${stRows}</div>
+        <div class="report-box"><h4>${esc(d.reportBySystem)}</h4>${sysRows}</div>
+      </div>
+      ${trashAlertHtml}
+    `;
+  }else if(reportTab==="finance"){
+    const debRows=m.debtors.length
+      ?m.debtors.map(({log:l,pay})=>`<div class="report-row clickable-row" data-open-id="${esc(l.id)}"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)}</span><span class="report-kpi-red">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`).join("")
+      :`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
+    tabBodyHtml=`
+      <div class="report-breakdown-grid">
+        <div class="report-box">
+          <h4>${esc(d.repCollectionRate)}</h4>
+          <div class="report-row"><span>${esc(d.curDollar)}</span><strong class="report-kpi-green">${m.rateUsd}%</strong></div>
+          <div class="report-row"><span>${esc(d.curDinar)}</span><strong class="report-kpi-green">${m.rateIqd}%</strong></div>
+          <div class="report-row"><span>${esc(d.repPayPaidFull)}</span><strong>${m.paidFull}</strong></div>
+          <div class="report-row"><span>${esc(d.repPayPartial)}</span><strong>${m.paidPartial}</strong></div>
+          <div class="report-row"><span>${esc(d.repPayNone)}</span><strong>${m.paidNone}</strong></div>
+        </div>
+        <div class="report-box"><h4>${esc(d.repDebtorsTitle)} (${m.debtors.length})</h4><div style="max-height:210px;overflow-y:auto">${debRows}</div></div>
+      </div>
+    `;
+  }else if(reportTab==="tech"){
+    const siteRows=m.topSites.length
+      ?m.topSites.map(([name,info])=>`<div class="report-row"><span class="auto-dir"><strong>${esc(name)}</strong> (${info.count})</span><span><span class="report-kpi-usd">${esc(fmtMoney(info.USD,"USD"))}</span> · <span class="report-kpi-iqd">${esc(fmtMoney(info.IQD,"IQD"))}</span></span></div>`).join("")
+      :`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
+    const brandRows=m.topBrands.length
+      ?m.topBrands.map(([name,cnt])=>`<div class="report-row"><span class="auto-dir">${esc(name)}</span><strong>${cnt}</strong></div>`).join("")
+      :`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
+    tabBodyHtml=`
+      <div class="report-breakdown-grid">
+        <div class="report-box"><h4>${esc(d.repTopSitesTitle)}</h4>${siteRows}</div>
+        <div class="report-box"><h4>${esc(d.repBrandStatsTitle)}</h4>${brandRows}</div>
+      </div>
+      <div class="report-box">
+        <h4>${esc(d.repMatSummary)}</h4>
+        <div class="report-row"><span>${esc(d.repWithMat)}</span><strong>${m.withMat}</strong></div>
+        <div class="report-row"><span>${esc(d.repWithIssue)}</span><strong>${m.withIssue}</strong></div>
+      </div>
+    `;
+  }else{
+    const rowsHtml=list.length?list.map(l=>{
+      const feeTxt=formatFeeDisplay(l)||"-";
+      const pay=getLogPaymentSummary(l,lang);
+      const matTxt=(l.materials||"").trim()||"-";
+      return `<tr class="clickable-row" data-open-id="${esc(l.id)}">
+        <td><strong class="auto-dir">${esc(l.title)}</strong></td>
+        <td class="auto-dir">${esc(l.site)}</td>
+        <td>${dateTag(l.date)}</td>
+        <td><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></td>
+        <td class="report-kpi-usd">${esc(feeTxt)}</td>
+        <td class="${pay.hasPaid?"report-kpi-green":"report-kpi-red"}">${esc(pay.paidText)}</td>
+        <td class="${pay.hasRem?"report-kpi-red":"report-kpi-green"}">${esc(pay.remText)}</td>
+        <td class="report-mat-cell auto-dir">${esc(matTxt)}</td>
+      </tr>`;
+    }).join(""):`<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px">${esc(d.reportNoItems)}</td></tr>`;
+
+    tabBodyHtml=`
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>${esc(d.repColTitle)}</th>
+              <th>${esc(d.repColSite)}</th>
+              <th>${esc(d.repColDate)}</th>
+              <th>${esc(d.repColStatus)}</th>
+              <th>${esc(d.repColFee)}</th>
+              <th>${esc(d.repColPaid)}</th>
+              <th>${esc(d.repColRem)}</th>
+              <th>${esc(d.repColMat)}</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+  }
 
   $("report-modal-body").innerHTML=`
-    <div class="report-filters">
+    <div class="report-filters-grid">
       <select id="rep-year">
         <option value="">${esc(d.allYears)}</option>
-        ${years.map(y=>`<option value="${esc(y)}"${curYr===y?" selected":""}>${esc(y)}</option>`).join("")}
+        ${years.map(y=>`<option value="${esc(y)}"${reportFilters.year===y?" selected":""}>${esc(y)}</option>`).join("")}
       </select>
       <select id="rep-status">
         <option value="">${esc(d.allStatuses)}</option>
-        ${statuses.map(s=>`<option value="${esc(s)}"${curSt===s?" selected":""}>${esc(trSt(s))}</option>`).join("")}
+        ${statuses.map(s=>`<option value="${esc(s)}"${reportFilters.status===s?" selected":""}>${esc(trSt(s))}</option>`).join("")}
+      </select>
+      <select id="rep-system">
+        <option value="">${esc(d.allSystems)}</option>
+        ${systems.map(s=>`<option value="${esc(s)}"${reportFilters.system===s?" selected":""}>${esc(trSys(s))}</option>`).join("")}
+      </select>
+      <select id="rep-site">
+        <option value="">${esc(d.repAllSites)}</option>
+        ${sites.map(s=>`<option value="${esc(s)}"${reportFilters.site===s?" selected":""}>${esc(s)}</option>`).join("")}
+      </select>
+    </div>
+    <div class="report-filters-grid2">
+      <input type="date" id="rep-from" dir="ltr" value="${esc(reportFilters.from)}" title="${esc(d.repFrom)}"/>
+      <input type="date" id="rep-to" dir="ltr" value="${esc(reportFilters.to)}" title="${esc(d.repTo)}"/>
+      <select id="rep-pay-filter">
+        <option value="">${esc(d.repPayAll)}</option>
+        <option value="paid_full"${reportFilters.payFilter==="paid_full"?" selected":""}>${esc(d.repPayPaidFull)}</option>
+        <option value="partial"${reportFilters.payFilter==="partial"?" selected":""}>${esc(d.repPayPartial)}</option>
+        <option value="none"${reportFilters.payFilter==="none"?" selected":""}>${esc(d.repPayNone)}</option>
+        <option value="has_rem"${reportFilters.payFilter==="has_rem"?" selected":""}>${esc(d.repPayHasRem)}</option>
       </select>
       <button type="button" id="btn-rep-clear" class="btn btn-secondary btn-sm">${esc(d.clearFilters)}</button>
     </div>
 
-    <div class="report-currency-grid">
-      <div class="report-cur-card">
-        <div class="report-cur-lbl">${esc(d.reportTotalUsd)}</div>
-        <div class="report-cur-val">${esc(fmtMoney(sums.USD,"USD"))}</div>
+    <div class="report-kpi-grid">
+      <div class="report-kpi-card">
+        <div class="report-kpi-lbl">${esc(d.reportTotalJobs)}</div>
+        <div class="report-kpi-num">${list.length}</div>
       </div>
-      <div class="report-cur-card">
-        <div class="report-cur-lbl">${esc(d.reportTotalIqd)}</div>
-        <div class="report-cur-val">${esc(fmtMoney(sums.IQD,"IQD"))}</div>
+      <div class="report-kpi-card">
+        <div class="report-kpi-lbl">${esc(d.reportTotalFee)}</div>
+        <div class="report-kpi-sub">
+          <span class="report-kpi-usd">${esc(fmtMoney(m.fee.USD,"USD"))}</span>
+          <span class="report-kpi-iqd">${esc(fmtMoney(m.fee.IQD,"IQD"))}</span>
+        </div>
+      </div>
+      <div class="report-kpi-card">
+        <div class="report-kpi-lbl">${esc(d.reportTotalPaid)}</div>
+        <div class="report-kpi-sub">
+          <span class="report-kpi-green">${esc(fmtMoney(m.paid.USD,"USD"))}</span>
+          <span class="report-kpi-green">${esc(fmtMoney(m.paid.IQD,"IQD"))}</span>
+        </div>
+      </div>
+      <div class="report-kpi-card">
+        <div class="report-kpi-lbl">${esc(d.reportTotalRem)}</div>
+        <div class="report-kpi-sub">
+          <span class="report-kpi-red">${esc(fmtMoney(m.rem.USD,"USD"))}</span>
+          <span class="report-kpi-red">${esc(fmtMoney(m.rem.IQD,"IQD"))}</span>
+        </div>
       </div>
     </div>
 
-    <div class="detail-section" style="margin-bottom:14px">
-      <strong>${esc(d.reportTotalJobs)}:</strong>
-      <span>${list.length}</span>
+    <div class="report-tabs">
+      <button type="button" class="tab-btn${reportTab==="overview"?" active":""}" data-rtab="overview">${esc(d.repTabOverview)}</button>
+      <button type="button" class="tab-btn${reportTab==="finance"?" active":""}" data-rtab="finance">${esc(d.repTabFinance)}</button>
+      <button type="button" class="tab-btn${reportTab==="tech"?" active":""}" data-rtab="tech">${esc(d.repTabTech)}</button>
+      <button type="button" class="tab-btn${reportTab==="list"?" active":""}" data-rtab="list">${esc(d.repTabList)} (${list.length})</button>
     </div>
 
-    <div class="report-breakdown-grid">
-      <div class="report-box">
-        <h4>${esc(d.reportByStatus)}</h4>
-        ${stCounts.map(r=>`<div class="report-row"><span>${esc(r.label)}</span><strong>${r.count}</strong></div>`).join("")}
-      </div>
-      <div class="report-box">
-        <h4>${esc(d.reportBySystem)}</h4>
-        ${sysCounts.map(r=>`<div class="report-row"><span>${esc(r.label)}</span><strong>${r.count}</strong></div>`).join("")}
-      </div>
-    </div>
-
-    <div class="report-box">
-      <h4>${esc(d.reportJobsList)} (${list.length})</h4>
-      <div class="report-mini-list">
-        ${list.length?list.map(l=>{
-          const fee=formatFeeDisplay(l);
-          return `<div class="report-job-item"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)} (${dateTag(l.date)})</span><span>${esc(fee||trSt(l.status))}</span></div>`;
-        }).join(""):`<div style="color:var(--muted);font-size:.84rem;padding:8px 0">${esc(d.reportNoItems)}</div>`}
-      </div>
-    </div>
+    ${tabBodyHtml}
   `;
 
-  $("rep-year").onchange=renderReportModal;
-  $("rep-status").onchange=renderReportModal;
-  $("btn-rep-clear").onclick=()=>{if($("rep-year"))$("rep-year").value="";if($("rep-status"))$("rep-status").value="";renderReportModal();};
+  const bindF=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{reportFilters[key]=el.value;renderReportModal();};};
+  bindF("rep-year","year");bindF("rep-status","status");bindF("rep-system","system");
+  bindF("rep-site","site");bindF("rep-from","from");bindF("rep-to","to");bindF("rep-pay-filter","payFilter");
+
+  $("btn-rep-clear").onclick=()=>{reportFilters={year:"",status:"",system:"",site:"",payFilter:"",from:"",to:""};renderReportModal();};
+  $("report-modal-body").querySelectorAll("[data-rtab]").forEach(b=>b.onclick=()=>{reportTab=b.dataset.rtab;renderReportModal();});
+  $("report-modal-body").querySelectorAll("[data-open-id]").forEach(el=>el.onclick=()=>{
+    const found=activeLogs().find(x=>x.id===el.dataset.openId);
+    if(found){closeReportModal();openViewModal(found);}
+  });
 }
 
-function openReportModal(){closeDrawer();renderReportModal();$("report-modal").classList.remove("hidden");}
+function openReportModal(){
+  closeDrawer();
+  if(!reportFilters.year&&$("filter-year").value)reportFilters.year=$("filter-year").value;
+  if(!reportFilters.status&&$("filter-status").value)reportFilters.status=$("filter-status").value;
+  renderReportModal();
+  $("report-modal").classList.remove("hidden");
+}
 const closeReportModal=()=>$("report-modal").classList.add("hidden");
 $("btn-open-report").onclick=openReportModal;
 $("btn-close-report").onclick=closeReportModal;
 $("report-modal").addEventListener("click",e=>{if(e.target===$("report-modal"))closeReportModal();});
 
-$("btn-report-to-pdf").onclick=()=>{
-  const yr=$("rep-year")?.value||"";
-  const st=$("rep-status")?.value||"";
-  const list=activeLogs().filter(l=>{
-    if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
-    if(st&&l.status!==st)return false;
-    return true;
+$("btn-report-csv").onclick=()=>{
+  const list=getFilteredReportLogs();
+  if(!list.length)return showAlert(t().noPdfData,"error");
+  const d=t();
+  const headers=[d.repColTitle,d.repColSite,d.repColDate,d.lblSystem,d.lblBrand,d.repColStatus,d.repColFee,d.repColPaid,d.repColRem,d.repColMat];
+  const csvEsc=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const lines=[headers.map(csvEsc).join(",")];
+  list.forEach(l=>{
+    const pay=getLogPaymentSummary(l,lang);
+    lines.push([l.title,l.site,fmtDate(l.date),trSys(l.system),l.brand||"",trSt(l.status),formatFeeDisplay(l)||"",pay.paidText,pay.remText,(l.materials||"").replace(/\r?\n/g," ")].map(csvEsc).join(","));
   });
+  const blob=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=`report-automation-${todayISO()}.csv`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  showAlert(d.repCsvSaved);
+};
+
+$("btn-report-to-pdf").onclick=()=>{
+  const list=getFilteredReportLogs();
   if(!list.length)return showAlert(t().noPdfData,"error");
   closeReportModal();
   openPdf(list,"all");
