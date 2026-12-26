@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
 <style>
 :root{
   --bg:#f8f7fc;--surface:#ffffff;--surface-2:#f1eef9;--border:#ddd6fe;--text:#1e1b4b;--muted:#5b547a;
@@ -140,12 +141,13 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .filter-popover{max-width:1120px;margin:8px auto 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;animation:fadeUp .18s ease}
 .filter-popover select,.filter-popover input{padding:8px 12px;font-size:.86rem;border-radius:9px}
 
-/* Bottom Navigation Bar */
+/* Bottom Navigation Bar (Lucide Icons) */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;z-index:25;
   background:var(--header-bg);backdrop-filter:blur(14px);
   border-top:1px solid var(--border);
-  padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -4px 14px rgba(124,58,237,.06);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
   transition:background-color .25s ease,border-color .25s ease;
 }
 .bottom-nav-inner{
@@ -153,26 +155,27 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
   display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:center;
 }
 .bnav-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  padding:5px 4px;border-radius:12px;border:none;background:transparent;
-  color:var(--muted);font-size:.7rem;font-weight:600;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:4px;border-radius:12px;border:none;background:transparent;
+  color:var(--muted);font-size:.72rem;font-weight:600;cursor:pointer;
   transition:color .18s ease,background-color .18s ease,transform .14s ease;
   position:relative;min-width:0;
 }
+.bnav-btn svg{width:23px;height:23px;stroke-width:1.9;transition:transform .16s ease,color .18s ease}
 .bnav-btn:hover{color:var(--text);background:var(--section-bg)}
 .bnav-btn:active{transform:scale(.94)}
 .bnav-btn.active{color:var(--accent)}
-.bnav-ico{font-size:1.15rem;line-height:1.15}
+.bnav-btn.active svg{stroke-width:2.3}
 .bnav-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .bnav-plus{
-  width:46px;height:46px;border-radius:50%;margin:0 auto;
+  width:52px;height:52px;border-radius:50%;margin:0 auto;padding:0;
   background:var(--accent);color:var(--accent-ink);
-  box-shadow:0 6px 18px rgba(124,58,237,.32);
-  font-size:1.45rem;font-weight:800;line-height:1;
+  box-shadow:0 6px 16px rgba(124,58,237,.35);
 }
+.bnav-plus svg{width:26px;height:26px;stroke-width:2.5}
 .bnav-plus:hover{background:var(--accent-hover);color:var(--accent-ink);transform:translateY(-2px)}
 .bnav-badge-dot{
-  position:absolute;top:4px;inset-inline-end:22%;
+  position:absolute;top:2px;inset-inline-end:24%;
   width:8px;height:8px;border-radius:50%;background:var(--accent);
 }
 
@@ -190,7 +193,7 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .drawer-btn{width:100%;justify-content:flex-start;padding:11px 14px;border-radius:11px;font-size:.9rem}
 .drawer-footer{margin-top:auto;padding-top:12px;border-top:1px solid var(--border)}
 
-main{max-width:1120px;margin:0 auto;padding:14px 16px 88px}
+main{max-width:1120px;margin:0 auto;padding:14px 16px 96px}
 
 .status-tabs-bar{
   display:flex;align-items:center;gap:8px;overflow-x:auto;
@@ -346,7 +349,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 88px}
   .top-logo-wrap{width:35px;height:35px}
   .icon-circle-btn{width:35px;height:35px;font-size:.98rem}
   .top-search-input{height:35px;font-size:.82rem}
-  .bnav-lbl{font-size:.65rem}
+  .bnav-lbl{font-size:.68rem}
 }
 @media print{body *{visibility:hidden}.bottom-nav{display:none!important}#pdf-paper,#pdf-paper *{visibility:visible;color:#000000!important}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0;background:#ffffff!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -426,20 +429,22 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 88px}
   <nav class="bottom-nav" aria-label="Bottom Navigation">
     <div class="bottom-nav-inner">
       <button type="button" id="bnav-home" class="bnav-btn active">
-        <span class="bnav-ico" aria-hidden="true">📋</span>
+        <i data-lucide="clipboard-list" aria-hidden="true"></i>
         <span class="bnav-lbl" id="bnav-lbl-home">کارەکان</span>
       </button>
       <button type="button" id="bnav-report" class="bnav-btn">
-        <span class="bnav-ico" aria-hidden="true">📊</span>
+        <i data-lucide="bar-chart-2" aria-hidden="true"></i>
         <span class="bnav-lbl" id="bnav-lbl-report">ڕاپۆرت</span>
       </button>
-      <button type="button" id="bnav-add" class="bnav-btn bnav-plus" aria-label="Add">+</button>
+      <button type="button" id="bnav-add" class="bnav-btn bnav-plus" aria-label="Add">
+        <i data-lucide="plus" aria-hidden="true"></i>
+      </button>
       <button type="button" id="bnav-settings" class="bnav-btn">
-        <span class="bnav-ico" aria-hidden="true">⚙️</span>
+        <i data-lucide="settings" aria-hidden="true"></i>
         <span class="bnav-lbl" id="bnav-lbl-settings">ڕێکخستن</span>
       </button>
       <button type="button" id="bnav-more" class="bnav-btn">
-        <span class="bnav-ico" aria-hidden="true">👤</span>
+        <i data-lucide="user" aria-hidden="true"></i>
         <span class="bnav-lbl" id="bnav-lbl-more">هەژمار</span>
         <span id="bnav-trash-dot" class="bnav-badge-dot hidden"></span>
       </button>
@@ -1738,6 +1743,7 @@ function applyLang(){
   setText("pdf-modal-title",d.pdfModalTitle);setText("btn-download-pdf",d.pdfDownload);setText("btn-share-pdf",d.pdfShare);setText("btn-print-pdf",d.pdfPrint);
   if(!$("login-error").classList.contains("hidden"))setText("login-error",d.loginErr);
   applyTheme();refreshLiveViews();
+  if(window.lucide)lucide.createIcons();
 }
 
 document.querySelectorAll(".js-lang").forEach(b=>b.onclick=()=>{lang=lang==="ckb"?"ar":"ckb";pdfLang=lang;localStorage.setItem(KEYS.lang,lang);applyLang();});
@@ -1793,6 +1799,7 @@ onAuthStateChanged(auth,user=>{
   if(user){
     $("login-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");
     setText("user-email-display",user.email);setActiveNav("home");renderSkeletons();
+    if(window.lucide)lucide.createIcons();
     unsub=onSnapshot(query(logsRef,orderBy("createdAt","desc")),snap=>{
       allLogs=snap.docs.map(d=>({id:d.id,...d.data()}));
       purgeExpiredTrash(trashLogs());populateSelects();renderStatsAndLogs();
