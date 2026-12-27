@@ -86,6 +86,25 @@ textarea{resize:vertical;min-height:90px}
 .compact-ta{min-height:48px}
 .form-group{margin-bottom:14px}
 
+.date-chip-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:9px;
+  padding:0 10px;min-height:38px;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.date-chip-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus-ring)}
+.date-chip-lbl{
+  font-size:.78rem;font-weight:800;color:var(--accent);
+  background:var(--pill-bg);border:1px solid var(--border);
+  padding:2px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0;
+}
+.date-chip-box input[type="date"]{
+  border:none!important;background:transparent!important;box-shadow:none!important;
+  padding:7px 2px!important;font-size:.84rem;min-width:0;flex:1;
+  direction:ltr;text-align:left;font-variant-numeric:tabular-nums;color-scheme:inherit;
+}
+body.dark-mode .date-chip-box input[type="date"]{color-scheme:dark}
+:root .date-chip-box input[type="date"]{color-scheme:light}
+
 .currency-mode-box{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:start}
 .dual-amounts-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini-unit-lbl{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px;font-weight:600}
@@ -268,7 +287,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 
 .report-filters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
 .report-filters-grid2{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:12px;align-items:center}
-.report-filters-grid select,.report-filters-grid input,.report-filters-grid2 select,.report-filters-grid2 input{padding:8px 10px;font-size:.84rem;border-radius:9px}
+.report-filters-grid select,.report-filters-grid input,.report-filters-grid2 select{padding:8px 10px;font-size:.84rem;border-radius:9px}
 .report-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
 .report-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .report-kpi-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
@@ -564,7 +583,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
         <div class="form-group"><label id="lbl-f-site" for="f-site"></label><input type="text" id="f-site" class="auto-dir" required/></div>
       </div>
       <div class="form-grid-2">
-        <div class="form-group"><label id="lbl-f-date" for="f-date"></label><input type="date" id="f-date" dir="ltr" required/></div>
+        <div class="form-group"><label id="lbl-f-date" for="f-date"></label><input type="date" id="f-date" lang="en-GB" dir="ltr" required/></div>
         <div class="form-group"><label id="lbl-f-system" for="f-system"></label><select id="f-system"></select></div>
       </div>
       <div class="form-grid-2">
@@ -888,7 +907,7 @@ const I18N={
     reportTitle:"ڕاپۆرت و ئاماری گشتگیر",
     repTabOverview:"گشتی",repTabFinance:"دارایی و قەرز",repTabTech:"تەکنیکی و مەواد",repTabList:"لیستی کارەکان",
     repPdfTitles:{overview:"ڕاپۆرتی گشتیی کارەکان",finance:"ڕاپۆرتی دارایی و قەرز",tech:"ڕاپۆرتی تەکنیکی و مەواد",list:"لیستی کارەکان"},
-    repFrom:"لە بەرواری",repTo:"تا بەرواری",repAllSites:"هەموو شوێن/کارگەکان",repPayAll:"هەموو دۆخی دارایی",
+    repFrom:"لە",repTo:"تا",repAllSites:"هەموو شوێن/کارگەکان",repPayAll:"هەموو دۆخی دارایی",
     repPayPaidFull:"تەواو دراوە",repPayPartial:"بەشێک دراوە",repPayNone:"هیچ نەدراوە",repPayHasRem:"ماوەی هەیە",
     reportTotalJobs:"کۆی کارەکان",reportTotalFee:"کۆی حەقدەست",reportTotalPaid:"کۆی دراوە",reportTotalRem:"کۆی ماوە",
     repCollectionRate:"ڕێژەی وەرگرتن",repComparePrev:"بەراورد بە ساڵی پێشوو",repDebtorsTitle:"کارەکانی خاوەن ماوە / قەرز",
@@ -989,7 +1008,7 @@ const I18N={
     reportTitle:"التقرير والإحصاءات الشاملة",
     repTabOverview:"تقرير عام",repTabFinance:"تقرير مالي ومتبقي",repTabTech:"تقرير فني ومواد",repTabList:"قائمة الأعمال",
     repPdfTitles:{overview:"التقرير العام للأعمال",finance:"التقرير المالي والمتبقي",tech:"التقرير الفني والمواد",list:"قائمة الأعمال"},
-    repFrom:"من تاريخ",repTo:"إلى تاريخ",repAllSites:"جميع المواقع/المصانع",repPayAll:"جميع حالات الدفع",
+    repFrom:"من",repTo:"إلى",repAllSites:"جميع المواقع/المصانع",repPayAll:"جميع حالات الدفع",
     repPayPaidFull:"مدفوع بالكامل",repPayPartial:"مدفوع جزئياً",repPayNone:"لم يُدفع شيء",repPayHasRem:"عليه متبقي",
     reportTotalJobs:"إجمالي الأعمال",reportTotalFee:"إجمالي الأجور",reportTotalPaid:"إجمالي المدفوع",reportTotalRem:"إجمالي المتبقي",
     repCollectionRate:"نسبة التحصيل",repComparePrev:"مقارنة بالعام السابق",repDebtorsTitle:"الأعمال ذات المتبقي",
@@ -1446,8 +1465,14 @@ function renderReportView(){
       <select id="rep-site"><option value="">${esc(d.repAllSites)}</option>${sites.map(s=>`<option value="${esc(s)}"${reportFilters.site===s?" selected":""}>${esc(s)}</option>`).join("")}</select>
     </div>
     <div class="report-filters-grid2">
-      <input type="date" id="rep-from" dir="ltr" value="${esc(reportFilters.from)}" title="${esc(d.repFrom)}"/>
-      <input type="date" id="rep-to" dir="ltr" value="${esc(reportFilters.to)}" title="${esc(d.repTo)}"/>
+      <div class="date-chip-box">
+        <span class="date-chip-lbl">${esc(d.repFrom)}</span>
+        <input type="date" id="rep-from" lang="en-GB" dir="ltr" value="${esc(reportFilters.from)}" aria-label="${esc(d.repFrom)}"/>
+      </div>
+      <div class="date-chip-box">
+        <span class="date-chip-lbl">${esc(d.repTo)}</span>
+        <input type="date" id="rep-to" lang="en-GB" dir="ltr" value="${esc(reportFilters.to)}" aria-label="${esc(d.repTo)}"/>
+      </div>
       <select id="rep-pay-filter"><option value="">${esc(d.repPayAll)}</option><option value="paid_full"${reportFilters.payFilter==="paid_full"?" selected":""}>${esc(d.repPayPaidFull)}</option><option value="partial"${reportFilters.payFilter==="partial"?" selected":""}>${esc(d.repPayPartial)}</option><option value="none"${reportFilters.payFilter==="none"?" selected":""}>${esc(d.repPayNone)}</option><option value="has_rem"${reportFilters.payFilter==="has_rem"?" selected":""}>${esc(d.repPayHasRem)}</option></select>
       <button type="button" id="btn-rep-clear" class="btn btn-secondary btn-sm">${esc(d.clearFilters)}</button>
     </div>
