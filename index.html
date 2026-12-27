@@ -56,6 +56,13 @@ body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;tra
 .auto-dir{unicode-bidi:plaintext;text-align:start}
 bdi.date-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 
+.ui-ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;vertical-align:middle}
+.ui-ico svg{stroke-width:2}
+.btn-content{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.meta-pill{display:inline-flex;align-items:center;gap:5px}
+.mini-flag{display:inline-flex;align-items:center;gap:4px}
+.open-hint{display:inline-flex;align-items:center;gap:4px}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes backdropIn{from{opacity:0}to{opacity:1}}
@@ -91,7 +98,7 @@ textarea{resize:vertical;min-height:90px}
 .pay-plus-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--done-bd);background:var(--done-bg);color:var(--done-fg);font-size:1.05rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .14s ease,background-color .18s ease}
 .pay-plus-btn:hover{filter:brightness(1.12)}
 .pay-plus-btn:active{transform:scale(.92)}
-.pay-undo-btn{height:28px;padding:0 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.75rem;font-weight:700;cursor:pointer}
+.pay-undo-btn{height:28px;padding:0 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.75rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .pay-undo-btn:hover{color:var(--text);border-color:var(--muted)}
 .pay-val-display{padding:9px 11px;border-radius:9px;font-size:.92rem;font-weight:700;border:1px solid var(--border);background:var(--surface);min-height:42px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .pay-val-green{color:var(--done-fg);background:var(--done-bg);border-color:var(--done-bd)}
@@ -102,7 +109,7 @@ textarea{resize:vertical;min-height:90px}
 .pay-add-row select{width:105px;flex-shrink:0;padding:7px 8px;font-size:.84rem;border-radius:8px}
 .pay-add-actions{display:flex;justify-content:flex-end;gap:6px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:transform .15s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:transform .15s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;white-space:nowrap}
 .btn:active:not(:disabled){transform:scale(.97)}
 .btn:disabled{opacity:.65;cursor:not-allowed}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover:not(:disabled){background:var(--accent-hover);box-shadow:0 6px 18px rgba(124,58,237,.24)}
@@ -126,14 +133,14 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .top-logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 
 .top-search-box{position:relative;flex:1;max-width:720px;min-width:0;display:flex;align-items:center}
-.top-search-input{width:100%;height:38px;padding:6px 34px 6px 36px;border-radius:999px;font-size:.86rem;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.top-search-input{width:100%;height:38px;padding:6px 36px 6px 36px;border-radius:999px;font-size:.86rem;background:var(--surface);border:1px solid var(--border);color:var(--text)}
 .top-search-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--focus-ring)}
-.search-ico{position:absolute;right:12px;font-size:.85rem;color:var(--muted);pointer-events:none;line-height:1}
-.search-clear-btn{position:absolute;left:8px;width:22px;height:22px;border-radius:50%;border:none;background:var(--surface-2);color:var(--muted);font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:color .15s ease,background-color .15s ease}
+.search-ico{position:absolute;right:12px;color:var(--muted);pointer-events:none;display:inline-flex;align-items:center}
+.search-clear-btn{position:absolute;left:8px;width:22px;height:22px;border-radius:50%;border:none;background:var(--surface-2);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:color .15s ease,background-color .15s ease}
 .search-clear-btn:hover{color:var(--text);background:var(--border)}
 
 .top-left-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.icon-circle-btn{position:relative;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:700;cursor:pointer;border:1px solid var(--border);transition:transform .16s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.icon-circle-btn{position:relative;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;border:1px solid var(--border);transition:transform .16s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
 .icon-circle-btn:hover{transform:translateY(-1px)}
 .icon-circle-btn:active{transform:scale(.93)}
 .btn-filter-circle{background:var(--surface-2);color:var(--text)}
@@ -143,28 +150,20 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .filter-popover{max-width:1120px;margin:8px auto 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;animation:fadeUp .18s ease}
 .filter-popover select,.filter-popover input{padding:8px 12px;font-size:.86rem;border-radius:9px}
 
-/* Floating Curved Bottom Navigation Bar */
 .bottom-nav{
-  position:fixed;
-  bottom:calc(12px + env(safe-area-inset-bottom,0px));
-  left:12px;right:12px;
-  z-index:25;
-  max-width:760px;margin:0 auto;
+  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;
+  z-index:25;max-width:760px;margin:0 auto;
   background:var(--header-bg);backdrop-filter:blur(16px);
   border:1px solid var(--border);border-radius:26px;
-  box-shadow:0 12px 30px rgba(76,29,149,.16);
-  padding:6px 8px;
+  box-shadow:0 12px 30px rgba(76,29,149,.16);padding:6px 8px;
   transition:background-color .25s ease,border-color .25s ease;
 }
-.bottom-nav-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:4px;
-}
+.bottom-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .bnav-btn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   flex:1;min-width:0;padding:6px 4px;border-radius:18px;border:none;background:transparent;
   color:var(--muted);font-size:.69rem;font-weight:700;cursor:pointer;
-  transition:color .18s ease,background-color .2s ease,transform .14s ease;
-  position:relative;
+  transition:color .18s ease,background-color .2s ease,transform .14s ease;position:relative;
 }
 .bnav-btn svg{width:20px;height:20px;stroke-width:1.9;flex-shrink:0;transition:transform .16s ease,color .18s ease}
 .bnav-btn:hover{color:var(--text);background:var(--section-bg)}
@@ -174,18 +173,13 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .bnav-btn.active svg{stroke-width:2.4}
 .bnav-plus{
   flex:0 0 54px;width:54px;height:54px;border-radius:50%;padding:0;
-  background:var(--accent);color:var(--accent-ink);
-  border:3px solid var(--surface);
-  transform:translateY(-12px);
-  box-shadow:0 10px 22px rgba(124,58,237,.38);
+  background:var(--accent);color:var(--accent-ink);border:3px solid var(--surface);
+  transform:translateY(-12px);box-shadow:0 10px 22px rgba(124,58,237,.38);
 }
 .bnav-plus svg{width:25px;height:25px;stroke-width:2.5}
 .bnav-plus:hover{background:var(--accent-hover);color:var(--accent-ink);transform:translateY(-14px)}
 .bnav-plus:active{transform:translateY(-10px) scale(.95)}
-.bnav-badge-dot{
-  position:absolute;top:5px;inset-inline-end:22%;
-  width:7px;height:7px;border-radius:50%;background:var(--accent);
-}
+.bnav-badge-dot{position:absolute;top:5px;inset-inline-end:22%;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 
 main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .view-panel{animation:fadeUp .2s ease}
@@ -243,7 +237,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .open-hint{color:var(--accent);font-weight:600;font-size:.78rem;white-space:nowrap}
 
 .detail-section{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--border);padding:10px 12px;border-radius:8px;font-size:.88rem;color:var(--text);white-space:pre-wrap;word-break:break-word;opacity:1;margin-bottom:10px}
-.detail-section strong{display:block;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:3px}
+.detail-section strong{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:3px}
 .detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .detail-pay-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .detail-pay-pill{padding:5px 10px;border-radius:8px;font-size:.83rem;font-weight:700}
@@ -364,7 +358,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
   .form-grid-2,.pdf-grid,.pdf-sign-grid,.filter-popover,.currency-mode-box,.dual-amounts-wrap,.pay-status-grid,.report-filters-grid,.report-filters-grid2,.report-kpi-grid,.report-breakdown-grid,.rep-pdf-kpis,.rep-pdf-cols{grid-template-columns:1fr}
   #pdf-paper{padding:16px}
   .top-logo-wrap{width:35px;height:35px}
-  .icon-circle-btn{width:35px;height:35px;font-size:.98rem}
+  .icon-circle-btn{width:35px;height:35px}
   .top-search-input{height:35px;font-size:.82rem}
   .bottom-nav{left:10px;right:10px;border-radius:24px;padding:5px 6px}
   .bnav-btn{font-size:.64rem;padding:5px 2px}
@@ -378,8 +372,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 <section id="login-screen">
   <div class="login-card">
     <div class="login-top-row">
-      <button type="button" class="btn btn-theme btn-sm js-theme">🌙 دۆخی شەو</button>
-      <button type="button" class="btn btn-lang btn-sm js-lang">🌐 عربي</button>
+      <button type="button" class="btn btn-theme btn-sm js-theme"></button>
+      <button type="button" class="btn btn-lang btn-sm js-lang"></button>
     </div>
     <div class="brand-badge"><span class="js-logo" data-size="26px"></span></div>
     <h1 id="login-title">تۆماری ئەندازیاری ئۆتۆمەیشن</h1>
@@ -398,59 +392,56 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
     <div class="top-bar">
       <div class="top-logo-wrap" title="تۆماری کاری ئۆتۆمەیشن"><span class="js-logo" data-size="18px"></span></div>
       <div class="top-search-box">
-        <span class="search-ico" aria-hidden="true">🔍</span>
+        <span class="search-ico" aria-hidden="true"><i data-lucide="search" style="width:15px;height:15px"></i></span>
         <input type="text" id="search-input" class="top-search-input auto-dir" placeholder="گەڕان بەدوای کارگە، ناونیشان، PLC..."/>
-        <button type="button" id="btn-clear-search" class="search-clear-btn hidden" aria-label="Clear">✕</button>
+        <button type="button" id="btn-clear-search" class="search-clear-btn hidden" aria-label="Clear"><i data-lucide="x" style="width:13px;height:13px"></i></button>
       </div>
       <div class="top-left-actions">
-        <button type="button" id="btn-toggle-filter" class="icon-circle-btn btn-filter-circle" aria-label="Filter">🎛️<span id="filter-active-dot" class="filter-dot hidden"></span></button>
+        <button type="button" id="btn-toggle-filter" class="icon-circle-btn btn-filter-circle" aria-label="Filter"><i data-lucide="sliders-horizontal" style="width:17px;height:17px"></i><span id="filter-active-dot" class="filter-dot hidden"></span></button>
       </div>
     </div>
     <div id="filter-popover" class="filter-popover hidden">
       <select id="filter-system"></select>
       <select id="filter-status"></select>
       <select id="filter-year"></select>
-      <button type="button" id="btn-clear-filters" class="btn btn-secondary btn-sm">پاککردنەوە</button>
+      <button type="button" id="btn-clear-filters" class="btn btn-secondary btn-sm"></button>
     </div>
   </header>
 
   <main>
     <div id="app-alert" class="alert hidden"></div>
 
-    <!-- View 1: Jobs -->
     <section id="view-home" class="view-panel">
       <div id="status-tabs-bar" class="status-tabs-bar" role="tablist"></div>
       <div id="logs-container" class="logs-grid"></div>
     </section>
 
-    <!-- View 2: Report -->
     <section id="view-report" class="view-panel hidden">
       <div class="view-card-shell">
         <div class="view-head">
           <h2 id="report-view-title">ڕاپۆرت و ئاماری گشتگیر</h2>
           <div class="view-actions">
-            <button type="button" id="btn-report-csv" class="btn btn-share btn-sm">📥 CSV / Excel</button>
-            <button type="button" id="btn-report-to-pdf" class="btn btn-primary btn-sm">📄 دروستکردنی PDF بۆ ڕاپۆرت</button>
+            <button type="button" id="btn-report-csv" class="btn btn-share btn-sm"></button>
+            <button type="button" id="btn-report-to-pdf" class="btn btn-primary btn-sm"></button>
           </div>
         </div>
         <div id="report-view-body"></div>
       </div>
     </section>
 
-    <!-- View 3: Settings -->
     <section id="view-settings" class="view-panel hidden">
       <div class="view-card-shell">
         <div class="view-head">
           <h2 id="settings-view-title">ڕێکخستنە گشتییەکان</h2>
           <div class="view-actions">
-            <button type="button" id="btn-reset-settings" class="btn btn-secondary btn-sm">↩️ گەڕاندنەوەی بنەڕەت</button>
-            <button type="button" id="btn-save-settings" class="btn btn-primary btn-sm">💾 پاشەکەوتکردن</button>
+            <button type="button" id="btn-reset-settings" class="btn btn-secondary btn-sm"></button>
+            <button type="button" id="btn-save-settings" class="btn btn-primary btn-sm"></button>
           </div>
         </div>
         <div class="settings-tabs">
-          <button type="button" class="tab-btn active" data-tab="fields" id="tab-btn-fields">١. ناوی خانەکان</button>
-          <button type="button" class="tab-btn" data-tab="lists" id="tab-btn-lists">٢. سیستەم و دۆخەکان</button>
-          <button type="button" class="tab-btn" data-tab="contract" id="tab-btn-contract">٣. دەستکاری گرێبەست</button>
+          <button type="button" class="tab-btn active" data-tab="fields" id="tab-btn-fields"></button>
+          <button type="button" class="tab-btn" data-tab="lists" id="tab-btn-lists"></button>
+          <button type="button" class="tab-btn" data-tab="contract" id="tab-btn-contract"></button>
         </div>
         <div id="tab-panel-fields"></div>
         <div id="tab-panel-lists" class="hidden"></div>
@@ -458,27 +449,26 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
       </div>
     </section>
 
-    <!-- View 4: Account -->
     <section id="view-account" class="view-panel hidden">
       <div class="view-card-shell">
         <div class="view-head">
           <h2 id="account-view-title">بژاردەکانی هەژمار و سیستەم</h2>
-          <button type="button" id="btn-logout" class="btn btn-danger btn-sm">🚪 دەرچوون</button>
+          <button type="button" id="btn-logout" class="btn btn-danger btn-sm"></button>
         </div>
         <div class="account-grid">
           <div class="account-box">
             <span class="account-lbl" id="account-lbl">هەژماری چالاک</span>
             <div class="account-val" id="user-email-display" dir="ltr"></div>
-            <button type="button" id="btn-open-password" class="btn btn-secondary btn-sm">🔑 گۆڕینی وشەی نهێنی</button>
+            <button type="button" id="btn-open-password" class="btn btn-secondary btn-sm"></button>
           </div>
           <div class="account-box">
             <span class="account-lbl" id="account-pref-lbl">ڕووکار و زمان</span>
-            <button type="button" class="btn btn-lang btn-sm js-lang">🌐 عربي</button>
-            <button type="button" class="btn btn-theme btn-sm js-theme">🌙 دۆخی شەو</button>
+            <button type="button" class="btn btn-lang btn-sm js-lang"></button>
+            <button type="button" class="btn btn-theme btn-sm js-theme"></button>
           </div>
           <div class="account-box">
             <span class="account-lbl" id="account-trash-lbl">سڕدراوەکان</span>
-            <button type="button" id="btn-open-trash" class="btn btn-secondary btn-sm">🗑️ سەبەتەی سڕدراوەکان (0)</button>
+            <button type="button" id="btn-open-trash" class="btn btn-secondary btn-sm"></button>
           </div>
         </div>
       </div>
@@ -515,7 +505,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
   <div class="modal modal-sm">
     <div class="modal-header">
       <h3 id="password-modal-title">گۆڕینی وشەی نهێنی</h3>
-      <button type="button" id="btn-close-password" class="btn btn-secondary btn-sm">✕</button>
+      <button type="button" id="btn-close-password" class="btn btn-secondary btn-sm" aria-label="Close"><i data-lucide="x" style="width:15px;height:15px"></i></button>
     </div>
     <form id="password-form" class="modal-body">
       <div id="password-feedback" class="alert hidden"></div>
@@ -532,8 +522,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
         <input type="password" id="confirm-password" dir="ltr" required minlength="6" autocomplete="new-password"/>
       </div>
       <div class="modal-footer" style="padding:14px 0 0;border-top:1px solid var(--border)">
-        <button type="button" id="btn-cancel-password" class="btn btn-secondary btn-sm">پاشگەزبوونەوە</button>
-        <button type="submit" id="btn-save-password" class="btn btn-primary btn-sm">💾 گۆڕینی پاسۆرد</button>
+        <button type="button" id="btn-cancel-password" class="btn btn-secondary btn-sm"></button>
+        <button type="submit" id="btn-save-password" class="btn btn-primary btn-sm"></button>
       </div>
     </form>
   </div>
@@ -543,7 +533,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
   <div class="modal">
     <div class="modal-header">
       <h3 id="trash-modal-title">سەبەتەی سڕدراوەکان</h3>
-      <button type="button" id="btn-close-trash" class="btn btn-secondary btn-sm">✕</button>
+      <button type="button" id="btn-close-trash" class="btn btn-secondary btn-sm" aria-label="Close"><i data-lucide="x" style="width:15px;height:15px"></i></button>
     </div>
     <div class="modal-body" id="trash-modal-body"></div>
   </div>
@@ -553,20 +543,20 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
   <div class="modal">
     <div class="modal-header">
       <h3 id="view-modal-title" class="auto-dir">زیاتر</h3>
-      <button type="button" id="btn-close-view" class="btn btn-secondary btn-sm">✕</button>
+      <button type="button" id="btn-close-view" class="btn btn-secondary btn-sm" aria-label="Close"><i data-lucide="x" style="width:15px;height:15px"></i></button>
     </div>
     <div class="modal-body" id="view-modal-body"></div>
     <div class="modal-footer" id="view-modal-footer">
-      <button type="button" id="btn-view-pdf" class="btn btn-pdf btn-sm">📄 PDF</button>
-      <button type="button" id="btn-view-edit" class="btn btn-secondary btn-sm">✏️ دەستکاری</button>
-      <button type="button" id="btn-view-delete" class="btn btn-danger btn-sm">🗑️ سڕینەوە</button>
+      <button type="button" id="btn-view-pdf" class="btn btn-pdf btn-sm"></button>
+      <button type="button" id="btn-view-edit" class="btn btn-secondary btn-sm"></button>
+      <button type="button" id="btn-view-delete" class="btn btn-danger btn-sm"></button>
     </div>
   </div>
 </div>
 
 <div id="log-modal" class="modal-backdrop hidden">
   <div class="modal">
-    <div class="modal-header"><h3 id="modal-title">تۆمارکردنی کاری نوێ</h3><button type="button" id="btn-close-modal" class="btn btn-secondary btn-sm">✕</button></div>
+    <div class="modal-header"><h3 id="modal-title">تۆمارکردنی کاری نوێ</h3><button type="button" id="btn-close-modal" class="btn btn-secondary btn-sm" aria-label="Close"><i data-lucide="x" style="width:15px;height:15px"></i></button></div>
     <form id="log-form" class="modal-body">
       <input type="hidden" id="edit-id"/>
       <div class="form-grid-2">
@@ -607,8 +597,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
             <div class="pay-box-head">
               <span class="pay-box-title" id="lbl-paid-title">دراوە</span>
               <div class="pay-box-btns">
-                <button type="button" id="btn-undo-paid" class="pay-undo-btn hidden" title="گەڕاندنەوە">↩️</button>
-                <button type="button" id="btn-open-add-paid" class="pay-plus-btn" aria-label="زیادکردنی پارەی دراو">+</button>
+                <button type="button" id="btn-undo-paid" class="pay-undo-btn hidden" title="گەڕاندنەوە"><i data-lucide="rotate-ccw" style="width:13px;height:13px"></i></button>
+                <button type="button" id="btn-open-add-paid" class="pay-plus-btn" aria-label="زیادکردنی پارەی دراو"><i data-lucide="plus" style="width:15px;height:15px"></i></button>
               </div>
             </div>
             <div id="paid-display-box" class="pay-val-display pay-val-red">هیچ نەدراوە</div>
@@ -618,15 +608,15 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
                 <select id="paid-add-currency" class="hidden"></select>
               </div>
               <div class="pay-add-actions">
-                <button type="button" id="btn-cancel-add-paid" class="btn btn-secondary btn-sm">✕</button>
-                <button type="button" id="btn-confirm-add-paid" class="btn btn-primary btn-sm">✓ زیادکردن</button>
+                <button type="button" id="btn-cancel-add-paid" class="btn btn-secondary btn-sm" aria-label="Cancel"><i data-lucide="x" style="width:14px;height:14px"></i></button>
+                <button type="button" id="btn-confirm-add-paid" class="btn btn-primary btn-sm"></button>
               </div>
             </div>
           </div>
           <div class="pay-box">
             <div class="pay-box-head">
               <span class="pay-box-title" id="lbl-rem-title">ماوە</span>
-              <span style="font-size:.75rem;color:var(--muted)" aria-hidden="true">🔒</span>
+              <span style="color:var(--muted);display:inline-flex" aria-hidden="true"><i data-lucide="lock" style="width:13px;height:13px"></i></span>
             </div>
             <div id="rem-display-box" class="pay-val-display pay-val-red" aria-readonly="true">0</div>
           </div>
@@ -637,8 +627,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
       <div class="form-group"><label id="lbl-f-solution" for="f-solution"></label><textarea id="f-solution" class="auto-dir"></textarea></div>
       <div class="form-group"><label id="lbl-f-notes" for="f-notes"></label><textarea id="f-notes" class="auto-dir compact-ta"></textarea></div>
       <div class="modal-footer" style="padding:14px 0 0;border-top:1px solid var(--border)">
-        <button type="button" id="btn-cancel-modal" class="btn btn-secondary">پاشگەزبوونەوە</button>
-        <button type="submit" id="btn-save-log" class="btn btn-primary">خەزنکردن لە هەور</button>
+        <button type="button" id="btn-cancel-modal" class="btn btn-secondary"></button>
+        <button type="submit" id="btn-save-log" class="btn btn-primary"></button>
       </div>
     </form>
   </div>
@@ -649,11 +639,11 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
     <div class="modal-header">
       <h3 id="pdf-modal-title">پێشبینین و ناردن و داگرتنی فایلی PDF</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" id="btn-pdf-lang" class="btn btn-lang btn-sm">🌐 عربي</button>
-        <button type="button" id="btn-share-pdf" class="btn btn-share btn-sm">📤 شێر / ناردن</button>
-        <button type="button" id="btn-download-pdf" class="btn btn-primary btn-sm">⬇️ داگرتنی فایلی PDF</button>
-        <button type="button" id="btn-print-pdf" class="btn btn-secondary btn-sm">🖨️ چاپکردن</button>
-        <button type="button" id="btn-close-pdf" class="btn btn-secondary btn-sm">✕</button>
+        <button type="button" id="btn-pdf-lang" class="btn btn-lang btn-sm"></button>
+        <button type="button" id="btn-share-pdf" class="btn btn-share btn-sm"></button>
+        <button type="button" id="btn-download-pdf" class="btn btn-primary btn-sm"></button>
+        <button type="button" id="btn-print-pdf" class="btn btn-secondary btn-sm"></button>
+        <button type="button" id="btn-close-pdf" class="btn btn-secondary btn-sm" aria-label="Close"><i data-lucide="x" style="width:15px;height:15px"></i></button>
       </div>
     </div>
     <div class="modal-body" id="pdf-modal-body" style="background:var(--pdf-backdrop)"><div id="pdf-paper"></div></div>
@@ -675,6 +665,10 @@ const labelIdForKey=k=>"lbl-f-"+k.slice(1).toLowerCase();
 const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]):"";
 const todayISO=()=>new Date().toISOString().split("T")[0],TRASH_MS=30*24*60*60*1000;
 
+const ico=(name,size=15,cls="")=>`<span class="ui-ico ${cls}" aria-hidden="true"><i data-lucide="${name}" style="width:${size}px;height:${size}px"></i></span>`;
+const btnContent=(name,text,size=15)=>`<span class="btn-content">${ico(name,size)}<span>${esc(text)}</span></span>`;
+const refreshIcons=()=>{if(window.lucide)lucide.createIcons();};
+
 function fmtDate(raw){
   if(!raw)return"";
   const s=String(raw).trim();
@@ -691,10 +685,18 @@ const DEFAULT_STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی
 const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting","کێشەی پارە":"status-payment","کێشەی هەیە":"status-issue"};
 const KEYS={sysList:"managed_systems_v1",stList:"managed_statuses_v1",theme:"app_theme_v1",lang:"app_lang",labels:"custom_field_labels_v1",contract:"custom_contract_v1"};
 
-const logoHtml=(size,cls="")=>`<img src="icon.png" alt="Logo"${cls?` class="${cls}"`:""} onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"/><span style="display:none;font-size:${size}">⚙️</span>`;
+const logoHtml=(size,cls="")=>`<img src="icon.png" alt="Logo"${cls?` class="${cls}"`:""} onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/><span style="display:none">${ico("cpu",parseInt(size,10)||18)}</span>`;
 document.querySelectorAll(".js-logo").forEach(el=>el.outerHTML=logoHtml(el.dataset.size||"18px"));
 
-const setBtn=(btn,txt,loading)=>{btn.disabled=loading;btn.innerHTML=loading?`${logoHtml("15px","btn-logo-spin")}<span>${esc(txt)}</span>`:esc(txt);};
+const setBtn=(btn,txt,loading,iconName="loader-2")=>{
+  btn.disabled=loading;
+  btn.innerHTML=loading
+    ?`<span class="btn-content">${logoHtml("15px","btn-logo-spin")}<span>${esc(txt)}</span></span>`
+    :(iconName?btnContent(iconName,txt,15):esc(txt));
+  refreshIcons();
+};
+const setBtnIcon=(id,iconName,txt,size=15)=>{const el=$(id);if(el){el.innerHTML=btnContent(iconName,txt,size);refreshIcons();}};
+
 const readJson=(k,fb)=>{try{const r=localStorage.getItem(k);return r===null?fb:JSON.parse(r);}catch{return fb;}};
 const loadManagedList=(k,fb)=>{const a=readJson(k,fb);return Array.isArray(a)?a.map(x=>String(x||"").trim()).filter(Boolean):[...fb];};
 const saveManagedList=(k,arr)=>localStorage.setItem(k,JSON.stringify([...new Set(arr.map(x=>String(x||"").trim()).filter(Boolean))]));
@@ -825,7 +827,7 @@ const SHARED_CKB={
   curDollar:"دۆلار",curDinar:"دینار",curDual:"جووت دراو",tabAll:"هەموو",
   bnavHome:"کارەکان",bnavReport:"ڕاپۆرت",bnavSettings:"ڕێکخستن",bnavAccount:"هەژمار",
   accountViewTitle:"بژاردەکانی هەژمار و سیستەم",accountPrefLbl:"ڕووکار و زمان",accountTrashLbl:"سڕدراوەکان",
-  lblPaid:"دراوە",lblRem:"ماوە",nothingPaid:"هیچ نەدراوە",addPaidBtn:"✓ زیادکردن",paidPh:"بڕی دراو بنووسە...",
+  lblPaid:"دراوە",lblRem:"ماوە",nothingPaid:"هیچ نەدراوە",addPaidBtn:"زیادکردن",paidPh:"بڕی دراو بنووسە...",
   contractSingle:t=>`عەقدی کاری تەکنیکی - ${t}`,contractAll:"لیستی کارەکانی ئەندازیاری ئۆتۆمەیشن",
   contractSub:"سیستەمی تۆماری کار و ئەندازیاریی ئۆتۆمەیشن",
   pdfDate:"بەروار:",pdfCount:"ژمارە:",pdfTotalFee:"کۆی حەقدەست:",pdfSite:"شوێن:",pdfWorkDate:"بەرواری کار:",
@@ -842,12 +844,12 @@ const SHARED_CKB={
 const I18N={
   ckb:{
     ...SHARED_CKB,
-    langBtn:"🌐 عربي",pdfLangBtn:"🌐 عەقدی عەرەبی",themeLight:"☀️ دۆخی ڕۆژ",themeDark:"🌙 دۆخی شەو",
+    langBtn:"عربي",pdfLangBtn:"عەقدی عەرەبی",themeLight:"دۆخی ڕۆژ",themeDark:"دۆخی شەو",
     accountLbl:"هەژماری چالاک",docTitle:"تۆماری کاری ئەندازیاری ئۆتۆمەیشن | Automation Log",
     settingsTitle:"ڕێکخستنە گشتییەکان",
-    passBtn:"🔑 گۆڕینی وشەی نهێنی",passTitle:"گۆڕینی وشەی نهێنی",
+    passBtn:"گۆڕینی وشەی نهێنی",passTitle:"گۆڕینی وشەی نهێنی",
     lblCurPass:"وشەی نهێنیی ئێستا",lblNewPass:"وشەی نهێنیی نوێ",lblConfirmPass:"دووبارەکردنەوەی وشەی نهێنیی نوێ",
-    savePass:"💾 گۆڕینی پاسۆرد",savingPass:"دەگۆڕدرێت...",
+    savePass:"گۆڕینی پاسۆرد",savingPass:"دەگۆڕدرێت...",
     passMismatch:"وشەی نهێنیی نوێ و دووبارەکردنەوەکەی یەک نین.",
     passShort:"وشەی نهێنیی نوێ دەبێت لانی کەم ٦ پیت یان ژمارە بێت.",
     passWrongCur:"وشەی نهێنیی ئێستا هەڵەیە.",
@@ -855,11 +857,11 @@ const I18N={
     passUpdated:"وشەی نهێنی بە سەرکەوتوویی گۆڕدرا.",
     passErr:"نەتوانرا وشەی نهێنی بگۆڕدرێت: ",
     tabFields:"١. ناوی خانەکان",tabLists:"٢. سیستەم و دۆخەکان",tabContract:"٣. دەستکاری گرێبەست",
-    saveSettings:"💾 پاشەکەوتکردن",resetSettings:"↩️ گەڕاندنەوەی بنەڕەت",
+    saveSettings:"پاشەکەوتکردن",resetSettings:"گەڕاندنەوەی بنەڕەت",
     settingsSaved:"ڕێکخستنە گشتییەکان پاشەکەوت کران و لە هەموو بەشەکان نوێ کرانەوە.",
     settingsReset:"ڕێکخستنەکان گەڕێندرانەوە بۆ دۆخی بنەڕەت.",
     secSystems:"لیستی جۆری سیستەمەکان",secStatuses:"لیستی دۆخەکانی کار",
-    addSystemPh:"سیستەمی نوێ بنووسە...",addStatusPh:"دۆخی نوێ بنووسە...",addItemBtn:"+ زیادکردن",delItemBtn:"🗑️",
+    addSystemPh:"سیستەمی نوێ بنووسە...",addStatusPh:"دۆخی نوێ بنووسە...",addItemBtn:"زیادکردن",delItemBtn:"سڕینەوە",
     cAccHead:"١. سەردێڕ و زانیاریی سەرەوەی گرێبەست",
     cAccTerms:"٢. ناونیشانی بەشەکان و مەرجەکانی گرێبەست",
     cAccSign:"٣. واژۆ و کۆتایی لاپەڕە",
@@ -879,10 +881,10 @@ const I18N={
     loginEmail:"ئیمەیڵ",loginPass:"وشەی نهێنی",loginBtn:"چوونەژوورەوە",loginWait:"چاوەڕێ بە...",
     loginErr:"ئیمەیڵ یان وشەی نهێنی هەڵەیە، تکایە دڵنیابەرەوە و دووبارە هەوڵ بدە.",
     addAria:"تۆمارکردنی کاری نوێ",filterAria:"فلتەرکردن",
-    trashBtn:n=>`🗑️ سەبەتەی سڕدراوەکان (${n})`,trashTitle:"سەبەتەی سڕدراوەکان (ماوەی ٣٠ ڕۆژ)",
-    trashEmpty:"سەبەتەی سڕدراوەکان بەتاڵە.",trashDays:d=>`${d} ڕۆژ ماوە`,restoreBtn:"↩️ گەڕاندنەوە",permDelBtn:"❌ سڕینەوەی یەکجارەکی",
+    trashBtn:n=>`سەبەتەی سڕدراوەکان (${n})`,trashTitle:"سەبەتەی سڕدراوەکان (ماوەی ٣٠ ڕۆژ)",
+    trashEmpty:"سەبەتەی سڕدراوەکان بەتاڵە.",trashDays:d=>`${d} ڕۆژ ماوە`,restoreBtn:"گەڕاندنەوە",permDelBtn:"سڕینەوەی یەکجارەکی",
     restored:"پڕۆژەکە گەڕێندرایەوە بۆ لیستی سەرەکی.",movedTrash:"پڕۆژەکە برایە سەبەتەی سڕدراوەکان.",permDeleted:"پڕۆژەکە بە یەکجاری سڕایەوە.",
-    logout:"🚪 دەرچوون",
+    logout:"دەرچوون",
     reportTitle:"ڕاپۆرت و ئاماری گشتگیر",
     repTabOverview:"گشتی",repTabFinance:"دارایی و قەرز",repTabTech:"تەکنیکی و مەواد",repTabList:"لیستی کارەکان",
     repPdfTitles:{overview:"ڕاپۆرتی گشتیی کارەکان",finance:"ڕاپۆرتی دارایی و قەرز",tech:"ڕاپۆرتی تەکنیکی و مەواد",list:"لیستی کارەکان"},
@@ -894,20 +896,20 @@ const I18N={
     repMatSummary:"کورتەی مەوادی کڕدراو و کێشەکان",repWithMat:"کارەکانی خاوەن مەواد",repWithIssue:"کێشە / چاوەڕێی پارچە",
     repTrashAlert:n=>`ئاگاداری: ${n} تۆمار لە سەبەتەی سڕدراوەکانن و لەم ڕاپۆرتەدا حیساب نەکراون.`,
     repColTitle:"ناونیشان",repColSite:"شوێن",repColDate:"بەروار",repColStatus:"دۆخ",repColFee:"حەقدەست",repColPaid:"دراوە",repColRem:"ماوە",repColMat:"مەوادی کڕدراو",
-    repCsvBtn:"📥 CSV / Excel",repCsvSaved:"فایلی CSV بە سەرکەوتوویی داگیرا.",
+    repCsvBtn:"CSV / Excel",repCsvSaved:"فایلی CSV بە سەرکەوتوویی داگیرا.",
     reportByStatus:"ئامار بەپێی دۆخ",reportBySystem:"ئامار بەپێی جۆری سیستەم",
-    reportToPdf:"📄 PDFـی ئەم بەشە",reportNoItems:"هیچ کارێک بۆ ئەم فلتەرە نییە.",
+    reportToPdf:"PDFـی ئەم بەشە",reportNoItems:"هیچ کارێک بۆ ئەم فلتەرە نییە.",
     searchPh:"گەڕان بەدوای کارگە، ناونیشان، PLC...",allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
     allYears:"هەموو ساڵەکان",clearFilters:"پاککردنەوە",loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
     permErr:"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.",
     connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",
     emptyAll:"هێشتا هیچ کارێک تۆمار نەکراوە. کلیک لە (+) بکە بۆ دەستپێکردن.",emptyFilter:"هیچ تۆمارێک لەگەڵ گەڕانەکەت ناگونجێت.",
-    openDetails:"زیاتر ←",flagFinance:"حیساب و پارە",flagMaterials:"مەوادی کڕدراو",flagDetails:"وردەکاری",flagSolution:"چارەسەر",flagNotes:"تێبینی",
+    openDetails:"زیاتر",flagFinance:"حیساب و پارە",flagMaterials:"مەوادی کڕدراو",flagDetails:"وردەکاری",flagSolution:"چارەسەر",flagNotes:"تێبینی",
     lblSite:"شوێن / کارگە",lblDate:"بەروار",lblSystem:"جۆری سیستەم",lblBrand:"براند و مۆدێل",
     lblAmount:"حەقدەست",lblPayment:"دۆخی پارەدان",
     lblMaterials:"مەوادی کڕدراو",lblDetails:"وردەکاری و کێشە",
     lblSolution:"چارەسەر",lblNotes:"تێبینی",
-    btnPdf:"📄 PDF",btnEdit:"✏️ دەستکاری",btnDel:"🗑️ سڕینەوە",modalAdd:"تۆمارکردنی کاری نوێ",modalEdit:"دەستکاریکردنی تۆمار",
+    btnPdf:"PDF",btnEdit:"دەستکاری",btnDel:"سڕینەوە",modalAdd:"تۆمارکردنی کاری نوێ",modalEdit:"دەستکاریکردنی تۆمار",
     viewModalTitle:"زیاتر",
     fTitle:"ناونیشانی کار / پڕۆژە *",fTitlePh:"نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١",
     fSite:"ناوی کارگە / شوێن / کڕیار *",fSitePh:"نموونە: کارگەی ئاسن - هەولێر",fDate:"بەروار *",fSystem:"جۆری سیستەم",
@@ -923,17 +925,17 @@ const I18N={
     confirmDel:t=>`پڕۆژەی "${t}" دەبرێتە سەبەتەی سڕدراوەکان (تا ٣٠ ڕۆژ). بەردەوام بم؟`,
     confirmPermDel:t=>`دڵنیایت دەتەوێت "${t}" بە یەکجاری بسڕیتەوە؟`,delErr:"نەتوانرا بسڕدرێتەوە: ",
     noPdfData:"هیچ تۆمارێک نییە بۆ دروستکردنی PDF.",pdfModalTitle:"پێشبینین و ناردن و داگرتنی فایلی PDF",
-    pdfDownload:"⬇️ داگرتنی فایلی PDF",pdfDownloading:"دروست دەکرێت...",pdfShare:"📤 شێر / ناردن",pdfSharing:"ئامادە دەکرێت...",
+    pdfDownload:"داگرتنی فایلی PDF",pdfDownloading:"دروست دەکرێت...",pdfShare:"شێر / ناردن",pdfSharing:"ئامادە دەکرێت...",
     pdfShared:"فایلەکە ئامادە کرا بۆ ناردن.",
     pdfShareFallback:"فایلی PDF داگیرا و دەقی عەقدەکە کۆپی کرا؛ ئێستا دەتوانیت لە واتسئەپ یان تێلێگرام بیلکێنیت و بینێریت.",
-    pdfPrint:"🖨️ چاپکردن",pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە."
+    pdfPrint:"چاپکردن",pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە."
   },
   ar:{
     ...SHARED_CKB,
     curDollar:"دولار",curDinar:"دينار",curDual:"مزدوجة",tabAll:"الكل",
     bnavHome:"الأعمال",bnavReport:"التقرير",bnavSettings:"الإعدادات",bnavAccount:"الحساب",
     accountViewTitle:"خيارات الحساب والنظام",accountPrefLbl:"المظهر واللغة",accountTrashLbl:"المحذوفات",
-    lblPaid:"المدفوع",lblRem:"المتبقي",nothingPaid:"لم يُدفع شيء",addPaidBtn:"✓ إضافة",paidPh:"اكتب المبلغ المدفوع...",
+    lblPaid:"المدفوع",lblRem:"المتبقي",nothingPaid:"لم يُدفع شيء",addPaidBtn:"إضافة",paidPh:"اكتب المبلغ المدفوع...",
     contractSingle:t=>`عقد عمل فني - ${t}`,contractAll:"قائمة أعمال هندسة الأتمتة",
     contractSub:"نظام تسجيل الأعمال وهندسة الأتمتة",
     pdfDate:"التاريخ:",pdfCount:"العدد:",pdfTotalFee:"إجمالي الأجور:",pdfSite:"الموقع:",pdfWorkDate:"تاريخ العمل:",
@@ -943,12 +945,12 @@ const I18N={
     pdfTermsTitle:"شروط العقد:",
     signFirst:"الطرف الأول (المهندس)",signSecond:"الطرف الثاني (العميل)",
     pdfFooter:"نظام سجل هندسة الأتمتة (Automation Log)",
-    langBtn:"🌐 کوردی",pdfLangBtn:"🌐 عقد كوردی",themeLight:"☀️ وضع النهار",themeDark:"🌙 وضع الليل",
+    langBtn:"کوردی",pdfLangBtn:"عقد كوردی",themeLight:"وضع النهار",themeDark:"وضع الليل",
     accountLbl:"الحساب النشط",docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",
     settingsTitle:"الإعدادات العامة",
-    passBtn:"🔑 تغيير كلمة المرور",passTitle:"تغيير كلمة المرور",
+    passBtn:"تغيير كلمة المرور",passTitle:"تغيير كلمة المرور",
     lblCurPass:"كلمة المرور الحالية",lblNewPass:"كلمة المرور الجديدة",lblConfirmPass:"تأكيد كلمة المرور الجديدة",
-    savePass:"💾 حفظ كلمة المرور",savingPass:"جاري التغيير...",
+    savePass:"حفظ كلمة المرور",savingPass:"جاري التغيير...",
     passMismatch:"كلمة المرور الجديدة وتأكيدها غير متطابقين.",
     passShort:"يجب أن تتكون كلمة المرور الجديدة من ٦ أحرف أو أرقام على الأقل.",
     passWrongCur:"كلمة المرور الحالية غير صحيحة.",
@@ -956,11 +958,11 @@ const I18N={
     passUpdated:"تم تغيير كلمة المرور بنجاح.",
     passErr:"تعذر تغيير كلمة المرور: ",
     tabFields:"١. أسماء الحقول",tabLists:"٢. الأنظمة والحالات",tabContract:"٣. تعديل العقد",
-    saveSettings:"💾 حفظ الإعدادات",resetSettings:"↩️ استعادة الافتراضي",
+    saveSettings:"حفظ الإعدادات",resetSettings:"استعادة الافتراضي",
     settingsSaved:"تم حفظ الإعدادات العامة وتحديثها في جميع الأقسام.",
     settingsReset:"تمت استعادة الإعدادات إلى الوضع الافتراضي.",
     secSystems:"قائمة أنواع الأنظمة",secStatuses:"قائمة حالات العمل",
-    addSystemPh:"اكتب نظاماً جديداً...",addStatusPh:"اكتب حالة جديدة...",addItemBtn:"+ إضافة",delItemBtn:"🗑️",
+    addSystemPh:"اكتب نظاماً جديداً...",addStatusPh:"اكتب حالة جديدة...",addItemBtn:"إضافة",delItemBtn:"حذف",
     cAccHead:"١. العنوان ومعلومات أعلى العقد",
     cAccTerms:"٢. عناوين الأقسام وشروط العقد",
     cAccSign:"٣. التوقيع ونهاية الصفحة",
@@ -980,10 +982,10 @@ const I18N={
     loginEmail:"البريد الإلكتروني",loginPass:"كلمة المرور",loginBtn:"تسجيل الدخول",loginWait:"يرجى الانتظار...",
     loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
     addAria:"تسجيل عمل جديد",filterAria:"تصفية",
-    trashBtn:n=>`🗑️ سلة المحذوفات (${n})`,trashTitle:"سلة المحذوفات (لمدة ٣٠ يوماً)",
-    trashEmpty:"سلة المحذوفات فارغة.",trashDays:d=>`متبقي ${d} يوم`,restoreBtn:"↩️ استعادة",permDelBtn:"❌ حذف نهائي",
+    trashBtn:n=>`سلة المحذوفات (${n})`,trashTitle:"سلة المحذوفات (لمدة ٣٠ يوماً)",
+    trashEmpty:"سلة المحذوفات فارغة.",trashDays:d=>`متبقي ${d} يوم`,restoreBtn:"استعادة",permDelBtn:"حذف نهائي",
     restored:"تمت استعادة المشروع إلى القائمة الرئيسية.",movedTrash:"تم نقل المشروع إلى سلة المحذوفات.",permDeleted:"تم حذف المشروع نهائياً.",
-    logout:"🚪 تسجيل الخروج",
+    logout:"تسجيل الخروج",
     reportTitle:"التقرير والإحصاءات الشاملة",
     repTabOverview:"تقرير عام",repTabFinance:"تقرير مالي ومتبقي",repTabTech:"تقرير فني ومواد",repTabList:"قائمة الأعمال",
     repPdfTitles:{overview:"التقرير العام للأعمال",finance:"التقرير المالي والمتبقي",tech:"التقرير الفني والمواد",list:"قائمة الأعمال"},
@@ -995,20 +997,20 @@ const I18N={
     repMatSummary:"ملخص المواد والأعطال",repWithMat:"أعمال فيها مواد",repWithIssue:"أعطال / بانتظار قطعة",
     repTrashAlert:n=>`تنبيه: يوجد ${n} سجل في سلة المحذوفات ولم يُحتسب في هذا التقرير.`,
     repColTitle:"العنوان",repColSite:"الموقع",repColDate:"التاريخ",repColStatus:"الحالة",repColFee:"الأجور",repColPaid:"المدفوع",repColRem:"المتبقي",repColMat:"المواد المشتراة",
-    repCsvBtn:"📥 CSV / Excel",repCsvSaved:"تم تحميل ملف CSV بنجاح.",
+    repCsvBtn:"CSV / Excel",repCsvSaved:"تم تحميل ملف CSV بنجاح.",
     reportByStatus:"الإحصاء حسب الحالة",reportBySystem:"الإحصاء حسب نوع النظام",
-    reportToPdf:"📄 PDF هذا القسم",reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",
+    reportToPdf:"PDF هذا القسم",reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",
     searchPh:"بحث عن مصنع، عنوان، PLC...",allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
     allYears:"جميع السنوات",clearFilters:"مسح",loadErr:"تعذر جلب البيانات.",
     permErr:"مشكلة في صلاحيات قاعدة البيانات (Rules): يرجى التأكد في Firebase ضمن Firestore > Rules من وجود allow read, write: if request.auth != null;.",
     connErr:"حدث خطأ في الاتصال بقاعدة البيانات: ",
     emptyAll:"لم يتم تسجيل أي عمل بعد. اضغط على (+) للبدء.",emptyFilter:"لا توجد سجلات مطابقة لبحثك.",
-    openDetails:"المزيد ←",flagFinance:"المالية والدفع",flagMaterials:"مواد مشتراة",flagDetails:"التفاصيل",flagSolution:"الحل",flagNotes:"ملاحظات",
+    openDetails:"المزيد",flagFinance:"المالية والدفع",flagMaterials:"مواد مشتراة",flagDetails:"التفاصيل",flagSolution:"الحل",flagNotes:"ملاحظات",
     lblSite:"الموقع / المصنع",lblDate:"التاريخ",lblSystem:"نوع النظام",lblBrand:"الماركة والموديل",
     lblAmount:"الأجور",lblPayment:"حالة الدفع",
     lblMaterials:"المواد المشتراة",lblDetails:"التفاصيل والأعطال",
     lblSolution:"الحل",lblNotes:"ملاحظات",
-    btnPdf:"📄 PDF",btnEdit:"✏️ تعديل",btnDel:"🗑️ حذف",modalAdd:"تسجيل عمل جديد",modalEdit:"تعديل السجل",
+    btnPdf:"PDF",btnEdit:"تعديل",btnDel:"حذف",modalAdd:"تسجيل عمل جديد",modalEdit:"تعديل السجل",
     viewModalTitle:"المزيد",
     fTitle:"عنوان العمل / المشروع *",fTitlePh:"مثال: برمجة PLC",
     fSite:"اسم المصنع / الموقع / العميل *",fSitePh:"مثال: مصنع أربيل",fDate:"التاريخ *",fSystem:"نوع النظام",
@@ -1024,10 +1026,10 @@ const I18N={
     confirmDel:t=>`پڕۆژەی "${t}" دەبرێتە سەبەتەی سڕدراوەکان (تا ٣٠ ڕۆژ). بەردەوام بم؟`,
     confirmPermDel:t=>`دڵنیایت دەتەوێت "${t}" بە یەکجاری بسڕیتەوە؟`,delErr:"نەتوانرا بسڕدرێتەوە: ",
     noPdfData:"هیچ تۆمارێک نییە بۆ دروستکردنی PDF.",pdfModalTitle:"پێشبینین و ناردن و داگرتنی فایلی PDF",
-    pdfDownload:"⬇️ داگرتنی فایلی PDF",pdfDownloading:"دروست دەکرێت...",pdfShare:"📤 شێر / ناردن",pdfSharing:"ئامادە دەکرێت...",
+    pdfDownload:"داگرتنی فایلی PDF",pdfDownloading:"دروست دەکرێت...",pdfShare:"شێر / ناردن",pdfSharing:"ئامادە دەکرێت...",
     pdfShared:"فایلەکە ئامادە کرا بۆ ناردن.",
     pdfShareFallback:"فایلی PDF داگیرا و دەقی عەقدەکە کۆپی کرا؛ ئێستا دەتوانیت لە واتسئەپ یان تێلێگرام بیلکێنیت و بینێریت.",
-    pdfPrint:"🖨️ چاپکردن",pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە."
+    pdfPrint:"چاپکردن",pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە."
   }
 };
 
@@ -1055,6 +1057,7 @@ function switchView(viewName){
   if(viewName==="report")renderReportView();
   if(viewName==="settings"){draftSys=[...getSystems()];draftSt=[...getStatuses()];renderSettingsTabs();}
   if(viewName==="account")updateTrashCount();
+  refreshIcons();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1077,6 +1080,7 @@ function openPasswordModal(){
   $("password-form").reset();
   const fb=$("password-feedback");fb.textContent="";fb.className="alert hidden";
   $("password-modal").classList.remove("hidden");
+  refreshIcons();
 }
 const closePasswordModal=()=>$("password-modal").classList.add("hidden");
 $("btn-open-password").onclick=openPasswordModal;
@@ -1112,16 +1116,19 @@ $("password-form").addEventListener("submit",async e=>{
     else if(err?.code==="auth/weak-password")showPassFeedback(d.passWeak);
     else showPassFeedback(d.passErr+(err?.message||""));
   }finally{
-    setBtn(btn,d.savePass,false);
+    setBtn(btn,d.savePass,false,"save");
   }
 });
 
 function applyTheme(){
   document.body.classList.toggle("dark-mode",theme==="dark");
-  const label=theme==="dark"?t().themeLight:t().themeDark;
-  document.querySelectorAll(".js-theme").forEach(b=>b.textContent=label);
+  const isDark=theme==="dark";
+  const label=isDark?t().themeLight:t().themeDark;
+  const icoName=isDark?"sun":"moon";
+  document.querySelectorAll(".js-theme").forEach(b=>{b.innerHTML=btnContent(icoName,label,14);});
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute("content",theme==="dark"?"#120e1f":"#f8f7fc");
+  if(meta)meta.setAttribute("content",isDark?"#120e1f":"#f8f7fc");
+  refreshIcons();
 }
 document.querySelectorAll(".js-theme").forEach(b=>b.onclick=()=>{theme=theme==="light"?"dark":"light";localStorage.setItem(KEYS.theme,theme);applyTheme();});
 
@@ -1305,7 +1312,7 @@ function readAmountFormValues(){
 const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText(labelIdForKey(k),fieldLabel(k)));
 function updateTrashCount(){
   const cnt=trashLogs().length;
-  setText("btn-open-trash",t().trashBtn(cnt));
+  setBtnIcon("btn-open-trash","trash-2",t().trashBtn(cnt),14);
   $("bnav-trash-dot").classList.toggle("hidden",cnt===0);
 }
 
@@ -1385,8 +1392,8 @@ function getFilteredReportLogs(){
 function renderReportView(){
   const d=t();
   setText("report-view-title",d.reportTitle);
-  setText("btn-report-to-pdf",d.reportToPdf);
-  setText("btn-report-csv",d.repCsvBtn);
+  setBtnIcon("btn-report-to-pdf","file-down",d.reportToPdf,14);
+  setBtnIcon("btn-report-csv","download",d.repCsvBtn,14);
 
   const years=getAvailableYears(),statuses=getStatuses(),systems=getSystems(),sites=getAvailableSites();
   const list=getFilteredReportLogs();
@@ -1405,173 +1412,70 @@ function renderReportView(){
   }
 
   const trashCount=trashLogs().length;
-  const trashAlertHtml=trashCount?`<div class="report-trash-note">${esc(d.repTrashAlert(trashCount))}</div>`:"";
+  const trashAlertHtml=trashCount?`<div class="report-trash-note">${ico("alert-triangle",14)} ${esc(d.repTrashAlert(trashCount))}</div>`:"";
 
   let tabBodyHtml="";
   if(reportTab==="overview"){
     const stRows=statuses.map(s=>`<div class="report-row"><span class="auto-dir">${esc(trSt(s))}</span><strong>${list.filter(l=>l.status===s).length}</strong></div>`).join("");
     const sysRows=systems.map(s=>`<div class="report-row"><span class="auto-dir">${esc(trSys(s))}</span><strong>${list.filter(l=>l.system===s).length}</strong></div>`).join("");
-    tabBodyHtml=`
-      ${compareHtml}
-      <div class="report-breakdown-grid">
-        <div class="report-box"><h4>${esc(d.reportByStatus)}</h4>${stRows}</div>
-        <div class="report-box"><h4>${esc(d.reportBySystem)}</h4>${sysRows}</div>
-      </div>
-      ${trashAlertHtml}
-    `;
+    tabBodyHtml=`${compareHtml}<div class="report-breakdown-grid"><div class="report-box"><h4>${esc(d.reportByStatus)}</h4>${stRows}</div><div class="report-box"><h4>${esc(d.reportBySystem)}</h4>${sysRows}</div></div>${trashAlertHtml}`;
   }else if(reportTab==="finance"){
     const debRows=m.debtors.length
       ?m.debtors.map(({log:l,pay})=>`<div class="report-row clickable-row" data-open-id="${esc(l.id)}"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)}</span><span class="report-kpi-red">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`).join("")
       :`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
-    tabBodyHtml=`
-      <div class="report-breakdown-grid">
-        <div class="report-box">
-          <h4>${esc(d.repCollectionRate)}</h4>
-          <div class="report-row"><span>${esc(d.curDollar)}</span><strong class="report-kpi-green">${m.rateUsd}%</strong></div>
-          <div class="report-row"><span>${esc(d.curDinar)}</span><strong class="report-kpi-green">${m.rateIqd}%</strong></div>
-          <div class="report-row"><span>${esc(d.repPayPaidFull)}</span><strong>${m.paidFull}</strong></div>
-          <div class="report-row"><span>${esc(d.repPayPartial)}</span><strong>${m.paidPartial}</strong></div>
-          <div class="report-row"><span>${esc(d.repPayNone)}</span><strong>${m.paidNone}</strong></div>
-        </div>
-        <div class="report-box"><h4>${esc(d.repDebtorsTitle)} (${m.debtors.length})</h4><div style="max-height:210px;overflow-y:auto">${debRows}</div></div>
-      </div>
-    `;
+    tabBodyHtml=`<div class="report-breakdown-grid"><div class="report-box"><h4>${esc(d.repCollectionRate)}</h4><div class="report-row"><span>${esc(d.curDollar)}</span><strong class="report-kpi-green">${m.rateUsd}%</strong></div><div class="report-row"><span>${esc(d.curDinar)}</span><strong class="report-kpi-green">${m.rateIqd}%</strong></div><div class="report-row"><span>${esc(d.repPayPaidFull)}</span><strong>${m.paidFull}</strong></div><div class="report-row"><span>${esc(d.repPayPartial)}</span><strong>${m.paidPartial}</strong></div><div class="report-row"><span>${esc(d.repPayNone)}</span><strong>${m.paidNone}</strong></div></div><div class="report-box"><h4>${esc(d.repDebtorsTitle)} (${m.debtors.length})</h4><div style="max-height:210px;overflow-y:auto">${debRows}</div></div></div>`;
   }else if(reportTab==="tech"){
-    const siteRows=m.topSites.length
-      ?m.topSites.map(([name,info])=>`<div class="report-row"><span class="auto-dir"><strong>${esc(name)}</strong> (${info.count})</span><span><span class="report-kpi-usd">${esc(fmtMoney(info.USD,"USD"))}</span> · <span class="report-kpi-iqd">${esc(fmtMoney(info.IQD,"IQD"))}</span></span></div>`).join("")
-      :`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
-    const brandRows=m.topBrands.length
-      ?m.topBrands.map(([name,cnt])=>`<div class="report-row"><span class="auto-dir">${esc(name)}</span><strong>${cnt}</strong></div>`).join("")
-      :`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
-    tabBodyHtml=`
-      <div class="report-breakdown-grid">
-        <div class="report-box"><h4>${esc(d.repTopSitesTitle)}</h4>${siteRows}</div>
-        <div class="report-box"><h4>${esc(d.repBrandStatsTitle)}</h4>${brandRows}</div>
-      </div>
-      <div class="report-box">
-        <h4>${esc(d.repMatSummary)}</h4>
-        <div class="report-row"><span>${esc(d.repWithMat)}</span><strong>${m.withMat}</strong></div>
-        <div class="report-row"><span>${esc(d.repWithIssue)}</span><strong>${m.withIssue}</strong></div>
-      </div>
-    `;
+    const siteRows=m.topSites.length?m.topSites.map(([name,info])=>`<div class="report-row"><span class="auto-dir"><strong>${esc(name)}</strong> (${info.count})</span><span><span class="report-kpi-usd">${esc(fmtMoney(info.USD,"USD"))}</span> · <span class="report-kpi-iqd">${esc(fmtMoney(info.IQD,"IQD"))}</span></span></div>`).join(""):`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
+    const brandRows=m.topBrands.length?m.topBrands.map(([name,cnt])=>`<div class="report-row"><span class="auto-dir">${esc(name)}</span><strong>${cnt}</strong></div>`).join(""):`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
+    tabBodyHtml=`<div class="report-breakdown-grid"><div class="report-box"><h4>${esc(d.repTopSitesTitle)}</h4>${siteRows}</div><div class="report-box"><h4>${esc(d.repBrandStatsTitle)}</h4>${brandRows}</div></div><div class="report-box"><h4>${esc(d.repMatSummary)}</h4><div class="report-row"><span>${esc(d.repWithMat)}</span><strong>${m.withMat}</strong></div><div class="report-row"><span>${esc(d.repWithIssue)}</span><strong>${m.withIssue}</strong></div></div>`;
   }else{
     const rowsHtml=list.length?list.map(l=>{
       const feeTxt=formatFeeDisplay(l)||"-";
       const pay=getLogPaymentSummary(l,lang);
       const matTxt=(l.materials||"").trim()||"-";
-      return `<tr class="clickable-row" data-open-id="${esc(l.id)}">
-        <td><strong class="auto-dir">${esc(l.title)}</strong></td>
-        <td class="auto-dir">${esc(l.site)}</td>
-        <td>${dateTag(l.date)}</td>
-        <td><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></td>
-        <td class="report-kpi-usd">${esc(feeTxt)}</td>
-        <td class="${pay.hasPaid?"report-kpi-green":"report-kpi-red"}">${esc(pay.paidText)}</td>
-        <td class="${pay.hasRem?"report-kpi-red":"report-kpi-green"}">${esc(pay.remText)}</td>
-        <td class="report-mat-cell auto-dir">${esc(matTxt)}</td>
-      </tr>`;
+      return `<tr class="clickable-row" data-open-id="${esc(l.id)}"><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site)}</td><td>${dateTag(l.date)}</td><td><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></td><td class="report-kpi-usd">${esc(feeTxt)}</td><td class="${pay.hasPaid?"report-kpi-green":"report-kpi-red"}">${esc(pay.paidText)}</td><td class="${pay.hasRem?"report-kpi-red":"report-kpi-green"}">${esc(pay.remText)}</td><td class="report-mat-cell auto-dir">${esc(matTxt)}</td></tr>`;
     }).join(""):`<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px">${esc(d.reportNoItems)}</td></tr>`;
-
-    tabBodyHtml=`
-      <div class="report-table-wrap">
-        <table class="report-table">
-          <thead>
-            <tr>
-              <th>${esc(d.repColTitle)}</th>
-              <th>${esc(d.repColSite)}</th>
-              <th>${esc(d.repColDate)}</th>
-              <th>${esc(d.repColStatus)}</th>
-              <th>${esc(d.repColFee)}</th>
-              <th>${esc(d.repColPaid)}</th>
-              <th>${esc(d.repColRem)}</th>
-              <th>${esc(d.repColMat)}</th>
-            </tr>
-          </thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-      </div>
-    `;
+    tabBodyHtml=`<div class="report-table-wrap"><table class="report-table"><thead><tr><th>${esc(d.repColTitle)}</th><th>${esc(d.repColSite)}</th><th>${esc(d.repColDate)}</th><th>${esc(d.repColStatus)}</th><th>${esc(d.repColFee)}</th><th>${esc(d.repColPaid)}</th><th>${esc(d.repColRem)}</th><th>${esc(d.repColMat)}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
   }
 
   $("report-view-body").innerHTML=`
     <div class="report-filters-grid">
-      <select id="rep-year">
-        <option value="">${esc(d.allYears)}</option>
-        ${years.map(y=>`<option value="${esc(y)}"${reportFilters.year===y?" selected":""}>${esc(y)}</option>`).join("")}
-      </select>
-      <select id="rep-status">
-        <option value="">${esc(d.allStatuses)}</option>
-        ${statuses.map(s=>`<option value="${esc(s)}"${reportFilters.status===s?" selected":""}>${esc(trSt(s))}</option>`).join("")}
-      </select>
-      <select id="rep-system">
-        <option value="">${esc(d.allSystems)}</option>
-        ${systems.map(s=>`<option value="${esc(s)}"${reportFilters.system===s?" selected":""}>${esc(trSys(s))}</option>`).join("")}
-      </select>
-      <select id="rep-site">
-        <option value="">${esc(d.repAllSites)}</option>
-        ${sites.map(s=>`<option value="${esc(s)}"${reportFilters.site===s?" selected":""}>${esc(s)}</option>`).join("")}
-      </select>
+      <select id="rep-year"><option value="">${esc(d.allYears)}</option>${years.map(y=>`<option value="${esc(y)}"${reportFilters.year===y?" selected":""}>${esc(y)}</option>`).join("")}</select>
+      <select id="rep-status"><option value="">${esc(d.allStatuses)}</option>${statuses.map(s=>`<option value="${esc(s)}"${reportFilters.status===s?" selected":""}>${esc(trSt(s))}</option>`).join("")}</select>
+      <select id="rep-system"><option value="">${esc(d.allSystems)}</option>${systems.map(s=>`<option value="${esc(s)}"${reportFilters.system===s?" selected":""}>${esc(trSys(s))}</option>`).join("")}</select>
+      <select id="rep-site"><option value="">${esc(d.repAllSites)}</option>${sites.map(s=>`<option value="${esc(s)}"${reportFilters.site===s?" selected":""}>${esc(s)}</option>`).join("")}</select>
     </div>
     <div class="report-filters-grid2">
       <input type="date" id="rep-from" dir="ltr" value="${esc(reportFilters.from)}" title="${esc(d.repFrom)}"/>
       <input type="date" id="rep-to" dir="ltr" value="${esc(reportFilters.to)}" title="${esc(d.repTo)}"/>
-      <select id="rep-pay-filter">
-        <option value="">${esc(d.repPayAll)}</option>
-        <option value="paid_full"${reportFilters.payFilter==="paid_full"?" selected":""}>${esc(d.repPayPaidFull)}</option>
-        <option value="partial"${reportFilters.payFilter==="partial"?" selected":""}>${esc(d.repPayPartial)}</option>
-        <option value="none"${reportFilters.payFilter==="none"?" selected":""}>${esc(d.repPayNone)}</option>
-        <option value="has_rem"${reportFilters.payFilter==="has_rem"?" selected":""}>${esc(d.repPayHasRem)}</option>
-      </select>
+      <select id="rep-pay-filter"><option value="">${esc(d.repPayAll)}</option><option value="paid_full"${reportFilters.payFilter==="paid_full"?" selected":""}>${esc(d.repPayPaidFull)}</option><option value="partial"${reportFilters.payFilter==="partial"?" selected":""}>${esc(d.repPayPartial)}</option><option value="none"${reportFilters.payFilter==="none"?" selected":""}>${esc(d.repPayNone)}</option><option value="has_rem"${reportFilters.payFilter==="has_rem"?" selected":""}>${esc(d.repPayHasRem)}</option></select>
       <button type="button" id="btn-rep-clear" class="btn btn-secondary btn-sm">${esc(d.clearFilters)}</button>
     </div>
-
     <div class="report-kpi-grid">
-      <div class="report-kpi-card">
-        <div class="report-kpi-lbl">${esc(d.reportTotalJobs)}</div>
-        <div class="report-kpi-num">${list.length}</div>
-      </div>
-      <div class="report-kpi-card">
-        <div class="report-kpi-lbl">${esc(d.reportTotalFee)}</div>
-        <div class="report-kpi-sub">
-          <span class="report-kpi-usd">${esc(fmtMoney(m.fee.USD,"USD"))}</span>
-          <span class="report-kpi-iqd">${esc(fmtMoney(m.fee.IQD,"IQD"))}</span>
-        </div>
-      </div>
-      <div class="report-kpi-card">
-        <div class="report-kpi-lbl">${esc(d.reportTotalPaid)}</div>
-        <div class="report-kpi-sub">
-          <span class="report-kpi-green">${esc(fmtMoney(m.paid.USD,"USD"))}</span>
-          <span class="report-kpi-green">${esc(fmtMoney(m.paid.IQD,"IQD"))}</span>
-        </div>
-      </div>
-      <div class="report-kpi-card">
-        <div class="report-kpi-lbl">${esc(d.reportTotalRem)}</div>
-        <div class="report-kpi-sub">
-          <span class="report-kpi-red">${esc(fmtMoney(m.rem.USD,"USD"))}</span>
-          <span class="report-kpi-red">${esc(fmtMoney(m.rem.IQD,"IQD"))}</span>
-        </div>
-      </div>
+      <div class="report-kpi-card"><div class="report-kpi-lbl">${esc(d.reportTotalJobs)}</div><div class="report-kpi-num">${list.length}</div></div>
+      <div class="report-kpi-card"><div class="report-kpi-lbl">${esc(d.reportTotalFee)}</div><div class="report-kpi-sub"><span class="report-kpi-usd">${esc(fmtMoney(m.fee.USD,"USD"))}</span><span class="report-kpi-iqd">${esc(fmtMoney(m.fee.IQD,"IQD"))}</span></div></div>
+      <div class="report-kpi-card"><div class="report-kpi-lbl">${esc(d.reportTotalPaid)}</div><div class="report-kpi-sub"><span class="report-kpi-green">${esc(fmtMoney(m.paid.USD,"USD"))}</span><span class="report-kpi-green">${esc(fmtMoney(m.paid.IQD,"IQD"))}</span></div></div>
+      <div class="report-kpi-card"><div class="report-kpi-lbl">${esc(d.reportTotalRem)}</div><div class="report-kpi-sub"><span class="report-kpi-red">${esc(fmtMoney(m.rem.USD,"USD"))}</span><span class="report-kpi-red">${esc(fmtMoney(m.rem.IQD,"IQD"))}</span></div></div>
     </div>
-
     <div class="report-tabs">
       <button type="button" class="tab-btn${reportTab==="overview"?" active":""}" data-rtab="overview">${esc(d.repTabOverview)}</button>
       <button type="button" class="tab-btn${reportTab==="finance"?" active":""}" data-rtab="finance">${esc(d.repTabFinance)}</button>
       <button type="button" class="tab-btn${reportTab==="tech"?" active":""}" data-rtab="tech">${esc(d.repTabTech)}</button>
       <button type="button" class="tab-btn${reportTab==="list"?" active":""}" data-rtab="list">${esc(d.repTabList)} (${list.length})</button>
     </div>
-
     ${tabBodyHtml}
   `;
 
   const bindF=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{reportFilters[key]=el.value;renderReportView();};};
   bindF("rep-year","year");bindF("rep-status","status");bindF("rep-system","system");
   bindF("rep-site","site");bindF("rep-from","from");bindF("rep-to","to");bindF("rep-pay-filter","payFilter");
-
   $("btn-rep-clear").onclick=()=>{reportFilters={year:"",status:"",system:"",site:"",payFilter:"",from:"",to:""};renderReportView();};
   $("report-view-body").querySelectorAll("[data-rtab]").forEach(b=>b.onclick=()=>{reportTab=b.dataset.rtab;renderReportView();});
   $("report-view-body").querySelectorAll("[data-open-id]").forEach(el=>el.onclick=()=>{
     const found=activeLogs().find(x=>x.id===el.dataset.openId);
     if(found)openViewModal(found);
   });
+  refreshIcons();
 }
 
 $("btn-report-csv").onclick=()=>{
@@ -1602,65 +1506,23 @@ function renderSettingsTabs(){
   const d=t(),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{};
   setText("settings-view-title",d.settingsTitle);
   setText("tab-btn-fields",d.tabFields);setText("tab-btn-lists",d.tabLists);setText("tab-btn-contract",d.tabContract);
-  setText("btn-reset-settings",d.resetSettings);setText("btn-save-settings",d.saveSettings);
+  setBtnIcon("btn-reset-settings","rotate-ccw",d.resetSettings,14);
+  setBtnIcon("btn-save-settings","save",d.saveSettings,14);
 
   $("tab-panel-fields").innerHTML=FIELD_KEYS.map(k=>`<div class="form-group" style="margin-bottom:10px"><label for="set-lbl-${k}">${esc(d[k])}</label><input type="text" id="set-lbl-${k}" class="auto-dir" value="${esc(customLbl[k]||d[k])}"/></div>`).join("");
 
-  const listBlock=(items,type,ph,addId,listId)=>items.map((val,idx)=>`<div class="set-list-row" data-type="${type}" data-idx="${idx}"><input type="text" class="auto-dir set-item-inp" value="${esc(val)}"/><button type="button" class="btn btn-danger btn-sm set-item-del">${esc(d.delItemBtn)}</button></div>`).join("")+`<div class="set-add-row"><input type="text" id="${addId}" class="auto-dir" placeholder="${esc(ph)}"/><button type="button" id="${listId}" class="btn btn-primary btn-sm">${esc(d.addItemBtn)}</button></div>`;
+  const listBlock=(items,type,ph,addId,listId)=>items.map((val,idx)=>`<div class="set-list-row" data-type="${type}" data-idx="${idx}"><input type="text" class="auto-dir set-item-inp" value="${esc(val)}"/><button type="button" class="btn btn-danger btn-sm set-item-del" aria-label="${esc(d.delItemBtn)}">${ico("trash-2",14)}</button></div>`).join("")+`<div class="set-add-row"><input type="text" id="${addId}" class="auto-dir" placeholder="${esc(ph)}"/><button type="button" id="${listId}" class="btn btn-primary btn-sm">${btnContent("plus",d.addItemBtn,14)}</button></div>`;
   $("tab-panel-lists").innerHTML=`<div class="set-sec-title">${esc(d.secSystems)}</div><div id="set-sys-list">${listBlock(draftSys,"sys",d.addSystemPh,"new-sys-inp","btn-add-sys")}</div><div class="set-sec-title">${esc(d.secStatuses)}</div><div id="set-st-list">${listBlock(draftSt,"st",d.addStatusPh,"new-st-inp","btn-add-st")}</div>`;
 
   const cField=(id,lbl,val,ph)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><input type="text" id="${id}" class="auto-dir" value="${esc(val||"")}" placeholder="${esc(ph)}"/></div>`;
   const cArea=(id,lbl,val,ph,rows=3)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><textarea id="${id}" class="auto-dir" style="min-height:${rows*26}px" placeholder="${esc(ph)}">${esc(val||"")}</textarea></div>`;
   const showTotalChecked=cfg.showTotal!==false?" checked":"";
-
-  const secLabelsHtml=PDF_SEC_KEYS.map(k=>{
-    const defTitle=d[k.replace("f","lbl")];
-    return `<div class="form-group" style="margin-bottom:8px"><label for="c-sec-${k}">${esc(defTitle)}</label><input type="text" id="c-sec-${k}" class="auto-dir" value="${esc(secLbls[k]||"")}" placeholder="${esc(defTitle)}"/></div>`;
-  }).join("");
+  const secLabelsHtml=PDF_SEC_KEYS.map(k=>{const defTitle=d[k.replace("f","lbl")];return `<div class="form-group" style="margin-bottom:8px"><label for="c-sec-${k}">${esc(defTitle)}</label><input type="text" id="c-sec-${k}" class="auto-dir" value="${esc(secLbls[k]||"")}" placeholder="${esc(defTitle)}"/></div>`;}).join("");
 
   $("tab-panel-contract").innerHTML=`
-    <details class="contract-acc" open>
-      <summary>${esc(d.cAccHead)}</summary>
-      <div class="contract-acc-body">
-        ${cField("c-single-title",d.cSingleTitle,cfg.singleTitle,d.contractSingle("{title}"))}
-        ${cField("c-all-title",d.cAllTitle,cfg.allTitle,d.contractAll)}
-        ${cField("c-sub",d.cSub,cfg.sub,d.contractSub)}
-        ${cArea("c-intro",d.cIntro,cfg.intro,d.cIntroPh,2)}
-        ${cField("c-total-lbl",d.cTotalLbl,cfg.totalLbl,d.pdfTotalFee)}
-        <label class="check-row" for="c-show-total">
-          <input type="checkbox" id="c-show-total"${showTotalChecked}/>
-          <span>${esc(d.cShowTotal)}</span>
-        </label>
-      </div>
-    </details>
-
-    <details class="contract-acc">
-      <summary>${esc(d.cAccTerms)}</summary>
-      <div class="contract-acc-body">
-        ${cField("c-terms-title",d.cTermsTitle,cfg.termsTitle,d.pdfTermsTitle)}
-        ${cArea("c-terms-body",d.cTermsBody,cfg.termsBody,d.cTermsBodyPh,4)}
-        ${cArea("c-handover",d.cHandover,cfg.handover,d.cHandoverPh,2)}
-        <div class="set-sec-title" style="margin-top:12px">${esc(d.cSecLabelsTitle)}</div>
-        <div class="form-grid-2">${secLabelsHtml}</div>
-      </div>
-    </details>
-
-    <details class="contract-acc">
-      <summary>${esc(d.cAccSign)}</summary>
-      <div class="contract-acc-body">
-        <div class="form-grid-2">
-          <div>
-            ${cField("c-sign1",d.cSignFirst,cfg.signFirst,d.signFirst)}
-            ${cArea("c-sign1-sub",d.cSignFirstSub,cfg.signFirstSub,d.cSignFirstSubPh,2)}
-          </div>
-          <div>
-            ${cField("c-sign2",d.cSignSecond,cfg.signSecond,d.signSecond)}
-            ${cArea("c-sign2-sub",d.cSignSecondSub,cfg.signSecondSub,d.cSignSecondSubPh,2)}
-          </div>
-        </div>
-        ${cField("c-footer",d.cFooter,cfg.footer,d.pdfFooter)}
-      </div>
-    </details>
+    <details class="contract-acc" open><summary>${esc(d.cAccHead)}</summary><div class="contract-acc-body">${cField("c-single-title",d.cSingleTitle,cfg.singleTitle,d.contractSingle("{title}"))}${cField("c-all-title",d.cAllTitle,cfg.allTitle,d.contractAll)}${cField("c-sub",d.cSub,cfg.sub,d.contractSub)}${cArea("c-intro",d.cIntro,cfg.intro,d.cIntroPh,2)}${cField("c-total-lbl",d.cTotalLbl,cfg.totalLbl,d.pdfTotalFee)}<label class="check-row" for="c-show-total"><input type="checkbox" id="c-show-total"${showTotalChecked}/><span>${esc(d.cShowTotal)}</span></label></div></details>
+    <details class="contract-acc"><summary>${esc(d.cAccTerms)}</summary><div class="contract-acc-body">${cField("c-terms-title",d.cTermsTitle,cfg.termsTitle,d.pdfTermsTitle)}${cArea("c-terms-body",d.cTermsBody,cfg.termsBody,d.cTermsBodyPh,4)}${cArea("c-handover",d.cHandover,cfg.handover,d.cHandoverPh,2)}<div class="set-sec-title" style="margin-top:12px">${esc(d.cSecLabelsTitle)}</div><div class="form-grid-2">${secLabelsHtml}</div></div></details>
+    <details class="contract-acc"><summary>${esc(d.cAccSign)}</summary><div class="contract-acc-body"><div class="form-grid-2"><div>${cField("c-sign1",d.cSignFirst,cfg.signFirst,d.signFirst)}${cArea("c-sign1-sub",d.cSignFirstSub,cfg.signFirstSub,d.cSignFirstSubPh,2)}</div><div>${cField("c-sign2",d.cSignSecond,cfg.signSecond,d.signSecond)}${cArea("c-sign2-sub",d.cSignSecondSub,cfg.signSecondSub,d.cSignSecondSubPh,2)}</div></div>${cField("c-footer",d.cFooter,cfg.footer,d.pdfFooter)}</div></details>
   `;
 
   const syncDrafts=()=>{
@@ -1670,12 +1532,13 @@ function renderSettingsTabs(){
   $("tab-panel-lists").onclick=ev=>{
     const delBtn=ev.target.closest(".set-item-del");
     if(delBtn){syncDrafts();const row=delBtn.closest(".set-list-row"),idx=Number(row.dataset.idx);if(row.dataset.type==="sys")draftSys.splice(idx,1);else draftSt.splice(idx,1);renderSettingsTabs();return;}
-    if(ev.target.id==="btn-add-sys"||ev.target.id==="btn-add-st"){
+    if(ev.target.closest("#btn-add-sys")||ev.target.closest("#btn-add-st")){
       syncDrafts();
-      const isSys=ev.target.id==="btn-add-sys",v=$(isSys?"new-sys-inp":"new-st-inp").value.trim();
+      const isSys=Boolean(ev.target.closest("#btn-add-sys")),v=$(isSys?"new-sys-inp":"new-st-inp").value.trim();
       if(v){(isSys?draftSys:draftSt).push(v);renderSettingsTabs();}
     }
   };
+  refreshIcons();
 }
 
 $("view-settings").querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=()=>{
@@ -1692,25 +1555,16 @@ $("btn-save-settings").onclick=()=>{
   if(addS)sysRows.push(addS);if(addT)stRows.push(addT);
   saveManagedList(KEYS.sysList,sysRows.length?sysRows:[...DEFAULT_SYSTEMS]);
   saveManagedList(KEYS.stList,stRows.length?stRows:[...DEFAULT_STATUSES]);
-
   const secLabels={};
   PDF_SEC_KEYS.forEach(k=>{const v=$("c-sec-"+k)?.value.trim();if(v)secLabels[k]=v;});
-
   localStorage.setItem(KEYS.contract,JSON.stringify({
-    singleTitle:$("c-single-title")?.value.trim()||"",
-    allTitle:$("c-all-title")?.value.trim()||"",
-    sub:$("c-sub")?.value.trim()||"",
-    intro:$("c-intro")?.value.trim()||"",
-    totalLbl:$("c-total-lbl")?.value.trim()||"",
-    showTotal:$("c-show-total")?$("c-show-total").checked:true,
-    termsTitle:$("c-terms-title")?.value.trim()||"",
-    termsBody:$("c-terms-body")?.value.trim()||"",
-    handover:$("c-handover")?.value.trim()||"",
-    secLabels,
-    signFirst:$("c-sign1")?.value.trim()||"",
-    signFirstSub:$("c-sign1-sub")?.value.trim()||"",
-    signSecond:$("c-sign2")?.value.trim()||"",
-    signSecondSub:$("c-sign2-sub")?.value.trim()||"",
+    singleTitle:$("c-single-title")?.value.trim()||"",allTitle:$("c-all-title")?.value.trim()||"",
+    sub:$("c-sub")?.value.trim()||"",intro:$("c-intro")?.value.trim()||"",
+    totalLbl:$("c-total-lbl")?.value.trim()||"",showTotal:$("c-show-total")?$("c-show-total").checked:true,
+    termsTitle:$("c-terms-title")?.value.trim()||"",termsBody:$("c-terms-body")?.value.trim()||"",
+    handover:$("c-handover")?.value.trim()||"",secLabels,
+    signFirst:$("c-sign1")?.value.trim()||"",signFirstSub:$("c-sign1-sub")?.value.trim()||"",
+    signSecond:$("c-sign2")?.value.trim()||"",signSecondSub:$("c-sign2-sub")?.value.trim()||"",
     footer:$("c-footer")?.value.trim()||""
   }));
   refreshLiveViews();showAlert(t().settingsSaved);
@@ -1725,32 +1579,35 @@ $("btn-reset-settings").onclick=()=>{
 function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir="rtl";document.title=t().docTitle;
   const d=t();
-  document.querySelectorAll(".js-lang").forEach(b=>b.textContent=d.langBtn);
+  document.querySelectorAll(".js-lang").forEach(b=>{b.innerHTML=btnContent("globe",d.langBtn,14);});
   setText("bnav-lbl-home",d.bnavHome);setText("bnav-lbl-report",d.bnavReport);
   setText("bnav-lbl-settings",d.bnavSettings);setText("bnav-lbl-account",d.bnavAccount);
   setText("account-view-title",d.accountViewTitle);setText("account-lbl",d.accountLbl);
   setText("account-pref-lbl",d.accountPrefLbl);setText("account-trash-lbl",d.accountTrashLbl);
-  setText("btn-open-password",d.passBtn);
+  setBtnIcon("btn-open-password","key-round",d.passBtn,14);
   setText("password-modal-title",d.passTitle);setText("lbl-cur-pass",d.lblCurPass);
   setText("lbl-new-pass",d.lblNewPass);setText("lbl-confirm-pass",d.lblConfirmPass);
-  setText("btn-save-password",d.savePass);setText("btn-cancel-password",d.cancel);
+  setBtnIcon("btn-save-password","save",d.savePass,14);setText("btn-cancel-password",d.cancel);
   setText("login-title",d.loginTitle);setText("login-sub",d.loginSub);
-  setText("lbl-login-email",d.loginEmail);setText("lbl-login-pass",d.loginPass);setText("login-btn",d.loginBtn);
+  setText("lbl-login-email",d.loginEmail);setText("lbl-login-pass",d.loginPass);
+  setBtnIcon("login-btn","log-in",d.loginBtn,15);
   $("btn-toggle-filter").setAttribute("aria-label",d.filterAria);$("btn-toggle-filter").title=d.filterAria;
   $("bnav-add").setAttribute("aria-label",d.addAria);$("bnav-add").title=d.addAria;
-  setText("trash-modal-title",d.trashTitle);updateTrashCount();setText("btn-logout",d.logout);
+  setText("trash-modal-title",d.trashTitle);updateTrashCount();
+  setBtnIcon("btn-logout","log-out",d.logout,14);
   setText("lbl-dual-usd",d.curDollar);setText("lbl-dual-iqd",d.curDinar);
   setText("lbl-paid-title",d.lblPaid);setText("lbl-rem-title",d.lblRem);
-  setText("btn-confirm-add-paid",d.addPaidBtn);$("paid-add-input").placeholder=d.paidPh;
+  setBtnIcon("btn-confirm-add-paid","check",d.addPaidBtn,13);$("paid-add-input").placeholder=d.paidPh;
   $("f-amount-usd").placeholder=d.fDualUsdPh;$("f-amount-iqd").placeholder=d.fDualIqdPh;
   $("search-input").placeholder=d.searchPh;setText("btn-clear-filters",d.clearFilters);
   const phMap={"f-title":d.fTitlePh,"f-site":d.fSitePh,"f-brand":d.fBrandPh,"f-materials":d.fMaterialsPh,"f-details":d.fDetailsPh,"f-solution":d.fSolutionPh,"f-notes":d.fNotesPh};
   Object.entries(phMap).forEach(([id,v])=>{if($(id))$(id).placeholder=v;});
-  setText("btn-cancel-modal",d.cancel);setText("btn-save-log",d.save);setText("btn-view-pdf",d.btnPdf);setText("btn-view-edit",d.btnEdit);setText("btn-view-delete",d.btnDel);
-  setText("pdf-modal-title",d.pdfModalTitle);setText("btn-download-pdf",d.pdfDownload);setText("btn-share-pdf",d.pdfShare);setText("btn-print-pdf",d.pdfPrint);
+  setText("btn-cancel-modal",d.cancel);setBtnIcon("btn-save-log","cloud-upload",d.save,15);
+  setBtnIcon("btn-view-pdf","file-down",d.btnPdf,14);setBtnIcon("btn-view-edit","pencil",d.btnEdit,14);setBtnIcon("btn-view-delete","trash-2",d.btnDel,14);
+  setText("pdf-modal-title",d.pdfModalTitle);
+  setBtnIcon("btn-download-pdf","download",d.pdfDownload,14);setBtnIcon("btn-share-pdf","share-2",d.pdfShare,14);setBtnIcon("btn-print-pdf","printer",d.pdfPrint,14);
   if(!$("login-error").classList.contains("hidden"))setText("login-error",d.loginErr);
-  applyTheme();refreshLiveViews();
-  if(window.lucide)lucide.createIcons();
+  applyTheme();refreshLiveViews();refreshIcons();
 }
 
 document.querySelectorAll(".js-lang").forEach(b=>b.onclick=()=>{lang=lang==="ckb"?"ar":"ckb";pdfLang=lang;localStorage.setItem(KEYS.lang,lang);applyLang();});
@@ -1760,7 +1617,7 @@ $("login-form").addEventListener("submit",async e=>{
   const btn=$("login-btn");setBtn(btn,t().loginWait,true);
   try{await signInWithEmailAndPassword(auth,$("login-email").value.trim(),$("login-password").value);}
   catch{setText("login-error",t().loginErr);$("login-error").classList.remove("hidden");}
-  finally{setBtn(btn,t().loginBtn,false);}
+  finally{setBtn(btn,t().loginBtn,false,"log-in");}
 });
 $("btn-logout").onclick=async()=>{await signOut(auth);};
 
@@ -1782,12 +1639,10 @@ function renderStatusTabs(){
   const act=activeLogs(),selectedSt=$("filter-status").value,d=t();
   const extraStatuses=[...new Set(act.map(l=>l.status).filter(Boolean).filter(s=>!getStatuses().includes(s)))];
   const allStList=[...getStatuses(),...extraStatuses];
-
   const allTab=`<button type="button" role="tab" aria-selected="${selectedSt===""}" class="status-tab${selectedSt===""?" active":""}" data-st=""><span>${esc(d.tabAll)}</span><span class="status-tab-count">${act.length}</span></button>`;
   const stTabs=allStList.map(st=>{
     const cnt=act.filter(l=>l.status===st).length;
-    const isAct=selectedSt===st;
-    return `<button type="button" role="tab" aria-selected="${isAct}" class="status-tab${isAct?" active":""}" data-st="${esc(st)}"><span class="auto-dir">${esc(trSt(st))}</span><span class="status-tab-count">${cnt}</span></button>`;
+    return `<button type="button" role="tab" aria-selected="${selectedSt===st}" class="status-tab${selectedSt===st?" active":""}" data-st="${esc(st)}"><span class="auto-dir">${esc(trSt(st))}</span><span class="status-tab-count">${cnt}</span></button>`;
   }).join("");
   $("status-tabs-bar").innerHTML=allTab+stTabs;
 }
@@ -1798,15 +1653,12 @@ $("status-tabs-bar").addEventListener("click",e=>{
   syncSearchAndFilterUI();renderStatsAndLogs();
 });
 
-function renderStatsAndLogs(){
-  updateTrashCount();renderStatusTabs();renderLogs();
-}
+function renderStatsAndLogs(){updateTrashCount();renderStatusTabs();renderLogs();}
 
 onAuthStateChanged(auth,user=>{
   if(user){
     $("login-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");
-    setText("user-email-display",user.email);switchView(currentView);renderSkeletons();
-    if(window.lucide)lucide.createIcons();
+    setText("user-email-display",user.email);switchView(currentView);renderSkeletons();refreshIcons();
     unsub=onSnapshot(query(logsRef,orderBy("createdAt","desc")),snap=>{
       allLogs=snap.docs.map(d=>({id:d.id,...d.data()}));
       purgeExpiredTrash(trashLogs());populateSelects();renderStatsAndLogs();
@@ -1829,20 +1681,17 @@ onAuthStateChanged(auth,user=>{
 
 const getFiltered=()=>{
   const q=$("search-input").value.trim().toLowerCase();
-  const sys=$("filter-system").value;
-  const st=$("filter-status").value;
-  const yr=$("filter-year").value;
+  const sys=$("filter-system").value,st=$("filter-status").value,yr=$("filter-year").value;
   return activeLogs().filter(l=>{
     if(sys&&l.system!==sys)return false;
     if(st&&l.status!==st)return false;
     if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
     if(!q)return true;
-    const payCkb=getLogPaymentSummary(l,"ckb").fullText;
-    const payAr=getLogPaymentSummary(l,"ar").fullText;
+    const payCkb=getLogPaymentSummary(l,"ckb").fullText,payAr=getLogPaymentSummary(l,"ar").fullText;
     return [l.title,l.site,l.brand,formatFeeDisplay(l,"ckb"),formatFeeDisplay(l,"ar"),payCkb,payAr,l.payment,l.materials,l.details,l.solution,l.notes,l.date,fmtDate(l.date),trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
   });
 };
-const metaPills=l=>`<span class="meta-pill auto-dir">📍 ${esc(l.site)}</span><span class="meta-pill">📅 ${dateTag(l.date)}</span><span class="meta-pill auto-dir">⚡ ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">🔧 ${esc(l.brand)}</span>`:""}`;
+const metaPills=l=>`<span class="meta-pill auto-dir">${ico("map-pin",12)} ${esc(l.site)}</span><span class="meta-pill">${ico("calendar",12)} ${dateTag(l.date)}</span><span class="meta-pill auto-dir">${ico("cpu",12)} ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">${ico("wrench",12)} ${esc(l.brand)}</span>`:""}`;
 
 function renderLogs(){
   const list=getFiltered(),d=t(),act=activeLogs();
@@ -1851,20 +1700,21 @@ function renderLogs(){
     const feeTxt=formatFeeDisplay(l,lang);
     const pay=getLogPaymentSummary(l,lang);
     const flags=[];
-    if(feeTxt)flags.push(`<span class="mini-flag" dir="auto">💰 ${esc(feeTxt)}</span>`);
+    if(feeTxt)flags.push(`<span class="mini-flag" dir="auto">${ico("wallet",11)} ${esc(feeTxt)}</span>`);
     if(feeTxt||pay.hasPaid||pay.legacyText){
-      if(pay.legacyText)flags.push(`<span class="mini-flag" dir="auto">💳 ${esc(pay.legacyText)}</span>`);
+      if(pay.legacyText)flags.push(`<span class="mini-flag" dir="auto">${ico("credit-card",11)} ${esc(pay.legacyText)}</span>`);
       else{
         flags.push(`<span class="mini-flag ${pay.hasPaid?"mini-flag-green":"mini-flag-red"}" dir="auto">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span>`);
         if(pay.hasRem)flags.push(`<span class="mini-flag mini-flag-red" dir="auto">${esc(d.lblRem)}: ${esc(pay.remText)}</span>`);
       }
     }
-    if(l.materials)flags.push(`<span class="mini-flag" dir="auto">🛒 ${esc(d.flagMaterials)}</span>`);
-    if(l.details)flags.push(`<span class="mini-flag" dir="auto">📋 ${esc(d.flagDetails)}</span>`);
-    if(l.solution)flags.push(`<span class="mini-flag" dir="auto">✅ ${esc(d.flagSolution)}</span>`);
-    if(l.notes)flags.push(`<span class="mini-flag" dir="auto">📝 ${esc(d.flagNotes)}</span>`);
-    return `<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}"><div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="compact-footer"><div class="compact-tags">${flags.join("")}</div><span class="open-hint">${esc(d.openDetails)}</span></div></article>`;
+    if(l.materials)flags.push(`<span class="mini-flag" dir="auto">${ico("package",11)} ${esc(d.flagMaterials)}</span>`);
+    if(l.details)flags.push(`<span class="mini-flag" dir="auto">${ico("file-text",11)} ${esc(d.flagDetails)}</span>`);
+    if(l.solution)flags.push(`<span class="mini-flag" dir="auto">${ico("check-circle-2",11)} ${esc(d.flagSolution)}</span>`);
+    if(l.notes)flags.push(`<span class="mini-flag" dir="auto">${ico("sticky-note",11)} ${esc(d.flagNotes)}</span>`);
+    return `<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}"><div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="compact-footer"><div class="compact-tags">${flags.join("")}</div><span class="open-hint">${esc(d.openDetails)} ${ico("arrow-left",12)}</span></div></article>`;
   }).join("");
+  refreshIcons();
 }
 
 function openViewModal(l){
@@ -1872,18 +1722,19 @@ function openViewModal(l){
   const d=t();
   const feeTxt=formatFeeDisplay(l,lang);
   const pay=getLogPaymentSummary(l,lang);
-  const sec=(ok,color,icon,lbl,body)=>ok?`<div class="detail-section"${color?` style="border-right-color:${color}"`:""}><strong${color?` style="color:${color}"`:""}>${icon?icon+" ":""}${esc(lbl)}:</strong><span class="auto-dir">${body}</span></div>`:"";
+  const sec=(ok,color,iconName,lbl,body)=>ok?`<div class="detail-section"${color?` style="border-right-color:${color}"`:""}><strong${color?` style="color:${color}"`:""}>${iconName?ico(iconName,13):""}${esc(lbl)}:</strong><span class="auto-dir">${body}</span></div>`:"";
 
   let payHtml="";
   if(pay.legacyText){
-    payHtml=`\n💳 ${esc(fieldLabel("fPayment"))}: ${esc(pay.legacyText)}`;
+    payHtml=`\n${esc(fieldLabel("fPayment"))}: ${esc(pay.legacyText)}`;
   }else if(feeTxt||pay.hasPaid){
     payHtml=`<div class="detail-pay-pills"><span class="detail-pay-pill ${pay.hasPaid?"pay-val-green":"pay-val-red"}">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span><span class="detail-pay-pill ${pay.hasRem?"pay-val-red":"pay-val-green"}">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`;
   }
   const finBody=`${esc(feeTxt||"-")}${payHtml}`;
 
-  $("view-modal-body").innerHTML=`<div class="detail-meta"><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span>${metaPills(l)}</div>`+sec(feeTxt||pay.hasPaid||pay.legacyText,"var(--accent)","💰",fieldLabel("fAmount"),finBody)+sec(l.materials,"var(--purple)","🛒",fieldLabel("fMaterials"),esc(l.materials))+sec(l.details,"","",fieldLabel("fDetails"),esc(l.details))+sec(l.solution,"var(--green)","",fieldLabel("fSolution"),esc(l.solution))+sec(l.notes,"var(--cyan)","",fieldLabel("fNotes"),esc(l.notes));
+  $("view-modal-body").innerHTML=`<div class="detail-meta"><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span>${metaPills(l)}</div>`+sec(feeTxt||pay.hasPaid||pay.legacyText,"var(--accent)","wallet",fieldLabel("fAmount"),finBody)+sec(l.materials,"var(--purple)","package",fieldLabel("fMaterials"),esc(l.materials))+sec(l.details,"","file-text",fieldLabel("fDetails"),esc(l.details))+sec(l.solution,"var(--green)","check-circle-2",fieldLabel("fSolution"),esc(l.solution))+sec(l.notes,"var(--cyan)","sticky-note",fieldLabel("fNotes"),esc(l.notes));
   $("view-modal").classList.remove("hidden");
+  refreshIcons();
 }
 function closeViewModal(){activeViewLogId=null;$("view-modal").classList.add("hidden");}
 $("btn-close-view").onclick=closeViewModal;$("view-modal").addEventListener("click",e=>{if(e.target===$("view-modal"))closeViewModal();});
@@ -1901,8 +1752,9 @@ function renderTrashModal(){
   if(!list.length){$("trash-modal-body").innerHTML=`<div class="empty-state">${esc(d.trashEmpty)}</div>`;return;}
   $("trash-modal-body").innerHTML=list.map(l=>{
     const rem=Math.max(1,Math.ceil((TRASH_MS-(Date.now()-l.deletedAt))/(24*60*60*1000)));
-    return `<div class="trash-card" data-id="${esc(l.id)}"><div class="trash-top"><strong class="auto-dir">${esc(l.title)}</strong><span class="trash-days">${esc(d.trashDays(rem))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="trash-actions"><button type="button" class="btn btn-primary btn-sm trash-restore">${esc(d.restoreBtn)}</button><button type="button" class="btn btn-danger btn-sm trash-perm-del">${esc(d.permDelBtn)}</button></div></div>`;
+    return `<div class="trash-card" data-id="${esc(l.id)}"><div class="trash-top"><strong class="auto-dir">${esc(l.title)}</strong><span class="trash-days">${esc(d.trashDays(rem))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="trash-actions"><button type="button" class="btn btn-primary btn-sm trash-restore">${btnContent("rotate-ccw",d.restoreBtn,13)}</button><button type="button" class="btn btn-danger btn-sm trash-perm-del">${btnContent("trash-2",d.permDelBtn,13)}</button></div></div>`;
   }).join("");
+  refreshIcons();
 }
 $("btn-open-trash").onclick=()=>{renderTrashModal();$("trash-modal").classList.remove("hidden");};
 $("btn-close-trash").onclick=()=>$("trash-modal").classList.add("hidden");
@@ -1938,6 +1790,7 @@ function openModal(l=null){
     setAmountFormValues(null);
   }
   $("log-modal").classList.remove("hidden");
+  refreshIcons();
 }
 const closeModal=()=>$("log-modal").classList.add("hidden");
 $("bnav-add").onclick=()=>openModal();$("btn-close-modal").onclick=$("btn-cancel-modal").onclick=closeModal;
@@ -1954,13 +1807,9 @@ $("log-form").addEventListener("submit",async e=>{
   const remTxt=formatMoneyPairText(remSums,mode,"ckb");
 
   const payload={
-    system:$("f-system").value,
-    status:$("f-status").value,
-    feeItems,
+    system:$("f-system").value,status:$("f-status").value,feeItems,
     amount:feeItems.map(it=>fmtMoney(it.amount,it.currency,"ckb")).join(" + "),
-    paidHistory:[...formPaidHistory],
-    paidAmounts:paidSums,
-    remainingAmounts:remSums,
+    paidHistory:[...formPaidHistory],paidAmounts:paidSums,remainingAmounts:remSums,
     payment:(feeItems.length||hasPaid)?`${I18N.ckb.lblPaid}: ${paidTxt} | ${I18N.ckb.lblRem}: ${remTxt}`:"",
     updatedAt:Date.now()
   };
@@ -1972,7 +1821,7 @@ $("log-form").addEventListener("submit",async e=>{
     else{payload.createdAt=Date.now();payload.deletedAt=null;await addDoc(logsRef,payload);showAlert(t().savedNew);}
     populateSelects();closeModal();
   }catch(err){console.error(err);showAlert(t().saveErr+err.message,"error");}
-  finally{setBtn(btn,t().save,false);}
+  finally{setBtn(btn,t().save,false,"cloud-upload");}
 });
 
 $("logs-container").addEventListener("click",e=>{const card=e.target.closest(".log-card"),l=card&&activeLogs().find(x=>x.id===card.dataset.id);if(l)openViewModal(l);});
@@ -1982,69 +1831,31 @@ const appendColon=s=>{const tStr=String(s||"").trim();return(!tStr||tStr.endsWit
 function renderReportPdfBody(list,section,d){
   const m=computeReportData(list);
   const sumsHtml=pair=>`<div>${esc(fmtMoney(pair.USD,"USD",pdfLang))}</div><div>${esc(fmtMoney(pair.IQD,"IQD",pdfLang))}</div>`;
-
   if(section==="finance"){
-    const debRows=m.debtors.length
-      ?m.debtors.map(({log:l,pay})=>`<div class="rep-pdf-row"><span class="auto-dir"><strong>${esc(l.title)}</strong> (${esc(l.site||"")})</span><strong>${esc(d.lblRem)}: ${esc(pay.remText)}</strong></div>`).join("")
-      :`<div class="rep-pdf-row"><span>${esc(d.reportNoItems)}</span></div>`;
-    return `
-      <div class="rep-pdf-kpis">
-        <div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalFee)}</div><div class="v">${sumsHtml(m.fee)}</div></div>
-        <div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalPaid)}</div><div class="v">${sumsHtml(m.paid)}</div></div>
-        <div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalRem)}</div><div class="v">${sumsHtml(m.rem)}</div></div>
-        <div class="rep-pdf-kpi"><div class="k">${esc(d.repCollectionRate)}</div><div class="v">${d.curDollar}: ${m.rateUsd}%<br>${d.curDinar}: ${m.rateIqd}%</div></div>
-      </div>
-      <div class="rep-pdf-box"><h3>${esc(d.repDebtorsTitle)} (${m.debtors.length})</h3>${debRows}</div>
-    `;
+    const debRows=m.debtors.length?m.debtors.map(({log:l,pay})=>`<div class="rep-pdf-row"><span class="auto-dir"><strong>${esc(l.title)}</strong> (${esc(l.site||"")})</span><strong>${esc(d.lblRem)}: ${esc(pay.remText)}</strong></div>`).join(""):`<div class="rep-pdf-row"><span>${esc(d.reportNoItems)}</span></div>`;
+    return `<div class="rep-pdf-kpis"><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalFee)}</div><div class="v">${sumsHtml(m.fee)}</div></div><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalPaid)}</div><div class="v">${sumsHtml(m.paid)}</div></div><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalRem)}</div><div class="v">${sumsHtml(m.rem)}</div></div><div class="rep-pdf-kpi"><div class="k">${esc(d.repCollectionRate)}</div><div class="v">${d.curDollar}: ${m.rateUsd}%<br>${d.curDinar}: ${m.rateIqd}%</div></div></div><div class="rep-pdf-box"><h3>${esc(d.repDebtorsTitle)} (${m.debtors.length})</h3>${debRows}</div>`;
   }
-
   if(section==="tech"){
     const siteRows=m.topSites.length?m.topSites.map(([name,info])=>`<div class="rep-pdf-row"><span class="auto-dir">${esc(name)}</span><strong>${info.count}</strong></div>`).join(""):`<div class="rep-pdf-row"><span>-</span></div>`;
     const brandRows=m.topBrands.length?m.topBrands.map(([name,cnt])=>`<div class="rep-pdf-row"><span class="auto-dir">${esc(name)}</span><strong>${cnt}</strong></div>`).join(""):`<div class="rep-pdf-row"><span>-</span></div>`;
     const matList=list.filter(l=>(l.materials||"").trim());
     const matRows=matList.length?matList.map(l=>`<tr><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site||"")}</td><td class="auto-dir">${esc(l.materials)}</td></tr>`).join(""):`<tr><td colspan="3" style="text-align:center">${esc(d.reportNoItems)}</td></tr>`;
-    return `
-      <div class="rep-pdf-cols">
-        <div class="rep-pdf-box"><h3>${esc(d.repTopSitesTitle)}</h3>${siteRows}</div>
-        <div class="rep-pdf-box"><h3>${esc(d.repBrandStatsTitle)}</h3>${brandRows}</div>
-      </div>
-      <div class="rep-pdf-box">
-        <h3>${esc(d.pdfMaterials)} (${matList.length})</h3>
-        <table class="rep-pdf-table"><thead><tr><th>${esc(d.repColTitle)}</th><th>${esc(d.repColSite)}</th><th>${esc(d.repColMat)}</th></tr></thead><tbody>${matRows}</tbody></table>
-      </div>
-    `;
+    return `<div class="rep-pdf-cols"><div class="rep-pdf-box"><h3>${esc(d.repTopSitesTitle)}</h3>${siteRows}</div><div class="rep-pdf-box"><h3>${esc(d.repBrandStatsTitle)}</h3>${brandRows}</div></div><div class="rep-pdf-box"><h3>${esc(d.pdfMaterials)} (${matList.length})</h3><table class="rep-pdf-table"><thead><tr><th>${esc(d.repColTitle)}</th><th>${esc(d.repColSite)}</th><th>${esc(d.repColMat)}</th></tr></thead><tbody>${matRows}</tbody></table></div>`;
   }
-
   if(section==="list"){
-    const rows=list.map(l=>{
-      const pay=getLogPaymentSummary(l,pdfLang);
-      return `<tr><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site||"")}</td><td>${dateTag(l.date)}</td><td>${esc(trSt(l.status,pdfLang))}</td><td>${esc(formatFeeDisplay(l,pdfLang)||"-")}</td><td>${esc(pay.hasPaid?pay.paidText:"-")}</td><td>${esc(pay.hasRem?pay.remText:"-")}</td></tr>`;
-    }).join("");
+    const rows=list.map(l=>{const pay=getLogPaymentSummary(l,pdfLang);return `<tr><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site||"")}</td><td>${dateTag(l.date)}</td><td>${esc(trSt(l.status,pdfLang))}</td><td>${esc(formatFeeDisplay(l,pdfLang)||"-")}</td><td>${esc(pay.hasPaid?pay.paidText:"-")}</td><td>${esc(pay.hasRem?pay.remText:"-")}</td></tr>`;}).join("");
     return `<table class="rep-pdf-table"><thead><tr><th>${esc(d.repColTitle)}</th><th>${esc(d.repColSite)}</th><th>${esc(d.repColDate)}</th><th>${esc(d.repColStatus)}</th><th>${esc(d.repColFee)}</th><th>${esc(d.repColPaid)}</th><th>${esc(d.repColRem)}</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
-
-  // overview (default)
   const stRows=getStatuses().map(s=>`<div class="rep-pdf-row"><span class="auto-dir">${esc(trSt(s,pdfLang))}</span><strong>${list.filter(l=>l.status===s).length}</strong></div>`).join("");
   const sysRows=getSystems().map(s=>`<div class="rep-pdf-row"><span class="auto-dir">${esc(trSys(s,pdfLang))}</span><strong>${list.filter(l=>l.system===s).length}</strong></div>`).join("");
-  return `
-    <div class="rep-pdf-kpis">
-      <div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalJobs)}</div><div class="v">${list.length}</div></div>
-      <div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalFee)}</div><div class="v">${sumsHtml(m.fee)}</div></div>
-      <div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalPaid)}</div><div class="v">${sumsHtml(m.paid)}</div></div>
-      <div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalRem)}</div><div class="v">${sumsHtml(m.rem)}</div></div>
-    </div>
-    <div class="rep-pdf-cols">
-      <div class="rep-pdf-box"><h3>${esc(d.reportByStatus)}</h3>${stRows}</div>
-      <div class="rep-pdf-box"><h3>${esc(d.reportBySystem)}</h3>${sysRows}</div>
-    </div>
-  `;
+  return `<div class="rep-pdf-kpis"><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalJobs)}</div><div class="v">${list.length}</div></div><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalFee)}</div><div class="v">${sumsHtml(m.fee)}</div></div><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalPaid)}</div><div class="v">${sumsHtml(m.paid)}</div></div><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalRem)}</div><div class="v">${sumsHtml(m.rem)}</div></div></div><div class="rep-pdf-cols"><div class="rep-pdf-box"><h3>${esc(d.reportByStatus)}</h3>${stRows}</div><div class="rep-pdf-box"><h3>${esc(d.reportBySystem)}</h3>${sysRows}</div></div>`;
 }
 
 function renderPdfContent(){
   if(!pdfState)return;
   const d=t(pdfLang),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{},
         {list,mode,section}=pdfState,firstTitle=list[0]?.title||"";
-  setText("btn-pdf-lang",pdfLang==="ar"?d.pdfLangBtn:t("ar").pdfLangBtn);
+  setBtnIcon("btn-pdf-lang","globe",pdfLang==="ar"?d.pdfLangBtn:t("ar").pdfLangBtn,14);
 
   const headerHtml=(title,sub)=>`<div class="pdf-header"><div class="pdf-brand-row"><div class="pdf-logo-box">${logoHtml("22px")}</div><div><h1 class="auto-dir">${esc(title)}</h1>${sub?`<p class="auto-dir">${esc(sub)}</p>`:""}</div></div><div class="pdf-meta-box"><div><strong>${esc(d.pdfDate)}</strong> ${dateTag(todayISO())}</div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>`;
 
@@ -2055,14 +1866,11 @@ function renderPdfContent(){
     return;
   }
 
-  const title=mode==="single"
-    ?(cfg.singleTitle?cfg.singleTitle.replaceAll("{title}",firstTitle):d.contractSingle(firstTitle))
-    :(cfg.allTitle||d.contractAll);
+  const title=mode==="single"?(cfg.singleTitle?cfg.singleTitle.replaceAll("{title}",firstTitle):d.contractSingle(firstTitle)):(cfg.allTitle||d.contractAll);
   const lbl=k=>appendColon(secLbls[k]||customLbl[k]||d[k.replace("f","lbl")]);
   const blk=(val,color,key)=>(val&&String(val).trim())?`<div class="pdf-block"${color?` style="border-right-color:${color}"`:""}><strong>${esc(lbl(key))}</strong><span class="auto-dir">${esc(val)}</span></div>`:"";
 
-  const sums=sumFeeByCurrency(list);
-  const sumParts=[];
+  const sums=sumFeeByCurrency(list),sumParts=[];
   if(sums.USD>0)sumParts.push(`<span>${esc(fmtMoney(sums.USD,"USD",pdfLang))}</span>`);
   if(sums.IQD>0)sumParts.push(`<span>${esc(fmtMoney(sums.IQD,"IQD",pdfLang))}</span>`);
   const totalLabel=appendColon(cfg.totalLbl||d.pdfTotalFee);
@@ -2073,34 +1881,28 @@ function renderPdfContent(){
   const handoverHtml=cfg.handover?`<div class="pdf-handover-box auto-dir">${esc(cfg.handover)}</div>`:"";
 
   const entriesHtml=list.map((l,i)=>{
-    const feeTxt=formatFeeDisplay(l,pdfLang);
-    const pay=getLogPaymentSummary(l,pdfLang);
-    const fields=[];
+    const feeTxt=formatFeeDisplay(l,pdfLang),pay=getLogPaymentSummary(l,pdfLang),fields=[];
     if((l.site||"").trim())fields.push(`<div class="pdf-field"><b>${esc(lbl("fSite"))}</b> <span class="auto-dir">${esc(l.site)}</span></div>`);
     if((l.date||"").trim())fields.push(`<div class="pdf-field"><b>${esc(lbl("fDate"))}</b> ${dateTag(l.date)}</div>`);
     if((l.system||"").trim())fields.push(`<div class="pdf-field"><b>${esc(lbl("fSystem"))}</b> <span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span></div>`);
     if((l.brand||"").trim())fields.push(`<div class="pdf-field"><b>${esc(lbl("fBrand"))}</b> <span class="auto-dir">${esc(l.brand)}</span></div>`);
     if(feeTxt)fields.push(`<div class="pdf-field"><b>${esc(lbl("fAmount"))}</b> <span class="auto-dir">${esc(feeTxt)}</span></div>`);
-    if(pay.legacyText){
-      fields.push(`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${esc(pay.legacyText)}</span></div>`);
-    }else if(pay.hasPaid||(feeTxt&&pay.hasRem)){
+    if(pay.legacyText)fields.push(`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${esc(pay.legacyText)}</span></div>`);
+    else if(pay.hasPaid||(feeTxt&&pay.hasRem)){
       const parts=[];
       if(pay.hasPaid)parts.push(`<span style="color:#047857;font-weight:700">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span>`);
       if(pay.hasRem)parts.push(`<span style="color:#b91c1c;font-weight:700">${esc(d.lblRem)}: ${esc(pay.remText)}</span>`);
       fields.push(`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${parts.join(" | ")}</span></div>`);
     }
-
     const statusBadge=(l.status||"").trim()?`<span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span>`:"";
     return `<div class="pdf-entry"><div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div>${statusBadge}</div>${fields.length?`<div class="pdf-grid">${fields.join("")}</div>`:""}${blk(l.materials,"#6b21a8","fMaterials")}${blk(l.details,"","fDetails")}${blk(l.solution,"#047857","fSolution")}${blk(l.notes,"#5b21b6","fNotes")}</div>`;
   }).join("");
 
-  $("pdf-paper").innerHTML=headerHtml(title,cfg.sub||d.contractSub)+
-    introHtml+summaryHtml+entriesHtml+termsHtml+handoverHtml+
-    `<div class="pdf-sign-grid"><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signFirst||d.signFirst)}</strong>${cfg.signFirstSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signFirstSub)}</div>`:""}</div><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signSecond||d.signSecond)}</strong>${cfg.signSecondSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signSecondSub)}</div>`:""}</div></div><div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
+  $("pdf-paper").innerHTML=headerHtml(title,cfg.sub||d.contractSub)+introHtml+summaryHtml+entriesHtml+termsHtml+handoverHtml+`<div class="pdf-sign-grid"><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signFirst||d.signFirst)}</strong>${cfg.signFirstSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signFirstSub)}</div>`:""}</div><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signSecond||d.signSecond)}</strong>${cfg.signSecondSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signSecondSub)}</div>`:""}</div></div><div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
 }
 
-function openPdf(list,mode,section=null){pdfLang=lang;pdfState={list,mode,section};renderPdfContent();$("pdf-modal").classList.remove("hidden");}
-$("btn-pdf-lang").onclick=()=>{pdfLang=pdfLang==="ckb"?"ar":"ckb";renderPdfContent();};
+function openPdf(list,mode,section=null){pdfLang=lang;pdfState={list,mode,section};renderPdfContent();$("pdf-modal").classList.remove("hidden");refreshIcons();}
+$("btn-pdf-lang").onclick=()=>{pdfLang=pdfLang==="ckb"?"ar":"ckb";renderPdfContent();refreshIcons();};
 
 const pdfOpts=fn=>({margin:[10,10,10,10],filename:fn,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}});
 const pdfName=()=>`contract${pdfState?.mode==="single"?`-${fmtDate(pdfState.list[0]?.date)||"job"}`:pdfState?.mode==="report"?`-report-${pdfState.section||"overview"}-${todayISO()}`:`-automation-${todayISO()}`}${pdfLang==="ar"?"-ar":"-ckb"}.pdf`;
@@ -2110,16 +1912,14 @@ $("btn-print-pdf").onclick=()=>window.print();
 
 $("btn-download-pdf").onclick=async()=>{
   const btn=$("btn-download-pdf");setBtn(btn,t().pdfDownloading,true);
-  try{await html2pdf().set(pdfOpts(pdfName())).from($("pdf-paper")).save();}catch{alert(t().pdfFallback);}finally{setBtn(btn,t().pdfDownload,false);}
+  try{await html2pdf().set(pdfOpts(pdfName())).from($("pdf-paper")).save();}catch{alert(t().pdfFallback);}finally{setBtn(btn,t().pdfDownload,false,"download");}
 };
 
 $("btn-share-pdf").onclick=async()=>{
   if(!pdfState)return;
   const btn=$("btn-share-pdf");setBtn(btn,t().pdfSharing,true);
   const fileName=pdfName(),d=t(pdfLang),first=pdfState.list[0]||{};
-  const summaryText=pdfState.mode==="report"
-    ?`${d.repPdfTitles?.[pdfState.section||"overview"]||d.reportTitle} (${pdfState.list.length})`
-    :`${pdfState.mode==="single"?d.contractSingle(first.title||""):d.contractAll}\n${d.pdfSite} ${first.site||""}\n${d.pdfWorkDate} ${fmtDate(first.date)||""}`;
+  const summaryText=pdfState.mode==="report"?`${d.repPdfTitles?.[pdfState.section||"overview"]||d.reportTitle} (${pdfState.list.length})`:`${pdfState.mode==="single"?d.contractSingle(first.title||""):d.contractAll}\n${d.pdfSite} ${first.site||""}\n${d.pdfWorkDate} ${fmtDate(first.date)||""}`;
   try{
     const pdfBlob=await html2pdf().set(pdfOpts(fileName)).from($("pdf-paper")).outputPdf("blob");
     const file=new File([pdfBlob],fileName,{type:"application/pdf"});
@@ -2131,7 +1931,7 @@ $("btn-share-pdf").onclick=async()=>{
       alert(t().pdfShareFallback);
     }
   }catch(err){if(err?.name!=="AbortError"){try{await html2pdf().set(pdfOpts(fileName)).from($("pdf-paper")).save();}catch{alert(t().pdfFallback);}}}
-  finally{setBtn(btn,t().pdfShare,false);}
+  finally{setBtn(btn,t().pdfShare,false,"share-2");}
 };
 
 applyLang();
