@@ -858,9 +858,10 @@ const I18N={
     cSignFirst:"ناونیشانی واژۆی لایەنی یەکەم",cSignFirstSub:"ژێردەق / ناو و پۆستی لایەنی یەکەم",cSignFirstSubPh:"ناو / واژۆ",
     cSignSecond:"ناونیشانی واژۆی لایەنی دووەم",cSignSecondSub:"ژێردەق / ناو و پۆستی لایەنی دووەم",cSignSecondSubPh:"ناو / واژۆ",
     cFooter:"دەقی خوارەوەی گرێبەست (فوتر)",
-    loginTitle:"تۆماری ئەندازیاری ئۆتۆمەیشن",loginSub:"چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان",
-    loginEmail:"ئیمەیڵ",loginPass:"وشەی نهێنی",loginBtn:"چوونەژوورەوە",loginWait:"چاوەڕێ بە...",
+    loginTitle:"تۆماری ئەندازیاری ئۆتۆمەیشن",loginSub:"چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان",loginEmail:"ئیمەیڵ",loginPass:"وشەی نهێنی",
+    loginBtn:"چوونەژوورەوە",loginWait:"چاوەڕێ بە...",
     loginErr:"ئیمەیڵ یان وشەی نهێنی هەڵەیە، تکایە دڵنیابەرەوە و دووبارە هەوڵ بدە.",
+    loginOfflineErr:"ئینتەرنێت نییە بۆ چوونەژوورەوەی یەکەم جار؛ سێشنی پێشوو پێویستە.",
     addAria:"تۆمارکردنی کاری نوێ",filterAria:"فلتەرکردن",
     trashBtn:n=>`سەبەتەی سڕدراوەکان (${n})`,trashTitle:"سەبەتەی سڕدراوەکان (ماوەی ٣٠ ڕۆژ)",
     trashEmpty:"سەبەتەی سڕدراوەکان بەتاڵە.",trashDays:d=>`${d} ڕۆژ ماوە`,restoreBtn:"گەڕاندنەوە",permDelBtn:"سڕینەوەی یەکجارەکی",
@@ -872,8 +873,8 @@ const I18N={
     repPayPaidFull:"تەواو دراوە",repPayPartial:"بەشێک دراوە",repPayNone:"هیچ نەدراوە",repPayHasRem:"ماوەی هەیە",
     reportTotalJobs:"کۆی کارەکان",reportTotalFee:"کۆی حەقدەست",reportTotalPaid:"کۆی دراوە",reportTotalRem:"کۆی ماوە",
     repCollectionRate:"ڕێژەی وەرگرتن",repComparePrev:"بەراورد بە ساڵی پێشوو",repDebtorsTitle:"کارەکانی خاوەن ماوە / قەرز",
-    repTopSitesTitle:"زۆرترین شوێن / کارگە",repBrandStatsTitle:"براند و مۆدێلی بەکارهاتوو",
-    repMatSummary:"کورتەی مەوادی کڕدراو و کێشەکان",repWithMat:"کارەکانی خاوەن مەواد",repWithIssue:"کێشە / چاوەڕێی پارچە",
+    repTopSitesTitle:"زۆرترین شوێن / کارگە",repBrandStatsTitle:"براند و مۆدێلی بەکارهاتوو",repMatSummary:"کورتەی مەوادی کڕدراو و کێشەکان",
+    repWithMat:"کارەکانی خاوەن مەواد",repWithIssue:"کێشە / چاوەڕێی پارچە",
     repTrashAlert:n=>`ئاگاداری: ${n} تۆمار لە سەبەتەی سڕدراوەکانن و لەم ڕاپۆرتەدا حیساب نەکراون.`,
     repColTitle:"ناونیشان",repColSite:"شوێن",repColDate:"بەروار",repColStatus:"دۆخ",repColFee:"حەقدەست",repColPaid:"دراوە",repColRem:"ماوە",repColMat:"مەوادی کڕدراو",
     repCsvBtn:"CSV / Excel",repCsvSaved:"فایلی CSV بە سەرکەوتوویی داگیرا.",
@@ -882,8 +883,7 @@ const I18N={
     searchPh:"گەڕان بەدوای کارگە، ناونیشان، PLC...",allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
     allYears:"هەموو ساڵەکان",clearFilters:"پاککردنەوە",loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
     permErr:"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.",
-    connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",
-    emptyAll:"هێشتا هیچ کارێک تۆمار نەکراوە. کلیک لە (+) بکە بۆ دەستپێکردن.",emptyFilter:"هیچ تۆمارێک لەگەڵ گەڕانەکەت ناگونجێت.",
+    connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",emptyAll:"هێشتا هیچ کارێک تۆمار نەکراوە. کلیک لە (+) بکە بۆ دەستپێکردن.",emptyFilter:"هیچ تۆمارێک لەگەڵ گەڕانەکەت ناگونجێت.",
     openDetails:"زیاتر",flagFinance:"حیساب و پارە",flagMaterials:"مەوادی کڕدراو",flagDetails:"وردەکاری",flagSolution:"چارەسەر",flagNotes:"تێبینی",
     lblSite:"شوێن / کارگە",lblDate:"بەروار",lblSystem:"جۆری سیستەم",lblBrand:"براند و مۆدێل",lblAmount:"حەقدەست",lblPayment:"دۆخی پارەدان",
     lblMaterials:"مەوادی کڕدراو",lblDetails:"وردەکاری و کێشە",lblSolution:"چارەسەر",lblNotes:"تێبینی",
@@ -931,7 +931,9 @@ const I18N={
     cSignSecond:"عنوان توقيع الطرف الثاني",cSignSecondSub:"النص الفرعي للطرف الثاني",cSignSecondSubPh:"الاسم / التوقيع",
     cFooter:"نص أسفل العقد (التذييل)",
     loginTitle:"سجل مهندس الأتمتة",loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",loginEmail:"البريد الإلكتروني",loginPass:"كلمة المرور",
-    loginBtn:"تسجيل الدخول",loginWait:"يرجى الانتظار...",loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
+    loginBtn:"تسجيل الدخول",loginWait:"يرجى الانتظار...",
+    loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
+    loginOfflineErr:"لا يوجد اتصال بالإنترنت لتسجيل الدخول لأول مرة؛ الجلسة السابقة مطلوبة.",
     addAria:"تسجيل عمل جديد",filterAria:"تصفية",trashBtn:n=>`سلة المحذوفات (${n})`,trashTitle:"سلة المحذوفات (لمدة ٣٠ يوماً)",
     trashEmpty:"سلة المحذوفات فارغة.",trashDays:d=>`متبقي ${d} يوم`,restoreBtn:"استعادة",permDelBtn:"حذف نهائي",
     restored:"تمت استعادة المشروع إلى القائمة الرئيسية.",movedTrash:"تم نقل المشروع إلى سلة المحذوفات.",permDeleted:"تم حذف المشروع نهائياً.",
@@ -1298,10 +1300,24 @@ function applyLang(){
 document.querySelectorAll(".js-lang").forEach(b=>b.onclick=()=>{lang=lang==="ckb"?"ar":"ckb";pdfLang=lang;localStorage.setItem(KEYS.lang,lang);applyLang();});
 
 $("login-form").addEventListener("submit",async e=>{
-  e.preventDefault();$("login-error").classList.add("hidden");const btn=$("login-btn");setBtn(btn,t().loginWait,true);
-  try{await signInWithEmailAndPassword(auth,$("login-email").value.trim(),$("login-password").value);}
-  catch{setText("login-error",t().loginErr);$("login-error").classList.remove("hidden");}
-  finally{setBtn(btn,t().loginBtn,false,"log-in");}
+  e.preventDefault();
+  $("login-error").classList.add("hidden");
+  const btn=$("login-btn");
+  setBtn(btn,t().loginWait,true);
+  const email=$("login-email").value.trim();
+  const pass=$("login-password").value;
+  try{
+    await signInWithEmailAndPassword(auth,email,pass);
+  }catch(err){
+    console.error("Login error:",err);
+    let msg=t().loginErr;
+    if(!navigator.onLine||err?.code==="auth/network-request-failed")msg=t().loginOfflineErr;
+    else if(err?.code)msg=`${t().loginErr} (${err.code})`;
+    setText("login-error",msg);
+    $("login-error").classList.remove("hidden");
+  }finally{
+    setBtn(btn,t().loginBtn,false,"log-in");
+  }
 });
 $("btn-logout").onclick=async()=>{await signOut(auth);};
 
