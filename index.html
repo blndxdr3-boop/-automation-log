@@ -2395,6 +2395,149 @@ $("btn-share-pdf").onclick=async()=>{
 
 applyLang();
 </script>
+  <script type="module">
+(() => {
+  const patchReportView = () => {
+    const viewReport = document.getElementById("view-report");
+    const reportBody = document.getElementById("report-view-body");
+    const bnavReportLbl = document.getElementById("bnav-lbl-report");
+    if (!viewReport || !reportBody) return;
+
+    if (bnavReportLbl) bnavReportLbl.textContent = "ڕاپۆرت";
+
+    // لابردنی بەرواری «لە» و «تا» لە فلتەرەکان و پاککردنەوەیان لە دۆخەکە
+    const repFrom = document.getElementById("rep-from");
+    const repTo = document.getElementById("rep-to");
+    if (repFrom) {
+      repFrom.value = "";
+      repFrom.closest(".date-chip-box")?.remove();
+    }
+    if (repTo) {
+      repTo.value = "";
+      repTo.closest(".date-chip-box")?.remove();
+    }
+
+    // گۆڕینی «کارگەکان» بۆ «پڕۆژەکان» لەناو هەموو هەڵبژاردە و دەقەکانی بەشی ڕاپۆرت
+    const replaceSitesWord = (txt) =>
+      String(txt || "")
+        .replace(/شوێن\s*\/\s*کارگەکان/g, "شوێن / پڕۆژەکان")
+        .replace(/کارگەکان/g, "پڕۆژەکان");
+
+    const repSite = document.getElementById("rep-site");
+    if (repSite && repSite.options.length) {
+      repSite.options[0].textContent = replaceSitesWord(repSite.options[0].textContent);
+    }
+
+    const headTitle = viewReport.querySelector(".view-head h2");
+    if (headTitle) headTitle.textContent = replaceSitesWord(headTitle.textContent);
+
+    // ڕێکخستنی تۆڕی دووەم بۆ ئەوەی دۆخی دارایی لە ڕیزی خۆیدا بە جوانی بێت دوای لابردنی «لە» و «تا»
+    const grid2 = reportBody.querySelector(".report-filters-grid2");
+    const payFilter = document.getElementById("rep-pay-filter");
+    const clearBtn = document.getElementById("btn-rep-clear");
+    if (grid2 && payFilter && clearBtn) {
+      grid2.style.gridTemplateColumns = "1fr auto";
+      if (clearBtn.parentElement !== grid2) grid2.appendChild(clearBtn);
+    }
+
+    // جوانکاریی ڕووکار بەپێی وێنەی مۆدێرن (کارتە ڕەنگاوڕەنگەکان، تابە Pillـەکان، و چارتە ئاسۆییەکان)
+    if (!document.getElementById("report-ui-patch-style")) {
+      const st = document.createElement("style");
+      st.id = "report-ui-patch-style";
+      st.textContent = `
+        #view-report .view-card-shell{background:transparent;border:none;box-shadow:none;padding:0}
+        #view-report .view-head{border-bottom:none;margin-bottom:10px;padding-bottom:4px}
+        #view-report .view-actions .btn{border-radius:999px;background:var(--surface);border:1px solid var(--border)}
+        #view-report .report-filters-grid,#view-report .report-filters-grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+        #view-report .report-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+        #view-report .report-kpi-card{border-radius:16px;padding:12px 14px;box-shadow:0 6px 16px rgba(76,29,149,.05)}
+        #view-report .report-kpi-grid .report-kpi-card:nth-child(1){background:var(--section-bg);border-color:var(--border)}
+        #view-report .report-kpi-grid .report-kpi-card:nth-child(2){background:rgba(124,58,237,.07);border-color:rgba(124,58,237,.24)}
+        #view-report .report-kpi-grid .report-kpi-card:nth-child(3){background:var(--done-bg);border-color:var(--done-bd)}
+        #view-report .report-kpi-grid .report-kpi-card:nth-child(4){background:var(--iss-bg);border-color:var(--iss-bd)}
+        #view-report .report-tabs{border-bottom:none;gap:8px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+        #view-report .tab-btn{border-radius:999px;padding:7px 14px;white-space:nowrap;flex-shrink:0}
+        #view-report .report-box{background:var(--surface);border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(76,29,149,.05)}
+        .rep-bar-row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+        .rep-bar-row:last-child{border-bottom:none}
+        .rep-bar-num{font-size:.82rem;font-weight:800;color:var(--text);text-align:center}
+        .rep-bar-pill-num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);font-size:.78rem;font-weight:800;color:var(--accent)}
+        .rep-bar-track{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+        .rep-bar-fill{height:100%;border-radius:999px;background:var(--accent);transition:width .3s ease}
+        .rep-bar-lbl{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--text);white-space:nowrap}
+        .rep-show-all-btn{margin-top:8px;width:100%;border-radius:12px}
+      `;
+      document.head.appendChild(st);
+    }
+
+    // گۆڕینی ڕیزەکانی ئامار لە بڕگەی گشتیدا بۆ چارتە ئاسۆییەکان (تەنها کاتێک پێشتر نەگۆڕابێت)
+    const boxes = reportBody.querySelectorAll(".report-breakdown-grid .report-box");
+    const barColors = ["#059669", "#7c3aed", "#d97706", "#6b21a8", "#dc2626", "#2563eb", "#0d9488"];
+    boxes.forEach((box, bIdx) => {
+      if (box.dataset.barsReady === "1") return;
+      const rows = [...box.querySelectorAll(".report-row")];
+      if (!rows.length) return;
+      const parsed = rows.map((r, i) => {
+        const val = Math.max(0, Number((r.querySelector("strong")?.textContent || "0").replace(/[^\d.-]/g, "")) || 0);
+        const lblEl = r.querySelector("span");
+        const lblHtml = lblEl ? lblEl.innerHTML : "";
+        return { val, lblHtml, color: barColors[i % barColors.length] };
+      });
+      const maxVal = Math.max(1, ...parsed.map((x) => x.val));
+      const isSystemBox = bIdx === 1;
+      const limit = isSystemBox && !box.dataset.showAll ? 4 : parsed.length;
+
+      const barsHtml = parsed.slice(0, limit).map((item) => {
+        const pct = Math.max(0, Math.min(100, Math.round((item.val / maxVal) * 100)));
+        const numCls = isSystemBox ? "rep-bar-pill-num" : "rep-bar-num";
+        const fillStyle = isSystemBox ? "" : ` style="background:${item.color}"`;
+        return `<div class="rep-bar-row">
+          <span class="${numCls}">${item.val}</span>
+          <div class="rep-bar-track"><div class="rep-bar-fill" style="width:${pct}%"${fillStyle ? `;${fillStyle.slice(8)}` : ""}></div></div>
+          <span class="rep-bar-lbl">${item.lblHtml}</span>
+        </div>`;
+      }).join("");
+
+      const h4 = box.querySelector("h4");
+      const h4Html = h4 ? h4.outerHTML : "";
+      const toggleBtnHtml = isSystemBox && parsed.length > 4
+        ? `<button type="button" class="btn btn-secondary btn-sm rep-show-all-btn">${box.dataset.showAll === "1" ? "پیشاندانی کەمتر ▴" : "پیشاندانی هەموو ▾"}</button>`
+        : "";
+
+      box.innerHTML = h4Html + barsHtml + toggleBtnHtml;
+      box.dataset.barsReady = "1";
+
+      const toggleBtn = box.querySelector(".rep-show-all-btn");
+      if (toggleBtn) {
+        toggleBtn.onclick = () => {
+          box.dataset.showAll = box.dataset.showAll === "1" ? "" : "1";
+          delete box.dataset.barsReady;
+          patchReportView();
+        };
+      }
+    });
+
+    const trashNote = reportBody.querySelector(".report-trash-note");
+    if (trashNote) trashNote.textContent = replaceSitesWord(trashNote.textContent);
+  };
+
+  // چاودێریکردنی هەر جارێک کە renderReportView ناوەرۆکەکەی نوێ دەکاتەوە
+  const target = document.getElementById("report-view-body");
+  if (target) {
+    const obs = new MutationObserver(() => {
+      obs.disconnect();
+      patchReportView();
+      obs.observe(target, { childList: true, subtree: true });
+    });
+    patchReportView();
+    obs.observe(target, { childList: true, subtree: true });
+  }
+
+  document.getElementById("bnav-report")?.addEventListener("click", () => {
+    setTimeout(patchReportView, 40);
+  });
+})();
+  </script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script>
 </body>
 </html>
