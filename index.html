@@ -53,9 +53,9 @@ body.dark-mode{
   --hero-grad:linear-gradient(155deg,#2e1065 0%,#4c1d95 55%,#5b21b6 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button,a,summary,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.check-row,.pay-plus-btn,.pay-undo-btn,.search-clear-btn,.icon-circle-btn,.card-menu-btn{-webkit-tap-highlight-color:transparent;user-select:none}
-button:focus,a:focus,summary:focus,.log-card:focus,.bnav-btn:focus,.status-tab:focus,.card-menu-btn:focus{outline:none}
-:is(button,a,summary,input,select,textarea,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.icon-circle-btn,.card-menu-btn):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,a,summary,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.check-row,.pay-plus-btn,.pay-undo-btn,.search-clear-btn,.icon-circle-btn,.card-menu-btn,.switch-track,.lang-choice-btn{-webkit-tap-highlight-color:transparent;user-select:none}
+button:focus,a:focus,summary:focus,.log-card:focus,.bnav-btn:focus,.status-tab:focus,.card-menu-btn:focus,.switch-track:focus,.lang-choice-btn:focus{outline:none}
+:is(button,a,summary,input,select,textarea,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.icon-circle-btn,.card-menu-btn,.switch-track,.lang-choice-btn):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background-color .25s ease,color .25s ease}
 .hidden{display:none!important}
 .auto-dir{unicode-bidi:plaintext;text-align:start}
@@ -196,7 +196,7 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .bnav-btn.active svg{stroke-width:2.4}
 .bnav-plus{
   flex:0 0 54px;width:54px;height:54px;border-radius:50%;padding:0;
-  background:var(--accent);color:var(--accent-ink);border:3px solid var(--surface);
+  background:var(--accent);color:var(--accent-ink);border:none;
   transform:translateY(-12px);box-shadow:0 10px 22px rgba(124,58,237,.38);
 }
 .bnav-plus svg{width:25px;height:25px;stroke-width:2.5}
@@ -230,7 +230,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .profile-hero::after{width:120px;height:120px;bottom:-35px;inset-inline-start:-30px}
 .profile-avatar{
   width:92px;height:92px;border-radius:50%;margin:0 auto 14px;
-  background:#ffffff;border:4px solid rgba(255,255,255,.35);
+  background:linear-gradient(135deg,var(--accent),#5b21b6);
   box-shadow:0 10px 26px rgba(18,14,31,.28);
   display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;z-index:1;
 }
@@ -251,6 +251,61 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 }
 .account-lbl{font-size:.78rem;color:var(--muted);font-weight:700}
 .account-val{font-size:.94rem;font-weight:700;color:var(--text);word-break:break-all}
+
+.pref-row-btn{
+  width:100%;background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  color:var(--text);font-size:.94rem;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 20px rgba(76,29,149,.07);
+  transition:border-color .18s ease,transform .14s ease,background-color .2s ease;
+}
+.pref-row-btn:hover{border-color:var(--accent)}
+.pref-row-btn:active{transform:scale(.99)}
+.pref-row-left{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.pref-row-ico{
+  width:34px;height:34px;border-radius:11px;
+  background:var(--lang-bg);color:var(--lang-fg);border:1px solid var(--lang-bd);
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.pref-row-right{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.86rem;font-weight:700}
+
+.switch-track{
+  position:relative;width:48px;height:28px;border-radius:999px;
+  background:var(--surface-2);border:1.5px solid var(--border);
+  transition:background-color .22s ease,border-color .22s ease;flex-shrink:0;
+}
+.switch-track::after{
+  content:"";position:absolute;top:2px;inset-inline-start:2px;
+  width:21px;height:21px;border-radius:50%;
+  background:#ffffff;box-shadow:0 2px 6px rgba(18,14,31,.25);
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
+}
+.pref-row-btn[aria-checked="true"] .switch-track{
+  background:var(--accent);border-color:var(--accent);
+}
+.pref-row-btn[aria-checked="true"] .switch-track::after{
+  transform:translateX(-20px);
+}
+html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
+  transform:translateX(20px);
+}
+
+.lang-choices{display:flex;flex-direction:column;gap:10px}
+.lang-choice-btn{
+  width:100%;padding:13px 16px;border-radius:14px;
+  border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);
+  font-size:.96rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:border-color .18s ease,background-color .18s ease,color .18s ease,transform .14s ease;
+}
+.lang-choice-btn:hover{border-color:var(--accent)}
+.lang-choice-btn:active{transform:scale(.98)}
+.lang-choice-btn.active{
+  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+  box-shadow:0 8px 20px rgba(124,58,237,.26);
+}
+
 .account-logout-btn{
   margin-top:4px;padding:13px 16px;border-radius:16px;font-size:.96rem;font-weight:700;width:100%;
   box-shadow:0 6px 16px rgba(220,38,38,.08);
@@ -528,7 +583,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
     <section id="view-account" class="view-panel hidden">
       <div class="account-shell">
         <div class="profile-hero">
-          <div class="profile-avatar"><span class="js-logo" data-size="38px"></span></div>
+          <div class="profile-avatar"><span class="js-logo" data-size="42px"></span></div>
           <div class="profile-name" id="profile-owner-name">شێرزاد ئەبوبەکر</div>
           <div class="profile-role" id="profile-owner-role">ئەندازیاری ئۆتۆمەیشن</div>
         </div>
@@ -538,11 +593,26 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
             <div class="account-val" id="user-email-display" dir="ltr"></div>
             <button type="button" id="btn-open-password" class="btn btn-secondary btn-sm"></button>
           </div>
-          <div class="account-box">
-            <span class="account-lbl" id="account-pref-lbl">ڕووکار و زمان</span>
-            <button type="button" class="btn btn-lang btn-sm js-lang"></button>
-            <button type="button" class="btn btn-theme btn-sm js-theme"></button>
-          </div>
+
+          <button type="button" id="btn-open-lang-modal" class="pref-row-btn">
+            <span class="pref-row-left">
+              <span class="pref-row-ico"><i data-lucide="globe" style="width:17px;height:17px"></i></span>
+              <span id="lbl-lang-row">زمان</span>
+            </span>
+            <span class="pref-row-right">
+              <span id="current-lang-val">کوردی</span>
+              <i data-lucide="chevron-left" style="width:17px;height:17px"></i>
+            </span>
+          </button>
+
+          <button type="button" id="btn-toggle-theme-switch" class="pref-row-btn" role="switch" aria-checked="false">
+            <span class="pref-row-left">
+              <span class="pref-row-ico"><i id="theme-row-ico" data-lucide="moon" style="width:17px;height:17px"></i></span>
+              <span id="lbl-theme-row">دۆخی شەو</span>
+            </span>
+            <span class="switch-track" aria-hidden="true"></span>
+          </button>
+
           <div class="account-box">
             <span class="account-lbl" id="account-trash-lbl">سڕدراوەکان</span>
             <button type="button" id="btn-open-trash" class="btn btn-secondary btn-sm"></button>
@@ -577,6 +647,27 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
       </button>
     </div>
   </nav>
+</div>
+
+<div id="lang-modal" class="modal-backdrop hidden">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3 id="lang-modal-title">زمان هەڵبژێرە</h3>
+      <button type="button" id="btn-close-lang" class="btn btn-secondary btn-sm" aria-label="Close"><i data-lucide="x" style="width:15px;height:15px"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="lang-choices">
+        <button type="button" class="lang-choice-btn" data-lang-val="ckb">
+          <span>کوردی</span>
+          <span class="lang-check-ico"></span>
+        </button>
+        <button type="button" class="lang-choice-btn" data-lang-val="ar">
+          <span>عەرەبی</span>
+          <span class="lang-check-ico"></span>
+        </button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="password-modal" class="modal-backdrop hidden">
@@ -911,7 +1002,8 @@ const I18N={
     curDollar:"دۆلار",curDinar:"دینار",curDual:"جووت دراو",tabAll:"هەموو",
     bnavHome:"کارەکان",bnavReport:"ڕاپۆرت",bnavSettings:"ڕێکخستن",bnavAccount:"هەژمار",
     ownerName:"شێرزاد ئەبوبەکر",ownerRole:"ئەندازیاری ئۆتۆمەیشن",
-    accountPrefLbl:"ڕووکار و زمان",accountTrashLbl:"سڕدراوەکان",
+    langRowLbl:"زمان",langNameCkb:"کوردی",langNameAr:"عەرەبی",langModalTitle:"زمان هەڵبژێرە",
+    accountTrashLbl:"سڕدراوەکان",
     lblPaid:"دراوە",lblRem:"ماوە",nothingPaid:"هیچ نەدراوە",addPaidBtn:"زیادکردن",paidPh:"بڕی دراو بنووسە...",
     undoPaidTitle:"گەڕاندنەوە",addPaidAria:"زیادکردنی پارەی دراو",closeAria:"داخستن",cancelAria:"پاشگەزبوونەوە",
     appNameTitle:"تۆماری کاری ئۆتۆمەیشن",
@@ -1016,7 +1108,8 @@ const I18N={
     curDollar:"دولار",curDinar:"دينار",curDual:"مزدوجة",tabAll:"الكل",
     bnavHome:"الأعمال",bnavReport:"التقرير",bnavSettings:"الإعدادات",bnavAccount:"الحساب",
     ownerName:"شيرزاد أبوبكر",ownerRole:"مهندس أتمتة",
-    accountPrefLbl:"المظهر واللغة",accountTrashLbl:"المحذوفات",
+    langRowLbl:"اللغة",langNameCkb:"کوردی",langNameAr:"عەرەبی",langModalTitle:"زمان هەڵبژێرە",
+    accountTrashLbl:"المحذوفات",
     lblPaid:"المدفوع",lblRem:"المتبقي",nothingPaid:"لم يُدفع شيء",addPaidBtn:"إضافة",paidPh:"اكتب المبلغ المدفوع...",
     undoPaidTitle:"تراجع",addPaidAria:"إضافة مبلغ مدفوع",closeAria:"إغلاق",cancelAria:"إلغاء",
     appNameTitle:"سجل أعمال الأتمتة",
@@ -1165,6 +1258,35 @@ function syncSearchAndFilterUI(){
 $("btn-toggle-filter").onclick=()=>{$("filter-popover").classList.toggle("hidden");syncSearchAndFilterUI();};
 $("btn-clear-search").onclick=()=>{$("search-input").value="";syncSearchAndFilterUI();renderLogs();};
 
+function syncLangModalUI(){
+  const d=t();
+  setText("lang-modal-title",d.langModalTitle);
+  document.querySelectorAll(".lang-choice-btn").forEach(btn=>{
+    const code=btn.dataset.langVal;
+    const isActive=code===lang;
+    btn.classList.toggle("active",isActive);
+    const lbl=btn.querySelector("span:first-child");
+    if(lbl)lbl.textContent=code==="ar"?d.langNameAr:d.langNameCkb;
+    const chk=btn.querySelector(".lang-check-ico");
+    if(chk)chk.innerHTML=isActive?ico("check",17):"";
+  });
+  refreshIcons();
+}
+function openLangModal(){syncLangModalUI();$("lang-modal").classList.remove("hidden");}
+const closeLangModal=()=>$("lang-modal").classList.add("hidden");
+$("btn-open-lang-modal").onclick=openLangModal;
+$("btn-close-lang").onclick=closeLangModal;
+$("lang-modal").addEventListener("click",e=>{if(e.target===$("lang-modal"))closeLangModal();});
+document.querySelectorAll(".lang-choice-btn").forEach(btn=>{
+  btn.onclick=()=>{
+    const chosen=btn.dataset.langVal==="ar"?"ar":"ckb";
+    lang=chosen;pdfLang=chosen;
+    localStorage.setItem(KEYS.lang,lang);
+    applyLang();
+    closeLangModal();
+  };
+});
+
 function openPasswordModal(){
   $("password-form").reset();
   const fb=$("password-feedback");fb.textContent="";fb.className="alert hidden";
@@ -1215,11 +1337,20 @@ function applyTheme(){
   const label=isDark?t().themeLight:t().themeDark;
   const icoName=isDark?"sun":"moon";
   document.querySelectorAll(".js-theme").forEach(b=>{b.innerHTML=btnContent(icoName,label,14);});
+  const swBtn=$("btn-toggle-theme-switch");
+  if(swBtn){
+    swBtn.setAttribute("aria-checked",String(isDark));
+    setText("lbl-theme-row",t().themeDark);
+    const rowIco=$("theme-row-ico");
+    if(rowIco)rowIco.setAttribute("data-lucide",isDark?"sun":"moon");
+  }
   const meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.setAttribute("content",isDark?"#120e1f":"#f8f7fc");
   refreshIcons();
 }
-document.querySelectorAll(".js-theme").forEach(b=>b.onclick=()=>{theme=theme==="light"?"dark":"light";localStorage.setItem(KEYS.theme,theme);applyTheme();});
+const toggleTheme=()=>{theme=theme==="light"?"dark":"light";localStorage.setItem(KEYS.theme,theme);applyTheme();};
+document.querySelectorAll(".js-theme").forEach(b=>b.onclick=toggleTheme);
+$("btn-toggle-theme-switch").onclick=toggleTheme;
 
 function showAlert(msg,type="success"){
   alertState={msg,type};const el=$("app-alert");el.textContent=msg;el.className=`alert alert-${type}`;
@@ -1415,6 +1546,7 @@ function refreshLiveViews(){
     const cur=activeLogs().find(x=>x.id===activeViewLogId);if(cur)openViewModal(cur);
   }
   if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
+  if(!$("lang-modal").classList.contains("hidden"))syncLangModalUI();
 }
 
 function computeReportData(list){
@@ -1679,8 +1811,10 @@ function applyLang(){
   setText("bnav-lbl-settings",d.bnavSettings);setText("bnav-lbl-account",d.bnavAccount);
   setText("profile-owner-name",d.ownerName);setText("profile-owner-role",d.ownerRole);
   setText("account-lbl",d.accountLbl);
-  setText("account-pref-lbl",d.accountPrefLbl);setText("account-trash-lbl",d.accountTrashLbl);
-  setBtnIcon("btn-open-password","key-round",d.passBtn,14);
+  setText("lbl-lang-row",d.langRowLbl);
+  setText("current-lang-val",lang==="ar"?d.langNameAr:d.langNameCkb);
+  setText("account-trash-lbl",d.accountTrashLbl);
+  setBtnIcon("btn-open-password","lock",d.passBtn,14);
   setText("password-modal-title",d.passTitle);setText("lbl-cur-pass",d.lblCurPass);
   setText("lbl-new-pass",d.lblNewPass);setText("lbl-confirm-pass",d.lblConfirmPass);
   setBtnIcon("btn-save-password","save",d.savePass,14);setText("btn-cancel-password",d.cancel);
@@ -1691,7 +1825,7 @@ function applyLang(){
   $("btn-clear-search").setAttribute("aria-label",d.clearFilters);
   $("btn-toggle-filter").setAttribute("aria-label",d.filterAria);$("btn-toggle-filter").title=d.filterAria;
   $("bnav-add").setAttribute("aria-label",d.addAria);$("bnav-add").title=d.addAria;
-  ["btn-close-password","btn-close-trash","btn-close-view","btn-close-modal","btn-close-pdf"].forEach(id=>{
+  ["btn-close-lang","btn-close-password","btn-close-trash","btn-close-view","btn-close-modal","btn-close-pdf"].forEach(id=>{
     if($(id)){$(id).setAttribute("aria-label",d.closeAria);$(id).title=d.closeAria;}
   });
   $("btn-cancel-add-paid").setAttribute("aria-label",d.cancelAria);$("btn-cancel-add-paid").title=d.cancelAria;
@@ -1778,7 +1912,7 @@ onAuthStateChanged(auth,user=>{
       $("logs-container").innerHTML=`<div class="empty-state">${esc(t().loadErr)}</div>`;
     });
   }else{
-    closePasswordModal();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();
+    closePasswordModal();closeLangModal();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();
     currentView="home";
     $("app-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");
   }
