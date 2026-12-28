@@ -51,9 +51,9 @@ body.dark-mode{
   --iss-fg:#f87171;--iss-bg:rgba(239,68,68,.16);--iss-bd:rgba(239,68,68,.35);
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button,a,summary,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.check-row,.pay-plus-btn,.pay-undo-btn,.search-clear-btn,.icon-circle-btn{-webkit-tap-highlight-color:transparent;user-select:none}
-button:focus,a:focus,summary:focus,.log-card:focus,.bnav-btn:focus,.status-tab:focus{outline:none}
-:is(button,a,summary,input,select,textarea,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.icon-circle-btn):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,a,summary,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.check-row,.pay-plus-btn,.pay-undo-btn,.search-clear-btn,.icon-circle-btn,.card-menu-btn{-webkit-tap-highlight-color:transparent;user-select:none}
+button:focus,a:focus,summary:focus,.log-card:focus,.bnav-btn:focus,.status-tab:focus,.card-menu-btn:focus{outline:none}
+:is(button,a,summary,input,select,textarea,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.icon-circle-btn,.card-menu-btn):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background-color .25s ease,color .25s ease}
 .hidden{display:none!important}
 .auto-dir{unicode-bidi:plaintext;text-align:start}
@@ -64,7 +64,6 @@ bdi.date-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-num
 .btn-content{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .meta-pill{display:inline-flex;align-items:center;gap:5px}
 .mini-flag{display:inline-flex;align-items:center;gap:4px}
-.open-hint{display:inline-flex;align-items:center;gap:4px}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -238,25 +237,35 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .status-tab.active .status-tab-count{background:rgba(255,255,255,.22);color:inherit;border-color:transparent}
 
 .logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.log-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .16s ease,border-color .2s ease,background-color .25s ease,box-shadow .2s ease;animation:fadeUp .24s cubic-bezier(.22,1,.36,1) both}
+.log-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .16s ease,border-color .2s ease,background-color .25s ease,box-shadow .2s ease;animation:fadeUp .24s cubic-bezier(.22,1,.36,1) both}
 .log-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(76,29,149,.14)}
 .log-card:active{transform:scale(.99)}
 .log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.log-title{font-size:1rem;font-weight:700;color:var(--text)}
-.badge{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.log-title{font-size:1rem;font-weight:700;color:var(--text);flex:1;min-width:0}
+.log-top-right{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;position:relative}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.badge .ui-ico svg{width:12px;height:12px;stroke-width:2.3}
 .status-done{background:var(--done-bg);color:var(--done-fg);border:1px solid var(--done-bd)}
 .status-progress{background:var(--prog-bg);color:var(--prog-fg);border:1px solid var(--prog-bd)}
 .status-waiting{background:var(--wait-bg);color:var(--wait-fg);border:1px solid var(--wait-bd)}
 .status-payment{background:var(--pay-bg);color:var(--pay-fg);border:1px solid var(--pay-bd)}
 .status-issue{background:var(--iss-bg);color:var(--iss-fg);border:1px solid var(--iss-bd)}
+
+.card-menu-btn{width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.card-menu-btn:hover{background:var(--surface-2);color:var(--text);border-color:var(--border)}
+.card-menu-pop{position:absolute;top:calc(100% + 4px);inset-inline-end:0;z-index:15;min-width:148px;background:var(--surface);border:1px solid var(--border);border-radius:11px;box-shadow:0 12px 28px rgba(18,14,31,.22);padding:4px;display:flex;flex-direction:column;gap:2px;animation:fadeUp .14s ease}
+.card-menu-item{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:none;border-radius:8px;background:transparent;color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;text-align:start;transition:background-color .14s ease}
+.card-menu-item:hover{background:var(--surface-2)}
+.card-menu-item.danger{color:var(--del-fg)}
+.card-menu-item.danger:hover{background:var(--del-bg)}
+
 .log-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.78rem;color:var(--muted)}
 .meta-pill{background:var(--surface-2);color:var(--text);padding:3px 9px;border-radius:7px;border:1px solid var(--border);font-weight:500;transition:background-color .25s ease,border-color .25s ease}
-.compact-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;margin-top:2px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted)}
+.compact-footer{display:flex;justify-content:flex-start;align-items:center;gap:8px;padding-top:6px;margin-top:2px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted)}
 .compact-tags{display:flex;flex-wrap:wrap;gap:5px}
 .mini-flag{background:var(--section-bg);border:1px solid var(--border);color:var(--muted);padding:2px 7px;border-radius:6px;font-size:.72rem;font-weight:600}
 .mini-flag-green{background:var(--done-bg);border-color:var(--done-bd);color:var(--done-fg)}
 .mini-flag-red{background:var(--iss-bg);border-color:var(--iss-bd);color:var(--iss-fg)}
-.open-hint{color:var(--accent);font-weight:600;font-size:.78rem;white-space:nowrap}
 
 .detail-section{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--border);padding:10px 12px;border-radius:8px;font-size:.88rem;color:var(--text);white-space:pre-wrap;word-break:break-word;opacity:1;margin-bottom:10px}
 .detail-section strong{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:3px}
@@ -348,7 +357,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .pdf-entry{border:1.5px solid #6d28d9;border-radius:8px;padding:13px;margin-bottom:12px;page-break-inside:avoid;background:#ffffff}
 .pdf-entry-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #a78bfa;padding-bottom:7px;margin-bottom:9px;gap:8px}
 .pdf-entry-title{font-size:1rem;font-weight:700;color:#1e1b4b}
-.pdf-status{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#ede9fe;color:#4c1d95;border:1.5px solid #7c3aed}
+.pdf-status{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#ede9fe;color:#4c1d95;border:1.5px solid #7c3aed}
+.pdf-status .ui-ico svg{width:12px;height:12px}
 .pdf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:8px;font-size:.85rem}
 .pdf-field{background:#f8f7fc;padding:6px 10px;border-radius:6px;border:1px solid #c4b5fd;color:#1e1b4b}
 .pdf-field b{color:#4c1d95;font-weight:700;margin-inline-end:4px}
@@ -386,7 +396,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
   .bnav-btn{font-size:.64rem;padding:5px 2px}
   .bnav-plus{flex:0 0 50px;width:50px;height:50px;transform:translateY(-11px)}
 }
-@media print{body *{visibility:hidden}.bottom-nav{display:none!important}#pdf-paper,#pdf-paper *{visibility:visible;color:#000000!important}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0;background:#ffffff!important}}
+@media print{body *{visibility:hidden}.bottom-nav,.card-menu-btn,.card-menu-pop{display:none!important}#pdf-paper,#pdf-paper *{visibility:visible;color:#000000!important}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0;background:#ffffff!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -564,7 +574,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 <div id="view-modal" class="modal-backdrop hidden">
   <div class="modal">
     <div class="modal-header">
-      <h3 id="view-modal-title" class="auto-dir">زیاتر</h3>
+      <h3 id="view-modal-title" class="auto-dir"></h3>
       <button type="button" id="btn-close-view" class="btn btn-secondary btn-sm" aria-label="Close"><i data-lucide="x" style="width:15px;height:15px"></i></button>
     </div>
     <div class="modal-body" id="view-modal-body"></div>
@@ -705,6 +715,11 @@ const dateTag=raw=>`<bdi class="date-ltr">${esc(fmtDate(raw))}</bdi>`;
 const DEFAULT_SYSTEMS=["PLC","HMI / SCADA","Inverter / VFD","تابڵۆی کارەبا","هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس"];
 const DEFAULT_STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی پارچە","کێشەی پارە","کێشەی هەیە"];
 const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting","کێشەی پارە":"status-payment","کێشەی هەیە":"status-issue"};
+const STATUS_ICONS={"تەواوبوو":"check","لە کاردایە":"loader","چاوەڕێی پارچە":"hourglass","کێشەی پارە":"wallet","کێشەی هەیە":"alert-triangle"};
+const statusBadge=(st,extraCls="")=>{
+  const iconName=STATUS_ICONS[st]||"tag";
+  return `<span class="badge ${SC[st]||"status-progress"}${extraCls?` ${extraCls}`:""}">${ico(iconName,12)}<span>${esc(trSt(st))}</span></span>`;
+};
 const KEYS={sysList:"managed_systems_v1",stList:"managed_statuses_v1",theme:"app_theme_v1",lang:"app_lang",labels:"custom_field_labels_v1",contract:"custom_contract_v1"};
 
 const logoHtml=(size,cls="")=>`<img src="icon.png" alt="Logo"${cls?` class="${cls}"`:""} onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"/><span style="display:none">${ico("cpu",parseInt(size,10)||18)}</span>`;
@@ -900,7 +915,7 @@ const I18N={
     loginTitle:"تۆماری ئەندازیاری ئۆتۆمەیشن",loginSub:"چوونەژوورەوە بۆ بینین و تۆمارکردنی کارە تەکنیکییەکان",
     loginEmail:"ئیمەیڵ",loginPass:"وشەی نهێنی",loginBtn:"چوونەژوورەوە",loginWait:"چاوەڕێ بە...",
     loginErr:"ئیمەیڵ یان وشەی نهێنی هەڵەیە، تکایە دڵنیابەرەوە و دووبارە هەوڵ بدە.",
-    addAria:"تۆمارکردنی کاری نوێ",filterAria:"فلتەرکردن",
+    addAria:"تۆمارکردنی کاری نوێ",filterAria:"فلتەرکردن",moreActionsAria:"بژاردەکانی زیاتر",
     trashBtn:n=>`سەبەتەی سڕدراوەکان (${n})`,trashTitle:"سەبەتەی سڕدراوەکان (ماوەی ٣٠ ڕۆژ)",
     trashEmpty:"سەبەتەی سڕدراوەکان بەتاڵە.",trashDays:d=>`${d} ڕۆژ ماوە`,restoreBtn:"گەڕاندنەوە",permDelBtn:"سڕینەوەی یەکجارەکی",
     restored:"پڕۆژەکە گەڕێندرایەوە بۆ لیستی سەرەکی.",movedTrash:"پڕۆژەکە برایە سەبەتەی سڕدراوەکان.",permDeleted:"پڕۆژەکە بە یەکجاری سڕایەوە.",
@@ -924,13 +939,13 @@ const I18N={
     permErr:"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.",
     connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",
     emptyAll:"هێشتا هیچ کارێک تۆمار نەکراوە. کلیک لە (+) بکە بۆ دەستپێکردن.",emptyFilter:"هیچ تۆمارێک لەگەڵ گەڕانەکەت ناگونجێت.",
-    openDetails:"زیاتر",flagFinance:"حیساب و پارە",flagMaterials:"مەوادی کڕدراو",flagDetails:"وردەکاری",flagSolution:"چارەسەر",flagNotes:"تێبینی",
+    flagFinance:"حیساب و پارە",flagMaterials:"مەوادی کڕدراو",flagDetails:"وردەکاری",flagSolution:"چارەسەر",flagNotes:"تێبینی",
     lblSite:"شوێن / کارگە",lblDate:"بەروار",lblSystem:"جۆری سیستەم",lblBrand:"براند و مۆدێل",
     lblAmount:"حەقدەست",lblPayment:"دۆخی پارەدان",
     lblMaterials:"مەوادی کڕدراو",lblDetails:"وردەکاری و کێشە",
     lblSolution:"چارەسەر",lblNotes:"تێبینی",
     btnPdf:"PDF",btnEdit:"دەستکاری",btnDel:"سڕینەوە",modalAdd:"تۆمارکردنی کاری نوێ",modalEdit:"دەستکاریکردنی تۆمار",
-    viewModalTitle:"زیاتر",
+    viewModalTitle:"",
     fTitle:"ناونیشانی کار / پڕۆژە *",fTitlePh:"نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١",
     fSite:"ناوی کارگە / شوێن / کڕیار *",fSitePh:"نموونە: کارگەی ئاسن - هەولێر",fDate:"بەروار *",fSystem:"جۆری سیستەم",
     fBrand:"براند و مۆدێلی ئامێر",fBrandPh:"نموونە: Siemens S7-1200 / Delta VFD",fStatus:"دۆخی کار",
@@ -1004,7 +1019,7 @@ const I18N={
     loginTitle:"سجل مهندس الأتمتة",loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",
     loginEmail:"البريد الإلكتروني",loginPass:"كلمة المرور",loginBtn:"تسجيل الدخول",loginWait:"يرجى الانتظار...",
     loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
-    addAria:"تسجيل عمل جديد",filterAria:"تصفية",
+    addAria:"تسجيل عمل جديد",filterAria:"تصفية",moreActionsAria:"خيارات إضافية",
     trashBtn:n=>`سلة المحذوفات (${n})`,trashTitle:"سلة المحذوفات (لمدة ٣٠ يوماً)",
     trashEmpty:"سلة المحذوفات فارغة.",trashDays:d=>`متبقي ${d} يوم`,restoreBtn:"استعادة",permDelBtn:"حذف نهائي",
     restored:"تمت استعادة المشروع إلى القائمة الرئيسية.",movedTrash:"تم نقل المشروع إلى سلة المحذوفات.",permDeleted:"تم حذف المشروع نهائياً.",
@@ -1028,13 +1043,13 @@ const I18N={
     permErr:"مشكلة في صلاحيات قاعدة البيانات (Rules): يرجى التأكد في Firebase ضمن Firestore > Rules من وجود allow read, write: if request.auth != null;.",
     connErr:"حدث خطأ في الاتصال بقاعدة البيانات: ",
     emptyAll:"لم يتم تسجيل أي عمل بعد. اضغط على (+) للبدء.",emptyFilter:"لا توجد سجلات مطابقة لبحثك.",
-    openDetails:"المزيد",flagFinance:"المالية والدفع",flagMaterials:"مواد مشتراة",flagDetails:"التفاصيل",flagSolution:"الحل",flagNotes:"ملاحظات",
+    flagFinance:"المالية والدفع",flagMaterials:"مواد مشتراة",flagDetails:"التفاصيل",flagSolution:"الحل",flagNotes:"ملاحظات",
     lblSite:"الموقع / المصنع",lblDate:"التاريخ",lblSystem:"نوع النظام",lblBrand:"الماركة والموديل",
     lblAmount:"الأجور",lblPayment:"حالة الدفع",
     lblMaterials:"المواد المشتراة",lblDetails:"التفاصيل والأعطال",
     lblSolution:"الحل",lblNotes:"ملاحظات",
     btnPdf:"PDF",btnEdit:"تعديل",btnDel:"حذف",modalAdd:"تسجيل عمل جديد",modalEdit:"تعديل السجل",
-    viewModalTitle:"المزيد",
+    viewModalTitle:"",
     fTitle:"عنوان العمل / المشروع *",fTitlePh:"مثال: برمجة PLC",
     fSite:"اسم المصنع / الموقع / العميل *",fSitePh:"مثال: مصنع أربيل",fDate:"التاريخ *",fSystem:"نوع النظام",
     fBrand:"الماركة وموديل الجهاز",fBrandPh:"Siemens S7-1200",fStatus:"حالة العمل",
@@ -1439,7 +1454,7 @@ function renderReportView(){
 
   let tabBodyHtml="";
   if(reportTab==="overview"){
-    const stRows=statuses.map(s=>`<div class="report-row"><span class="auto-dir">${esc(trSt(s))}</span><strong>${list.filter(l=>l.status===s).length}</strong></div>`).join("");
+    const stRows=statuses.map(s=>`<div class="report-row"><span class="auto-dir">${statusBadge(s)}</span><strong>${list.filter(l=>l.status===s).length}</strong></div>`).join("");
     const sysRows=systems.map(s=>`<div class="report-row"><span class="auto-dir">${esc(trSys(s))}</span><strong>${list.filter(l=>l.system===s).length}</strong></div>`).join("");
     tabBodyHtml=`${compareHtml}<div class="report-breakdown-grid"><div class="report-box"><h4>${esc(d.reportByStatus)}</h4>${stRows}</div><div class="report-box"><h4>${esc(d.reportBySystem)}</h4>${sysRows}</div></div>${trashAlertHtml}`;
   }else if(reportTab==="finance"){
@@ -1456,7 +1471,7 @@ function renderReportView(){
       const feeTxt=formatFeeDisplay(l)||"-";
       const pay=getLogPaymentSummary(l,lang);
       const matTxt=(l.materials||"").trim()||"-";
-      return `<tr class="clickable-row" data-open-id="${esc(l.id)}"><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site)}</td><td>${dateTag(l.date)}</td><td><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></td><td class="report-kpi-usd">${esc(feeTxt)}</td><td class="${pay.hasPaid?"report-kpi-green":"report-kpi-red"}">${esc(pay.paidText)}</td><td class="${pay.hasRem?"report-kpi-red":"report-kpi-green"}">${esc(pay.remText)}</td><td class="report-mat-cell auto-dir">${esc(matTxt)}</td></tr>`;
+      return `<tr class="clickable-row" data-open-id="${esc(l.id)}"><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site)}</td><td>${dateTag(l.date)}</td><td>${statusBadge(l.status)}</td><td class="report-kpi-usd">${esc(feeTxt)}</td><td class="${pay.hasPaid?"report-kpi-green":"report-kpi-red"}">${esc(pay.paidText)}</td><td class="${pay.hasRem?"report-kpi-red":"report-kpi-green"}">${esc(pay.remText)}</td><td class="report-mat-cell auto-dir">${esc(matTxt)}</td></tr>`;
     }).join(""):`<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px">${esc(d.reportNoItems)}</td></tr>`;
     tabBodyHtml=`<div class="report-table-wrap"><table class="report-table"><thead><tr><th>${esc(d.repColTitle)}</th><th>${esc(d.repColSite)}</th><th>${esc(d.repColDate)}</th><th>${esc(d.repColStatus)}</th><th>${esc(d.repColFee)}</th><th>${esc(d.repColPaid)}</th><th>${esc(d.repColRem)}</th><th>${esc(d.repColMat)}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
   }
@@ -1679,9 +1694,10 @@ function renderStatusTabs(){
   const allTab=`<button type="button" role="tab" aria-selected="${selectedSt===""}" class="status-tab${selectedSt===""?" active":""}" data-st=""><span>${esc(d.tabAll)}</span><span class="status-tab-count">${act.length}</span></button>`;
   const stTabs=allStList.map(st=>{
     const cnt=act.filter(l=>l.status===st).length;
-    return `<button type="button" role="tab" aria-selected="${selectedSt===st}" class="status-tab${selectedSt===st?" active":""}" data-st="${esc(st)}"><span class="auto-dir">${esc(trSt(st))}</span><span class="status-tab-count">${cnt}</span></button>`;
+    return `<button type="button" role="tab" aria-selected="${selectedSt===st}" class="status-tab${selectedSt===st?" active":""}" data-st="${esc(st)}">${ico(STATUS_ICONS[st]||"tag",13)}<span class="auto-dir">${esc(trSt(st))}</span><span class="status-tab-count">${cnt}</span></button>`;
   }).join("");
   $("status-tabs-bar").innerHTML=allTab+stTabs;
+  refreshIcons();
 }
 
 $("status-tabs-bar").addEventListener("click",e=>{
@@ -1730,6 +1746,13 @@ const getFiltered=()=>{
 };
 const metaPills=l=>`<span class="meta-pill auto-dir">${ico("map-pin",12)} ${esc(l.site)}</span><span class="meta-pill">${ico("calendar",12)} ${dateTag(l.date)}</span><span class="meta-pill auto-dir">${ico("cpu",12)} ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">${ico("wrench",12)} ${esc(l.brand)}</span>`:""}`;
 
+function closeAllCardMenus(){
+  document.querySelectorAll(".card-menu-pop").forEach(el=>el.classList.add("hidden"));
+}
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".log-top-right"))closeAllCardMenus();
+});
+
 function renderLogs(){
   const list=getFiltered(),d=t(),act=activeLogs();
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(act.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
@@ -1749,7 +1772,22 @@ function renderLogs(){
     if(l.details)flags.push(`<span class="mini-flag" dir="auto">${ico("file-text",11)} ${esc(d.flagDetails)}</span>`);
     if(l.solution)flags.push(`<span class="mini-flag" dir="auto">${ico("check-circle-2",11)} ${esc(d.flagSolution)}</span>`);
     if(l.notes)flags.push(`<span class="mini-flag" dir="auto">${ico("sticky-note",11)} ${esc(d.flagNotes)}</span>`);
-    return `<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}"><div class="log-top"><div class="log-title auto-dir">${esc(l.title)}</div><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="compact-footer"><div class="compact-tags">${flags.join("")}</div><span class="open-hint">${esc(d.openDetails)} ${ico("arrow-left",12)}</span></div></article>`;
+    return `<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}">
+      <div class="log-top">
+        <div class="log-title auto-dir">${esc(l.title)}</div>
+        <div class="log-top-right">
+          ${statusBadge(l.status)}
+          <button type="button" class="card-menu-btn" aria-label="${esc(d.moreActionsAria)}" title="${esc(d.moreActionsAria)}">${ico("more-vertical",15)}</button>
+          <div class="card-menu-pop hidden" role="menu">
+            <button type="button" class="card-menu-item" data-act="edit">${ico("pencil",14)}<span>${esc(d.btnEdit)}</span></button>
+            <button type="button" class="card-menu-item" data-act="pdf">${ico("file-down",14)}<span>${esc(d.btnPdf)}</span></button>
+            <button type="button" class="card-menu-item danger" data-act="delete">${ico("trash-2",14)}<span>${esc(d.btnDel)}</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="log-meta">${metaPills(l)}</div>
+      ${flags.length?`<div class="compact-footer"><div class="compact-tags">${flags.join("")}</div></div>`:""}
+    </article>`;
   }).join("");
   refreshIcons();
 }
@@ -1769,7 +1807,7 @@ function openViewModal(l){
   }
   const finBody=`${esc(feeTxt||"-")}${payHtml}`;
 
-  $("view-modal-body").innerHTML=`<div class="detail-meta"><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span>${metaPills(l)}</div>`+sec(feeTxt||pay.hasPaid||pay.legacyText,"var(--accent)","wallet",fieldLabel("fAmount"),finBody)+sec(l.materials,"var(--purple)","package",fieldLabel("fMaterials"),esc(l.materials))+sec(l.details,"","file-text",fieldLabel("fDetails"),esc(l.details))+sec(l.solution,"var(--green)","check-circle-2",fieldLabel("fSolution"),esc(l.solution))+sec(l.notes,"var(--cyan)","sticky-note",fieldLabel("fNotes"),esc(l.notes));
+  $("view-modal-body").innerHTML=`<div class="detail-meta">${statusBadge(l.status)}${metaPills(l)}</div>`+sec(feeTxt||pay.hasPaid||pay.legacyText,"var(--accent)","wallet",fieldLabel("fAmount"),finBody)+sec(l.materials,"var(--purple)","package",fieldLabel("fMaterials"),esc(l.materials))+sec(l.details,"","file-text",fieldLabel("fDetails"),esc(l.details))+sec(l.solution,"var(--green)","check-circle-2",fieldLabel("fSolution"),esc(l.solution))+sec(l.notes,"var(--cyan)","sticky-note",fieldLabel("fNotes"),esc(l.notes));
   $("view-modal").classList.remove("hidden");
   refreshIcons();
 }
@@ -1861,7 +1899,38 @@ $("log-form").addEventListener("submit",async e=>{
   finally{setBtn(btn,t().save,false,"cloud-upload");}
 });
 
-$("logs-container").addEventListener("click",e=>{const card=e.target.closest(".log-card"),l=card&&activeLogs().find(x=>x.id===card.dataset.id);if(l)openViewModal(l);});
+$("logs-container").addEventListener("click",async e=>{
+  const card=e.target.closest(".log-card");
+  const l=card&&activeLogs().find(x=>x.id===card.dataset.id);
+  if(!l)return;
+
+  const menuBtn=e.target.closest(".card-menu-btn");
+  if(menuBtn){
+    e.stopPropagation();
+    const pop=menuBtn.nextElementSibling;
+    const willOpen=pop?.classList.contains("hidden");
+    closeAllCardMenus();
+    if(pop&&willOpen)pop.classList.remove("hidden");
+    return;
+  }
+
+  const menuItem=e.target.closest(".card-menu-item");
+  if(menuItem){
+    e.stopPropagation();
+    closeAllCardMenus();
+    const act=menuItem.dataset.act;
+    if(act==="edit")openModal(l);
+    else if(act==="pdf")openPdf([l],"single");
+    else if(act==="delete"&&confirm(t().confirmDel(l.title))){
+      try{await updateDoc(doc(db,"automation_logs",l.id),{deletedAt:Date.now()});showAlert(t().movedTrash);}
+      catch(err){showAlert(t().delErr+err.message,"error");}
+    }
+    return;
+  }
+
+  closeAllCardMenus();
+  openViewModal(l);
+});
 
 const appendColon=s=>{const tStr=String(s||"").trim();return(!tStr||tStr.endsWith(":")||tStr.endsWith("："))?tStr:`${tStr}:`;};
 
@@ -1931,11 +2000,12 @@ function renderPdfContent(){
       if(pay.hasRem)parts.push(`<span style="color:#b91c1c;font-weight:700">${esc(d.lblRem)}: ${esc(pay.remText)}</span>`);
       fields.push(`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${parts.join(" | ")}</span></div>`);
     }
-    const statusBadge=(l.status||"").trim()?`<span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span>`:"";
+    const statusBadge=(l.status||"").trim()?`<span class="pdf-status">${ico(STATUS_ICONS[l.status]||"tag",12)}<span>${esc(trSt(l.status,pdfLang))}</span></span>`:"";
     return `<div class="pdf-entry"><div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div>${statusBadge}</div>${fields.length?`<div class="pdf-grid">${fields.join("")}</div>`:""}${blk(l.materials,"#6b21a8","fMaterials")}${blk(l.details,"","fDetails")}${blk(l.solution,"#047857","fSolution")}${blk(l.notes,"#5b21b6","fNotes")}</div>`;
   }).join("");
 
   $("pdf-paper").innerHTML=headerHtml(title,cfg.sub||d.contractSub)+introHtml+summaryHtml+entriesHtml+termsHtml+handoverHtml+`<div class="pdf-sign-grid"><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signFirst||d.signFirst)}</strong>${cfg.signFirstSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signFirstSub)}</div>`:""}</div><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signSecond||d.signSecond)}</strong>${cfg.signSecondSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signSecondSub)}</div>`:""}</div></div><div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
+  refreshIcons();
 }
 
 function openPdf(list,mode,section=null){pdfLang=lang;pdfState={list,mode,section};renderPdfContent();$("pdf-modal").classList.remove("hidden");refreshIcons();}
