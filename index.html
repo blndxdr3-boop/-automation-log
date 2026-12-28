@@ -246,7 +246,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .account-box{
   background:var(--surface);border:1px solid var(--border);
   border-radius:18px;padding:15px 16px;
-  display:flex;flex-direction:column;gap:10px;
+  display:flex;flex-direction:column;gap:6px;
   box-shadow:0 8px 20px rgba(76,29,149,.07);
 }
 .account-lbl{font-size:.78rem;color:var(--muted);font-weight:700}
@@ -333,11 +333,21 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
 }
 .status-tab.active .status-tab-count{background:rgba(255,255,255,.22);color:inherit;border-color:transparent}
 
-.logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.log-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .16s ease,border-color .2s ease,background-color .25s ease,box-shadow .2s ease;animation:fadeUp .24s cubic-bezier(.22,1,.36,1) both}
+.logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;overflow:visible}
+.log-card{
+  position:relative;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:8px;
+  cursor:pointer;overflow:visible;z-index:1;
+  transition:transform .16s ease,border-color .2s ease,background-color .25s ease,box-shadow .2s ease;
+  animation:fadeUp .24s cubic-bezier(.22,1,.36,1) both;
+}
+.log-card.menu-open{z-index:45}
 .log-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(76,29,149,.14)}
 .log-card:active{transform:scale(.99)}
-.log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.log-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:8px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);position:relative;z-index:2;
+}
 .log-title{font-size:1rem;font-weight:700;color:var(--text);flex:1;min-width:0}
 .log-top-right{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;position:relative}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
@@ -350,8 +360,14 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
 
 .card-menu-btn{width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
 .card-menu-btn:hover{background:var(--surface-2);color:var(--text);border-color:var(--border)}
-.card-menu-pop{position:absolute;top:calc(100% + 4px);inset-inline-end:0;z-index:15;min-width:148px;background:var(--surface);border:1px solid var(--border);border-radius:11px;box-shadow:0 12px 28px rgba(18,14,31,.22);padding:4px;display:flex;flex-direction:column;gap:2px;animation:fadeUp .14s ease}
-.card-menu-item{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:none;border-radius:8px;background:transparent;color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;text-align:start;transition:background-color .14s ease}
+.card-menu-pop{
+  position:fixed;z-index:60;min-width:162px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;box-shadow:0 16px 36px rgba(18,14,31,.28);
+  padding:5px;display:flex;flex-direction:column;gap:2px;
+  animation:fadeUp .14s ease;
+}
+.card-menu-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 11px;border:none;border-radius:8px;background:transparent;color:var(--text);font-size:.84rem;font-weight:600;cursor:pointer;text-align:start;transition:background-color .14s ease}
 .card-menu-item:hover{background:var(--surface-2)}
 .card-menu-item.danger{color:var(--del-fg)}
 .card-menu-item.danger:hover{background:var(--del-bg)}
@@ -433,7 +449,7 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
 .skel-row{display:flex;gap:6px}
 .skel-pill{height:22px;width:78px;border-radius:7px}
 
-.modal-backdrop{position:fixed;inset:0;background:rgba(18,14,31,.72);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto;animation:backdropIn .2s ease}
+.modal-backdrop{position:fixed;inset:0;background:rgba(18,14,31,.72);backdrop-filter:blur(4px);z-index:70;display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto;animation:backdropIn .2s ease}
 .modal{width:100%;max-width:700px;background:var(--surface);border:1px solid var(--border);border-radius:18px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(76,29,149,.35);animation:modalPop .24s cubic-bezier(.22,1,.36,1)}.modal-lg{max-width:980px}.modal-sm{max-width:440px}
 .modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .modal-body{padding:18px 20px;overflow-y:auto}
@@ -591,8 +607,17 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
           <div class="account-box">
             <span class="account-lbl" id="account-lbl">هەژماری چالاک</span>
             <div class="account-val" id="user-email-display" dir="ltr"></div>
-            <button type="button" id="btn-open-password" class="btn btn-secondary btn-sm"></button>
           </div>
+
+          <button type="button" id="btn-open-password" class="pref-row-btn">
+            <span class="pref-row-left">
+              <span class="pref-row-ico"><i data-lucide="lock" style="width:17px;height:17px"></i></span>
+              <span id="lbl-pass-row">گۆڕینی وشەی نهێنی</span>
+            </span>
+            <span class="pref-row-right">
+              <i data-lucide="chevron-left" style="width:17px;height:17px"></i>
+            </span>
+          </button>
 
           <button type="button" id="btn-open-lang-modal" class="pref-row-btn">
             <span class="pref-row-left">
@@ -613,10 +638,17 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
             <span class="switch-track" aria-hidden="true"></span>
           </button>
 
-          <div class="account-box">
-            <span class="account-lbl" id="account-trash-lbl">سڕدراوەکان</span>
-            <button type="button" id="btn-open-trash" class="btn btn-secondary btn-sm"></button>
-          </div>
+          <button type="button" id="btn-open-trash" class="pref-row-btn">
+            <span class="pref-row-left">
+              <span class="pref-row-ico"><i data-lucide="trash-2" style="width:17px;height:17px"></i></span>
+              <span id="account-trash-lbl">سڕدراوەکان</span>
+            </span>
+            <span class="pref-row-right">
+              <span id="trash-count-val">0</span>
+              <i data-lucide="chevron-left" style="width:17px;height:17px"></i>
+            </span>
+          </button>
+
           <button type="button" id="btn-logout" class="btn btn-danger account-logout-btn"></button>
         </div>
       </div>
@@ -626,7 +658,7 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
   <nav class="bottom-nav" aria-label="Bottom Navigation">
     <div class="bottom-nav-inner">
       <button type="button" id="bnav-home" class="bnav-btn active" data-view="home">
-        <i data-lucide="clipboard-list" aria-hidden="true"></i>
+        <i data-lucide="home" aria-hidden="true"></i>
         <span class="bnav-lbl" id="bnav-lbl-home">کارەکان</span>
       </button>
       <button type="button" id="bnav-report" class="bnav-btn" data-view="report">
@@ -1225,7 +1257,13 @@ const fieldLabel=k=>loadCustomLabels()[k]||t()[k];
 const activeLogs=()=>allLogs.filter(l=>!l.deletedAt);
 const trashLogs=()=>allLogs.filter(l=>Boolean(l.deletedAt));
 
+function closeAllCardMenus(){
+  document.querySelectorAll(".card-menu-pop").forEach(el=>el.classList.add("hidden"));
+  document.querySelectorAll(".log-card.menu-open").forEach(el=>el.classList.remove("menu-open"));
+}
+
 function switchView(viewName){
+  closeAllCardMenus();
   currentView=viewName;
   const header=$("app-header");
   if(header)header.classList.toggle("hidden",viewName!=="home");
@@ -1532,7 +1570,7 @@ function readAmountFormValues(){
 const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText(labelIdForKey(k),fieldLabel(k)));
 function updateTrashCount(){
   const cnt=trashLogs().length;
-  setBtnIcon("btn-open-trash","trash-2",t().trashBtn(cnt),14);
+  setText("trash-count-val",String(cnt));
   $("bnav-trash-dot").classList.toggle("hidden",cnt===0);
 }
 
@@ -1811,10 +1849,10 @@ function applyLang(){
   setText("bnav-lbl-settings",d.bnavSettings);setText("bnav-lbl-account",d.bnavAccount);
   setText("profile-owner-name",d.ownerName);setText("profile-owner-role",d.ownerRole);
   setText("account-lbl",d.accountLbl);
+  setText("lbl-pass-row",d.passBtn);
   setText("lbl-lang-row",d.langRowLbl);
   setText("current-lang-val",lang==="ar"?d.langNameAr:d.langNameCkb);
   setText("account-trash-lbl",d.accountTrashLbl);
-  setBtnIcon("btn-open-password","lock",d.passBtn,14);
   setText("password-modal-title",d.passTitle);setText("lbl-cur-pass",d.lblCurPass);
   setText("lbl-new-pass",d.lblNewPass);setText("lbl-confirm-pass",d.lblConfirmPass);
   setBtnIcon("btn-save-password","save",d.savePass,14);setText("btn-cancel-password",d.cancel);
@@ -1912,7 +1950,7 @@ onAuthStateChanged(auth,user=>{
       $("logs-container").innerHTML=`<div class="empty-state">${esc(t().loadErr)}</div>`;
     });
   }else{
-    closePasswordModal();closeLangModal();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();
+    closePasswordModal();closeLangModal();closeAllCardMenus();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();
     currentView="home";
     $("app-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");
   }
@@ -1932,14 +1970,14 @@ const getFiltered=()=>{
 };
 const metaPills=l=>`<span class="meta-pill auto-dir">${ico("map-pin",12)} ${esc(l.site)}</span><span class="meta-pill">${ico("calendar",12)} ${dateTag(l.date)}</span><span class="meta-pill auto-dir">${ico("cpu",12)} ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">${ico("wrench",12)} ${esc(l.brand)}</span>`:""}`;
 
-function closeAllCardMenus(){
-  document.querySelectorAll(".card-menu-pop").forEach(el=>el.classList.add("hidden"));
-}
 document.addEventListener("click",e=>{
-  if(!e.target.closest(".log-top-right"))closeAllCardMenus();
+  if(!e.target.closest(".log-top-right")&&!e.target.closest(".card-menu-pop"))closeAllCardMenus();
 });
+window.addEventListener("scroll",closeAllCardMenus,{passive:true});
+window.addEventListener("resize",closeAllCardMenus);
 
 function renderLogs(){
+  closeAllCardMenus();
   const list=getFiltered(),d=t(),act=activeLogs();
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(act.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
   $("logs-container").innerHTML=list.map((l,idx)=>{
@@ -1976,6 +2014,25 @@ function renderLogs(){
     </article>`;
   }).join("");
   refreshIcons();
+}
+
+function positionCardMenu(btn,pop){
+  const rect=btn.getBoundingClientRect();
+  pop.classList.remove("hidden");
+  pop.style.top="0px";
+  pop.style.left="0px";
+  const menuW=pop.offsetWidth||162;
+  const menuH=pop.offsetHeight||120;
+  const pad=10;
+  let left=rect.left;
+  if(left+menuW>window.innerWidth-pad)left=window.innerWidth-menuW-pad;
+  if(left<pad)left=pad;
+  let top=rect.bottom+6;
+  if(top+menuH>window.innerHeight-pad){
+    top=Math.max(pad,rect.top-menuH-6);
+  }
+  pop.style.left=`${Math.round(left)}px`;
+  pop.style.top=`${Math.round(top)}px`;
 }
 
 function openViewModal(l){
@@ -2037,6 +2094,7 @@ $("btn-clear-filters").onclick=()=>{
 };
 
 function openModal(l=null){
+  closeAllCardMenus();
   populateSelects();applyFormFieldLabels();setText("modal-title",l?t().modalEdit:t().modalAdd);
   $("edit-id").value=l?l.id:"";
   if(l){
@@ -2096,7 +2154,10 @@ $("logs-container").addEventListener("click",async e=>{
     const pop=menuBtn.nextElementSibling;
     const willOpen=pop?.classList.contains("hidden");
     closeAllCardMenus();
-    if(pop&&willOpen)pop.classList.remove("hidden");
+    if(pop&&willOpen){
+      card.classList.add("menu-open");
+      positionCardMenu(menuBtn,pop);
+    }
     return;
   }
 
@@ -2194,7 +2255,7 @@ function renderPdfContent(){
   refreshIcons();
 }
 
-function openPdf(list,mode,section=null){pdfLang=lang;pdfState={list,mode,section};renderPdfContent();$("pdf-modal").classList.remove("hidden");refreshIcons();}
+function openPdf(list,mode,section=null){closeAllCardMenus();pdfLang=lang;pdfState={list,mode,section};renderPdfContent();$("pdf-modal").classList.remove("hidden");refreshIcons();}
 $("btn-pdf-lang").onclick=()=>{pdfLang=pdfLang==="ckb"?"ar":"ckb";renderPdfContent();refreshIcons();};
 
 const pdfOpts=fn=>({margin:[10,10,10,10],filename:fn,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}});
