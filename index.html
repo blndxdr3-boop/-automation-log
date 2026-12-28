@@ -32,7 +32,6 @@
   --pay-fg:#6b21a8;--pay-bg:rgba(147,51,234,.14);--pay-bd:rgba(147,51,234,.35);
   --iss-fg:#b91c1c;--iss-bg:rgba(220,38,38,.12);--iss-bd:rgba(220,38,38,.32);
   --hero-grad:linear-gradient(155deg,#4c1d95 0%,#6d28d9 52%,#7c3aed 100%);
-  --nav-surface:#ffffff;
 }
 body.dark-mode{
   --bg:#120e1f;--surface:#1d1730;--surface-2:#271f40;--border:#3c2f63;--text:#f5f3ff;--muted:#b7add9;
@@ -52,12 +51,11 @@ body.dark-mode{
   --pay-fg:#e9d5ff;--pay-bg:rgba(168,85,247,.22);--pay-bd:rgba(192,132,252,.42);
   --iss-fg:#f87171;--iss-bg:rgba(239,68,68,.16);--iss-bd:rgba(239,68,68,.35);
   --hero-grad:linear-gradient(155deg,#2e1065 0%,#4c1d95 55%,#5b21b6 100%);
-  --nav-surface:#1d1730;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button,a,summary,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.check-row,.pay-plus-btn,.pay-undo-btn,.search-clear-btn,.icon-circle-btn,.card-menu-btn,.switch-track,.lang-choice-btn{-webkit-tap-highlight-color:transparent;user-select:none}
-button:focus,a:focus,summary:focus,.log-card:focus,.bnav-btn:focus,.status-tab:focus,.card-menu-btn:focus,.switch-track:focus,.lang-choice-btn:focus{outline:none}
-:is(button,a,summary,input,select,textarea,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.icon-circle-btn,.card-menu-btn,.switch-track,.lang-choice-btn):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button,a,summary,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.check-row,.pay-plus-btn,.pay-undo-btn,.search-clear-btn,.icon-circle-btn,.card-menu-btn,.switch-track,.lang-choice-btn,.stepper-tab{-webkit-tap-highlight-color:transparent;user-select:none}
+button:focus,a:focus,summary:focus,.log-card:focus,.bnav-btn:focus,.status-tab:focus,.card-menu-btn:focus,.switch-track:focus,.lang-choice-btn:focus,.stepper-tab:focus{outline:none}
+:is(button,a,summary,input,select,textarea,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.icon-circle-btn,.card-menu-btn,.switch-track,.lang-choice-btn,.stepper-tab):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background-color .25s ease,color .25s ease}
 .hidden{display:none!important}
 .auto-dir{unicode-bidi:plaintext;text-align:start}
@@ -172,128 +170,140 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .btn-filter-circle:hover,.btn-filter-circle.active{border-color:var(--accent)}
 .filter-dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface-2)}
 
-/* Bottom Nav with Curved Notch Around (+) */
+.filter-popover{max-width:1120px;margin:8px auto 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;animation:fadeUp .18s ease}
+.filter-popover select,.filter-popover input{padding:8px 12px;font-size:.86rem;border-radius:9px}
+
 .bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:25;
-  padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));
-  pointer-events:none;
+  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;
+  z-index:25;max-width:760px;margin:0 auto;
+  background:var(--header-bg);backdrop-filter:blur(16px);
+  border:1px solid var(--border);border-radius:26px;
+  box-shadow:0 12px 30px rgba(76,29,149,.16);padding:6px 8px;
+  transition:background-color .25s ease,border-color .25s ease;
 }
-.bottom-nav-shell{
-  position:relative;max-width:780px;margin:0 auto;height:66px;
-  pointer-events:auto;filter:drop-shadow(0 -6px 24px rgba(76,29,149,.14));
-}
-.bottom-nav-notch-bg{
-  position:absolute;inset:0;width:100%;height:100%;
-  display:block;pointer-events:none;
-}
-.bottom-nav-notch-path{
-  fill:var(--nav-surface);
-  stroke:var(--border);
-  stroke-width:1.35;
-  transition:fill .25s ease,stroke .25s ease;
-}
-.bottom-nav-inner{
-  position:relative;z-index:2;height:100%;
-  display:flex;align-items:center;justify-content:space-between;gap:4px;
-  padding:4px 10px 2px;
-}
+.bottom-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .bnav-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  flex:1;min-width:0;height:100%;padding:4px 2px;border-radius:16px;border:none;background:transparent;
-  color:var(--muted);font-size:.7rem;font-weight:700;cursor:pointer;
-  transition:color .18s ease,transform .14s ease;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  flex:1;min-width:0;padding:6px 4px;border-radius:18px;border:none;background:transparent;
+  color:var(--muted);font-size:.69rem;font-weight:700;cursor:pointer;
+  transition:color .18s ease,background-color .2s ease,transform .14s ease;position:relative;
 }
-.bnav-btn svg{width:21px;height:21px;stroke-width:1.9;flex-shrink:0;transition:transform .16s ease,color .18s ease}
-.bnav-btn:hover{color:var(--text)}
+.bnav-btn svg{width:20px;height:20px;stroke-width:1.9;flex-shrink:0;transition:transform .16s ease,color .18s ease}
+.bnav-btn:hover{color:var(--text);background:var(--section-bg)}
 .bnav-btn:active{transform:scale(.95)}
 .bnav-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.bnav-btn.active{color:var(--accent)}
-.bnav-btn.active svg{stroke-width:2.35}
+.bnav-btn.active{background:transparent;color:var(--accent)}
 .bnav-btn.active::after{
-  content:"";position:absolute;bottom:3px;width:6px;height:6px;border-radius:50%;
-  background:var(--accent);
+  content:"";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--accent);
 }
+.bnav-btn.active svg{stroke-width:2.4}
 .bnav-plus{
-  flex:0 0 58px;width:58px;height:58px;border-radius:50%;padding:0;
+  flex:0 0 54px;width:54px;height:54px;border-radius:50%;padding:0;
   background:var(--accent);color:var(--accent-ink);border:none;
-  transform:translateY(-22px);
-  box-shadow:0 10px 22px rgba(124,58,237,.36);
-  z-index:3;
+  transform:translateY(-12px);box-shadow:0 10px 22px rgba(124,58,237,.38);
 }
 .bnav-plus::after{display:none!important}
-.bnav-plus svg{width:26px;height:26px;stroke-width:2.6}
-.bnav-plus:hover{background:var(--accent-hover);color:var(--accent-ink);transform:translateY(-24px)}
-.bnav-plus:active{transform:translateY(-20px) scale(.95)}
-.bnav-badge-dot{position:absolute;top:7px;inset-inline-end:24%;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.bnav-plus svg{width:25px;height:25px;stroke-width:2.5}
+.bnav-plus:hover{background:var(--accent-hover);color:var(--accent-ink);transform:translateY(-14px)}
+.bnav-plus:active{transform:translateY(-10px) scale(.95)}
+.bnav-badge-dot{position:absolute;top:5px;inset-inline-end:22%;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 
-main{max-width:1120px;margin:0 auto;padding:14px 16px 112px}
+main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .view-panel{animation:fadeUp .2s ease}
-.view-card-shell{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(76,29,149,.08)}
+.view-card-shell{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(76,29,149,.08)}
 .view-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border)}
-.view-head h2{font-size:1.15rem;font-weight:800;color:var(--text)}
+.view-head h2{font-size:1.12rem;font-weight:800;color:var(--text)}
 .view-actions{display:flex;gap:8px;flex-wrap:wrap}
 
-/* Settings Header & Modern Cards (No Back Button, No Stepper, No Asterisk) */
-.settings-shell{display:flex;flex-direction:column;gap:14px}
+/* Settings Modern Design (No back button, free clickable stepper tabs, no asterisks) */
+.settings-shell{max-width:680px;margin:0 auto}
 .settings-top-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:2px 2px 4px;
+  padding:6px 2px 14px;
 }
-.settings-title-wrap{display:inline-flex;align-items:center;gap:9px}
-.settings-title-wrap h2{font-size:1.22rem;font-weight:800;color:var(--text)}
-.settings-title-ico{color:var(--text);display:inline-flex;align-items:center}
-.settings-action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.settings-action-grid .btn{height:44px;border-radius:14px;font-size:.92rem;font-weight:700}
+.settings-top-head h2{font-size:1.25rem;font-weight:800;color:var(--text)}
+.settings-top-ico{color:var(--muted);display:inline-flex;align-items:center;justify-content:center}
+.settings-action-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;
+}
+.settings-action-row .btn{border-radius:14px;padding:11px 14px;font-size:.9rem;font-weight:700}
 
-.settings-tabs{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
-  margin-bottom:4px;padding:5px;border-radius:16px;
-  background:var(--surface-2);border:1px solid var(--border);
-}
-.tab-btn{
-  padding:9px 10px;border-radius:12px;border:1px solid transparent;
-  background:transparent;color:var(--muted);font-size:.85rem;font-weight:700;
-  cursor:pointer;transition:all .18s ease;text-align:center;
-}
-.tab-btn:hover{color:var(--text)}
-.tab-btn.active{
-  background:var(--surface);color:var(--accent);
-  border-color:var(--border);box-shadow:0 4px 12px rgba(76,29,149,.08);
-}
-
-.field-setting-card{
+.settings-stepper-bar{
+  position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  padding:14px 10px 12px;margin-bottom:16px;
   background:var(--surface);border:1px solid var(--border);border-radius:18px;
-  padding:13px 14px;margin-bottom:10px;
-  box-shadow:0 4px 14px rgba(76,29,149,.04);
-  transition:border-color .18s ease;
+  box-shadow:0 6px 18px rgba(76,29,149,.05);
 }
-.field-setting-card:focus-within{border-color:var(--accent)}
-.field-setting-top{
-  display:flex;align-items:center;gap:8px;margin-bottom:8px;
+.settings-stepper-bar::before{
+  content:"";position:absolute;top:30px;right:18%;left:18%;height:2px;
+  background:var(--border);z-index:0;border-radius:999px;
+}
+.stepper-tab{
+  position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:transparent;border:none;cursor:pointer;padding:2px 4px;
+  transition:transform .14s ease;
+}
+.stepper-tab:active{transform:scale(.96)}
+.stepper-circle{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--surface-2);color:var(--muted);border:2px solid var(--border);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.9rem;font-weight:800;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.stepper-lbl{
+  font-size:.77rem;font-weight:700;color:var(--muted);text-align:center;line-height:1.3;
+  transition:color .2s ease;
+}
+.stepper-tab.active .stepper-circle{
+  background:var(--accent);color:var(--accent-ink);border-color:var(--accent);
+  box-shadow:0 4px 12px rgba(124,58,237,.32);
+}
+.stepper-tab.active .stepper-lbl{color:var(--accent)}
+.stepper-tab:hover:not(.active) .stepper-circle{border-color:var(--accent);color:var(--text)}
+
+.set-field-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:13px 15px;margin-bottom:11px;
+  box-shadow:0 4px 14px rgba(76,29,149,.04);
+  transition:border-color .2s ease;
+}
+.set-field-card:focus-within{border-color:var(--accent)}
+.set-field-head{
+  display:flex;align-items:center;gap:7px;margin-bottom:8px;
   font-size:.86rem;font-weight:700;color:var(--text);
 }
-.field-setting-ico{color:var(--muted);display:inline-flex;align-items:center}
-.field-setting-card input{
-  background:var(--surface-2);border:1px solid var(--border);border-radius:12px;
-  padding:10px 13px;font-size:.9rem;
+.set-field-head .ui-ico{color:var(--accent)}
+.set-field-card input{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:11px;
+  padding:10px 13px;font-size:.92rem;
 }
 
-.set-list-row,.set-add-row{
-  display:flex;align-items:center;gap:8px;margin-bottom:9px;
-  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:8px 10px;
+.set-list-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:12px 14px;margin-bottom:12px;
+  box-shadow:0 4px 14px rgba(76,29,149,.04);
 }
-.set-add-row{margin-bottom:14px;background:var(--section-bg)}
-.set-list-row input,.set-add-row input{padding:8px 11px;font-size:.88rem;border-radius:11px;background:var(--surface-2)}
-.set-sec-title{font-size:.9rem;font-weight:800;color:var(--accent);margin:12px 0 8px;display:flex;align-items:center;gap:6px}
+.set-list-row,.set-add-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.set-list-row:last-child,.set-add-row:last-child{margin-bottom:0}
+.set-list-row input,.set-add-row input{padding:9px 12px;font-size:.9rem;border-radius:10px}
+.set-sec-title{font-size:.9rem;font-weight:800;color:var(--accent);margin:6px 2px 8px;display:flex;align-items:center;gap:6px}
 
-.contract-acc{border:1px solid var(--border);border-radius:18px;background:var(--surface);margin-bottom:10px;overflow:hidden;box-shadow:0 4px 14px rgba(76,29,149,.04)}
-.contract-acc summary{list-style:none;cursor:pointer;padding:13px 16px;font-size:.92rem;font-weight:700;color:var(--text);display:flex;align-items:center;justify-content:space-between;user-select:none;background:var(--surface-2)}
+.contract-acc{
+  border:1px solid var(--border);border-radius:16px;background:var(--surface);
+  margin-bottom:11px;overflow:hidden;box-shadow:0 4px 14px rgba(76,29,149,.04);
+}
+.contract-acc summary{
+  list-style:none;cursor:pointer;padding:13px 15px;font-size:.9rem;font-weight:700;
+  color:var(--accent);display:flex;align-items:center;justify-content:space-between;user-select:none;
+}
 .contract-acc summary::-webkit-details-marker{display:none}
-.contract-acc summary::after{content:"▾";font-size:.95rem;color:var(--accent);transition:transform .2s ease}
+.contract-acc summary::after{content:"▾";font-size:.95rem;transition:transform .2s ease}
 .contract-acc[open] summary::after{transform:rotate(180deg)}
-.contract-acc-body{padding:14px;border-top:1px solid var(--border);background:var(--surface)}
-.contract-acc-body input,.contract-acc-body textarea{padding:9px 12px;font-size:.88rem;border-radius:12px}
-.check-row{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:10px;cursor:pointer}
+.contract-acc-body{padding:12px 15px;border-top:1px solid var(--border);background:var(--surface)}
+.contract-acc-body input,.contract-acc-body textarea{padding:10px 12px;font-size:.9rem;border-radius:10px}
+.check-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;cursor:pointer}
 .check-row input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
 .check-row span{font-size:.86rem;font-weight:600;color:var(--text)}
 
@@ -481,6 +491,8 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
 .report-filters-grid2{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:12px;align-items:center}
 .report-filters-grid select,.report-filters-grid input,.report-filters-grid2 select{padding:8px 10px;font-size:.84rem;border-radius:9px}
 .report-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.tab-btn{padding:8px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);font-size:.84rem;font-weight:600;cursor:pointer;transition:all .15s ease}
+.tab-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .report-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .report-kpi-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
 .report-kpi-lbl{font-size:.75rem;color:var(--muted);font-weight:600;margin-bottom:4px}
@@ -524,7 +536,7 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
 .form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 #pdf-paper{--pdf-font:'IBM Plex Sans Arabic','Noto Naskh Arabic','Vazirmatn',serif;background:#ffffff;color:#1e1b4b;padding:24px;border-radius:8px;direction:rtl;font-family:var(--pdf-font);animation:fadeUp .22s ease}
-#pdf-paper *,#pdf-paper *::before,#pdf-paper *::after{font-family:var(--pdf-font)}
+#pdf-paper *,#pdf-paper *::before,*#pdf-paper *::after{font-family:var(--pdf-font)}
 .pdf-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #4c1d95;padding-bottom:12px;margin-bottom:14px;gap:14px}
 .pdf-brand-row{display:flex;align-items:center;gap:12px}
 .pdf-logo-box{width:46px;height:46px;border-radius:12px;border:1.5px solid #4c1d95;background:#f8f7fc;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
@@ -572,10 +584,9 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
   .top-logo-wrap{width:35px;height:35px}
   .icon-circle-btn{width:35px;height:35px}
   .top-search-input{height:35px;font-size:.82rem}
-  .settings-tabs{grid-template-columns:1fr}
-  .bottom-nav-shell{height:62px}
-  .bnav-btn{font-size:.66rem;padding:4px 2px}
-  .bnav-plus{flex:0 0 54px;width:54px;height:54px;transform:translateY(-20px)}
+  .bottom-nav{left:10px;right:10px;border-radius:24px;padding:5px 6px}
+  .bnav-btn{font-size:.64rem;padding:5px 2px}
+  .bnav-plus{flex:0 0 50px;width:50px;height:50px;transform:translateY(-11px)}
   .profile-hero{border-radius:0 0 30px 30px;margin:-14px -16px 0;padding:34px 20px 54px}
   .account-stack{padding:0}
 }
@@ -647,19 +658,26 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
     <section id="view-settings" class="view-panel hidden">
       <div class="settings-shell">
         <div class="settings-top-head">
-          <div class="settings-title-wrap">
-            <span class="settings-title-ico" aria-hidden="true"><i data-lucide="sliders-horizontal" style="width:20px;height:20px"></i></span>
-            <h2 id="settings-view-title">ڕێکخستنە گشتییەکان</h2>
-          </div>
+          <h2 id="settings-view-title">ڕێکخستنە گشتییەکان</h2>
+          <span class="settings-top-ico" aria-hidden="true"><i data-lucide="square-pen" style="width:20px;height:20px"></i></span>
         </div>
-        <div class="settings-action-grid">
+        <div class="settings-action-row">
           <button type="button" id="btn-save-settings" class="btn btn-primary"></button>
           <button type="button" id="btn-reset-settings" class="btn btn-secondary"></button>
         </div>
-        <div class="settings-tabs" role="tablist">
-          <button type="button" role="tab" class="tab-btn active" data-tab="fields" id="tab-btn-fields"></button>
-          <button type="button" role="tab" class="tab-btn" data-tab="lists" id="tab-btn-lists"></button>
-          <button type="button" role="tab" class="tab-btn" data-tab="contract" id="tab-btn-contract"></button>
+        <div class="settings-stepper-bar" role="tablist">
+          <button type="button" role="tab" class="stepper-tab active" data-tab="fields" id="tab-btn-fields" aria-selected="true">
+            <span class="stepper-circle">1</span>
+            <span class="stepper-lbl" id="tab-lbl-fields">ناوی خانەکان</span>
+          </button>
+          <button type="button" role="tab" class="stepper-tab" data-tab="lists" id="tab-btn-lists" aria-selected="false">
+            <span class="stepper-circle">2</span>
+            <span class="stepper-lbl" id="tab-lbl-lists">سیستەم و دۆخەکان</span>
+          </button>
+          <button type="button" role="tab" class="stepper-tab" data-tab="contract" id="tab-btn-contract" aria-selected="false">
+            <span class="stepper-circle">3</span>
+            <span class="stepper-lbl" id="tab-lbl-contract">دەستکاری گرێبەست</span>
+          </button>
         </div>
         <div id="tab-panel-fields"></div>
         <div id="tab-panel-lists" class="hidden"></div>
@@ -727,33 +745,27 @@ html[dir="ltr"] .pref-row-btn[aria-checked="true"] .switch-track::after{
   </main>
 
   <nav class="bottom-nav" aria-label="Bottom Navigation">
-    <div class="bottom-nav-shell">
-      <svg class="bottom-nav-notch-bg" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-        <path class="bottom-nav-notch-path"
-          d="M 0,24 Q 0,4 22,4 L 418,4 Q 434,4 441,19 A 63,63 0 0,0 559,19 Q 566,4 582,4 L 978,4 Q 1000,4 1000,24 L 1000,120 L 0,120 Z"/>
-      </svg>
-      <div class="bottom-nav-inner">
-        <button type="button" id="bnav-home" class="bnav-btn active" data-view="home">
-          <i data-lucide="home" aria-hidden="true"></i>
-          <span class="bnav-lbl" id="bnav-lbl-home">کارەکان</span>
-        </button>
-        <button type="button" id="bnav-report" class="bnav-btn" data-view="report">
-          <i data-lucide="bar-chart-2" aria-hidden="true"></i>
-          <span class="bnav-lbl" id="bnav-lbl-report">ڕاپۆرت</span>
-        </button>
-        <button type="button" id="bnav-add" class="bnav-btn bnav-plus" aria-label="Add">
-          <i data-lucide="plus" aria-hidden="true"></i>
-        </button>
-        <button type="button" id="bnav-settings" class="bnav-btn" data-view="settings">
-          <i data-lucide="settings" aria-hidden="true"></i>
-          <span class="bnav-lbl" id="bnav-lbl-settings">ڕێکخستن</span>
-        </button>
-        <button type="button" id="bnav-account" class="bnav-btn" data-view="account">
-          <i data-lucide="user" aria-hidden="true"></i>
-          <span class="bnav-lbl" id="bnav-lbl-account">هەژمار</span>
-          <span id="bnav-trash-dot" class="bnav-badge-dot hidden"></span>
-        </button>
-      </div>
+    <div class="bottom-nav-inner">
+      <button type="button" id="bnav-home" class="bnav-btn active" data-view="home">
+        <i data-lucide="home" aria-hidden="true"></i>
+        <span class="bnav-lbl" id="bnav-lbl-home">کارەکان</span>
+      </button>
+      <button type="button" id="bnav-report" class="bnav-btn" data-view="report">
+        <i data-lucide="bar-chart-2" aria-hidden="true"></i>
+        <span class="bnav-lbl" id="bnav-lbl-report">ڕاپۆرت</span>
+      </button>
+      <button type="button" id="bnav-add" class="bnav-btn bnav-plus" aria-label="Add">
+        <i data-lucide="plus" aria-hidden="true"></i>
+      </button>
+      <button type="button" id="bnav-settings" class="bnav-btn" data-view="settings">
+        <i data-lucide="settings" aria-hidden="true"></i>
+        <span class="bnav-lbl" id="bnav-lbl-settings">ڕێکخستن</span>
+      </button>
+      <button type="button" id="bnav-account" class="bnav-btn" data-view="account">
+        <i data-lucide="user" aria-hidden="true"></i>
+        <span class="bnav-lbl" id="bnav-lbl-account">هەژمار</span>
+        <span id="bnav-trash-dot" class="bnav-badge-dot hidden"></span>
+      </button>
     </div>
   </nav>
 </div>
@@ -938,10 +950,13 @@ const auth=getAuth(app),db=getFirestore(app),logsRef=collection(db,"automation_l
 const $=id=>document.getElementById(id),setText=(id,v)=>{if($(id))$(id).textContent=v;};
 const FIELDS=["title","site","date","brand","materials","details","solution","notes"];
 const FIELD_KEYS=["fTitle","fSite","fDate","fSystem","fBrand","fStatus","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
-const FIELD_ICONS={fTitle:"type",fSite:"building-2",fDate:"calendar",fSystem:"cpu",fBrand:"wrench",fStatus:"activity",fAmount:"wallet",fPayment:"credit-card",fMaterials:"package",fDetails:"file-text",fSolution:"check-circle-2",fNotes:"sticky-note"};
+const FIELD_ICONS={
+  fTitle:"target",fSite:"building-2",fDate:"calendar",fSystem:"cpu",
+  fBrand:"smartphone",fStatus:"activity",fAmount:"wallet",fPayment:"credit-card",
+  fMaterials:"package",fDetails:"file-text",fSolution:"check-circle-2",fNotes:"sticky-note"
+};
 const PDF_SEC_KEYS=["fSite","fDate","fSystem","fBrand","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
 const labelIdForKey=k=>"lbl-f-"+k.slice(1).toLowerCase();
-const stripAsterisk=s=>String(s||"").replace(/\s*\*\s*/g,"").trim();
 const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[m]):"";
 const todayISO=()=>new Date().toISOString().split("T")[0],TRASH_MS=30*24*60*60*1000;
 
@@ -1332,7 +1347,7 @@ let reportTab="overview";
 let reportFilters={year:"",status:"",system:"",site:"",payFilter:"",from:"",to:""};
 
 const t=(l=lang)=>I18N[l],trSys=(v,l=lang)=>t(l).sysMap[v]||v||"",trSt=(v,l=lang)=>t(l).stMap[v]||v||"";
-const fieldLabel=k=>stripAsterisk(loadCustomLabels()[k]||t()[k]);
+const fieldLabel=k=>loadCustomLabels()[k]||t()[k];
 const activeLogs=()=>allLogs.filter(l=>!l.deletedAt);
 const trashLogs=()=>allLogs.filter(l=>Boolean(l.deletedAt));
 
@@ -1849,30 +1864,26 @@ $("btn-report-to-pdf").onclick=()=>{
 function renderSettingsTabs(){
   const d=t(),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{};
   setText("settings-view-title",d.settingsTitle);
-  setText("tab-btn-fields",d.tabFields);setText("tab-btn-lists",d.tabLists);setText("tab-btn-contract",d.tabContract);
+  setText("tab-lbl-fields",d.tabFields);
+  setText("tab-lbl-lists",d.tabLists);
+  setText("tab-lbl-contract",d.tabContract);
   setBtnIcon("btn-reset-settings","rotate-ccw",d.resetSettings,15);
   setBtnIcon("btn-save-settings","save",d.saveSettings,15);
 
-  $("tab-panel-fields").innerHTML=FIELD_KEYS.map(k=>{
-    const cleanDef=stripAsterisk(d[k]);
-    const cleanVal=stripAsterisk(customLbl[k]||d[k]);
-    const iconName=FIELD_ICONS[k]||"tag";
-    return `<div class="field-setting-card">
-      <div class="field-setting-top">
-        <span class="field-setting-ico">${ico(iconName,15)}</span>
-        <label for="set-lbl-${k}" style="margin:0;color:var(--text);font-weight:700">${esc(cleanDef)}</label>
-      </div>
-      <input type="text" id="set-lbl-${k}" class="auto-dir" value="${esc(cleanVal)}"/>
-    </div>`;
-  }).join("");
+  $("tab-panel-fields").innerHTML=FIELD_KEYS.map(k=>`
+    <div class="set-field-card">
+      <div class="set-field-head">${ico(FIELD_ICONS[k]||"tag",16)}<label for="set-lbl-${k}" style="margin:0;color:var(--text);font-weight:700">${esc(d[k])}</label></div>
+      <input type="text" id="set-lbl-${k}" class="auto-dir" value="${esc(customLbl[k]||d[k])}"/>
+    </div>
+  `).join("");
 
-  const listBlock=(items,type,ph,addId,listId)=>items.map((val,idx)=>`<div class="set-list-row" data-type="${type}" data-idx="${idx}"><input type="text" class="auto-dir set-item-inp" value="${esc(val)}"/><button type="button" class="btn btn-danger btn-sm set-item-del" aria-label="${esc(d.delItemBtn)}" title="${esc(d.delItemBtn)}">${ico("trash-2",14)}</button></div>`).join("")+`<div class="set-add-row"><input type="text" id="${addId}" class="auto-dir" placeholder="${esc(ph)}"/><button type="button" id="${listId}" class="btn btn-primary btn-sm">${btnContent("plus",d.addItemBtn,14)}</button></div>`;
+  const listBlock=(items,type,ph,addId,listId)=>`<div class="set-list-card">`+items.map((val,idx)=>`<div class="set-list-row" data-type="${type}" data-idx="${idx}"><input type="text" class="auto-dir set-item-inp" value="${esc(val)}"/><button type="button" class="btn btn-danger btn-sm set-item-del" aria-label="${esc(d.delItemBtn)}" title="${esc(d.delItemBtn)}">${ico("trash-2",14)}</button></div>`).join("")+`<div class="set-add-row"><input type="text" id="${addId}" class="auto-dir" placeholder="${esc(ph)}"/><button type="button" id="${listId}" class="btn btn-primary btn-sm">${btnContent("plus",d.addItemBtn,14)}</button></div></div>`;
   $("tab-panel-lists").innerHTML=`<div class="set-sec-title">${ico("cpu",15)}<span>${esc(d.secSystems)}</span></div><div id="set-sys-list">${listBlock(draftSys,"sys",d.addSystemPh,"new-sys-inp","btn-add-sys")}</div><div class="set-sec-title">${ico("activity",15)}<span>${esc(d.secStatuses)}</span></div><div id="set-st-list">${listBlock(draftSt,"st",d.addStatusPh,"new-st-inp","btn-add-st")}</div>`;
 
-  const cField=(id,lbl,val,ph)=>`<div class="field-setting-card"><div class="field-setting-top"><label for="${id}" style="margin:0;color:var(--text);font-weight:700">${esc(stripAsterisk(lbl))}</label></div><input type="text" id="${id}" class="auto-dir" value="${esc(val||"")}" placeholder="${esc(ph)}"/></div>`;
-  const cArea=(id,lbl,val,ph,rows=3)=>`<div class="field-setting-card"><div class="field-setting-top"><label for="${id}" style="margin:0;color:var(--text);font-weight:700">${esc(stripAsterisk(lbl))}</label></div><textarea id="${id}" class="auto-dir" style="min-height:${rows*26}px" placeholder="${esc(ph)}">${esc(val||"")}</textarea></div>`;
+  const cField=(id,lbl,val,ph)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><input type="text" id="${id}" class="auto-dir" value="${esc(val||"")}" placeholder="${esc(ph)}"/></div>`;
+  const cArea=(id,lbl,val,ph,rows=3)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><textarea id="${id}" class="auto-dir" style="min-height:${rows*26}px" placeholder="${esc(ph)}">${esc(val||"")}</textarea></div>`;
   const showTotalChecked=cfg.showTotal!==false?" checked":"";
-  const secLabelsHtml=PDF_SEC_KEYS.map(k=>{const defTitle=stripAsterisk(d[k.replace("f","lbl")]);return `<div class="field-setting-card" style="margin-bottom:0"><div class="field-setting-top"><label for="c-sec-${k}" style="margin:0;color:var(--text);font-weight:700">${esc(defTitle)}</label></div><input type="text" id="c-sec-${k}" class="auto-dir" value="${esc(secLbls[k]||"")}" placeholder="${esc(defTitle)}"/></div>`;}).join("");
+  const secLabelsHtml=PDF_SEC_KEYS.map(k=>{const defTitle=d[k.replace("f","lbl")];return `<div class="form-group" style="margin-bottom:8px"><label for="c-sec-${k}">${esc(defTitle)}</label><input type="text" id="c-sec-${k}" class="auto-dir" value="${esc(secLbls[k]||"")}" placeholder="${esc(defTitle)}"/></div>`;}).join("");
 
   $("tab-panel-contract").innerHTML=`
     <details class="contract-acc" open><summary>${esc(d.cAccHead)}</summary><div class="contract-acc-body">${cField("c-single-title",d.cSingleTitle,cfg.singleTitle,d.contractSingle("{title}"))}${cField("c-all-title",d.cAllTitle,cfg.allTitle,d.contractAll)}${cField("c-sub",d.cSub,cfg.sub,d.contractSub)}${cArea("c-intro",d.cIntro,cfg.intro,d.cIntroPh,2)}${cField("c-total-lbl",d.cTotalLbl,cfg.totalLbl,d.pdfTotalFee)}<label class="check-row" for="c-show-total"><input type="checkbox" id="c-show-total"${showTotalChecked}/><span>${esc(d.cShowTotal)}</span></label></div></details>
@@ -1896,14 +1907,18 @@ function renderSettingsTabs(){
   refreshIcons();
 }
 
-$("view-settings").querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=()=>{
-  $("view-settings").querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+$("view-settings").querySelectorAll(".stepper-tab").forEach(btn=>btn.onclick=()=>{
+  $("view-settings").querySelectorAll(".stepper-tab").forEach(b=>{
+    const isAct=b===btn;
+    b.classList.toggle("active",isAct);
+    b.setAttribute("aria-selected",String(isAct));
+  });
   ["fields","lists","contract"].forEach(p=>$("tab-panel-"+p).classList.toggle("hidden",p!==btn.dataset.tab));
 });
 
 $("btn-save-settings").onclick=()=>{
   const lblMap={};
-  FIELD_KEYS.forEach(k=>{const v=stripAsterisk($("set-lbl-"+k)?.value.trim());if(v&&v!==stripAsterisk(t()[k]))lblMap[k]=v;});
+  FIELD_KEYS.forEach(k=>{const v=$("set-lbl-"+k)?.value.trim();if(v&&v!==t()[k])lblMap[k]=v;});
   localStorage.setItem(KEYS.labels,JSON.stringify(lblMap));
   const readRows=tp=>[...$("tab-panel-lists").querySelectorAll(`[data-type="${tp}"] .set-item-inp`)].map(i=>i.value.trim()).filter(Boolean);
   const sysRows=readRows("sys"),stRows=readRows("st"),addS=$("new-sys-inp")?.value.trim(),addT=$("new-st-inp")?.value.trim();
@@ -2310,7 +2325,7 @@ function renderPdfContent(){
   }
 
   const title=mode==="single"?(cfg.singleTitle?cfg.singleTitle.replaceAll("{title}",firstTitle):d.contractSingle(firstTitle)):(cfg.allTitle||d.contractAll);
-  const lbl=k=>appendColon(stripAsterisk(secLbls[k]||customLbl[k]||d[k.replace("f","lbl")]));
+  const lbl=k=>appendColon(secLbls[k]||customLbl[k]||d[k.replace("f","lbl")]);
   const blk=(val,color,key)=>(val&&String(val).trim())?`<div class="pdf-block"${color?` style="border-right-color:${color}"`:""}><strong>${esc(lbl(key))}</strong><span class="auto-dir">${esc(val)}</span></div>`:"";
 
   const sums=sumFeeByCurrency(list),sumParts=[];
