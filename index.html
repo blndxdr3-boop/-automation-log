@@ -31,7 +31,6 @@
   --wait-fg:#92400e;--wait-bg:rgba(245,158,11,.14);--wait-bd:rgba(245,158,11,.34);
   --pay-fg:#6b21a8;--pay-bg:rgba(147,51,234,.14);--pay-bd:rgba(147,51,234,.35);
   --iss-fg:#b91c1c;--iss-bg:rgba(220,38,38,.12);--iss-bd:rgba(220,38,38,.32);
-  --app-font:'IBM Plex Sans Arabic','Noto Naskh Arabic','Vazirmatn',system-ui,sans-serif;
 }
 body.dark-mode{
   --bg:#120e1f;--surface:#1d1730;--surface-2:#271f40;--border:#3c2f63;--text:#f5f3ff;--muted:#b7add9;
@@ -51,11 +50,11 @@ body.dark-mode{
   --pay-fg:#e9d5ff;--pay-bg:rgba(168,85,247,.22);--pay-bd:rgba(192,132,252,.42);
   --iss-fg:#f87171;--iss-bg:rgba(239,68,68,.16);--iss-bd:rgba(239,68,68,.35);
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:var(--app-font);-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button,a,summary,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.check-row,.pay-plus-btn,.pay-undo-btn,.search-clear-btn,.icon-circle-btn{-webkit-tap-highlight-color:transparent;user-select:none}
 button:focus,a:focus,summary:focus,.log-card:focus,.bnav-btn:focus,.status-tab:focus{outline:none}
 :is(button,a,summary,input,select,textarea,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.icon-circle-btn):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.65;transition:background-color .25s ease,color .25s ease}
+body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background-color .25s ease,color .25s ease}
 .hidden{display:none!important}
 .auto-dir{unicode-bidi:plaintext;text-align:start}
 bdi.date-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
@@ -66,6 +65,12 @@ bdi.date-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-num
 .meta-pill{display:inline-flex;align-items:center;gap:5px}
 .mini-flag{display:inline-flex;align-items:center;gap:4px}
 .open-hint{display:inline-flex;align-items:center;gap:4px}
+
+.offline-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
+  font-size:.73rem;font-weight:700;background:var(--wait-bg);color:var(--wait-fg);
+  border:1px solid var(--wait-bd);white-space:nowrap;flex-shrink:0;
+}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -80,32 +85,20 @@ bdi.date-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-num
 .login-top-row{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
 .brand-badge{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5b21b6);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 auto 16px;box-shadow:0 8px 24px rgba(124,58,237,.25);animation:pulseSoft 3.5s ease-in-out infinite}
 .brand-badge img{width:100%;height:100%;object-fit:cover;display:block}
-.login-card h1{text-align:center;font-size:1.35rem;margin-bottom:6px;font-weight:700}
+.login-card h1{text-align:center;font-size:1.35rem;margin-bottom:6px}
 .login-card p.sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:24px}
 
-label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:500}
 input,select,textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:10px;font-size:.95rem;outline:none;transition:border-color .2s ease,box-shadow .2s ease,background-color .25s ease}
 input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus-ring)}
 textarea{resize:vertical;min-height:90px}
 .compact-ta{min-height:48px}
 .form-group{margin-bottom:14px}
 
-.date-chip-box{
-  display:flex;align-items:center;gap:8px;
-  background:var(--surface-2);border:1px solid var(--border);border-radius:9px;
-  padding:0 10px;min-height:38px;transition:border-color .2s ease,box-shadow .2s ease;
-}
+.date-chip-box{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:0 10px;min-height:38px;transition:border-color .2s ease,box-shadow .2s ease}
 .date-chip-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus-ring)}
-.date-chip-lbl{
-  font-size:.78rem;font-weight:700;color:var(--accent);
-  background:var(--pill-bg);border:1px solid var(--border);
-  padding:2px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0;
-}
-.date-chip-box input[type="date"]{
-  border:none!important;background:transparent!important;box-shadow:none!important;
-  padding:7px 2px!important;font-size:.84rem;min-width:0;flex:1;
-  direction:ltr;text-align:left;font-variant-numeric:tabular-nums;color-scheme:inherit;
-}
+.date-chip-lbl{font-size:.78rem;font-weight:800;color:var(--accent);background:var(--pill-bg);border:1px solid var(--border);padding:2px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+.date-chip-box input[type="date"]{border:none!important;background:transparent!important;box-shadow:none!important;padding:7px 2px!important;font-size:.84rem;min-width:0;flex:1;direction:ltr;text-align:left;font-variant-numeric:tabular-nums;color-scheme:inherit}
 body.dark-mode .date-chip-box input[type="date"]{color-scheme:dark}
 :root .date-chip-box input[type="date"]{color-scheme:light}
 
@@ -118,17 +111,17 @@ body.dark-mode .date-chip-box input[type="date"]{color-scheme:dark}
 .pay-box-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .pay-box-title{font-size:.84rem;font-weight:700;color:var(--text)}
 .pay-box-btns{display:flex;align-items:center;gap:5px}
-.pay-plus-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--done-bd);background:var(--done-bg);color:var(--done-fg);font-size:1.05rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .14s ease,background-color .18s ease}
+.pay-plus-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--done-bd);background:var(--done-bg);color:var(--done-fg);font-size:1.05rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .14s ease,background-color .18s ease}
 .pay-plus-btn:hover{filter:brightness(1.12)}
 .pay-plus-btn:active{transform:scale(.92)}
-.pay-undo-btn{height:28px;padding:0 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.75rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pay-undo-btn{height:28px;padding:0 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.75rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .pay-undo-btn:hover{color:var(--text);border-color:var(--muted)}
-.pay-val-display{padding:9px 11px;border-radius:9px;font-size:.92rem;font-weight:600;font-variant-numeric:tabular-nums;border:1px solid var(--border);background:var(--surface);min-height:42px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.pay-val-display{padding:9px 11px;border-radius:9px;font-size:.92rem;font-weight:700;border:1px solid var(--border);background:var(--surface);min-height:42px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .pay-val-green{color:var(--done-fg);background:var(--done-bg);border-color:var(--done-bd)}
 .pay-val-red{color:var(--iss-fg);background:var(--iss-bg);border-color:var(--iss-bd)}
 .pay-add-popover{display:flex;flex-direction:column;gap:7px;padding:9px;border-radius:9px;background:var(--surface);border:1px solid var(--accent);animation:fadeUp .16s ease}
 .pay-add-row{display:flex;gap:6px;align-items:center}
-.pay-add-row input{padding:7px 10px;font-size:.88rem;border-radius:8px;font-variant-numeric:tabular-nums}
+.pay-add-row input{padding:7px 10px;font-size:.88rem;border-radius:8px}
 .pay-add-row select{width:105px;flex-shrink:0;padding:7px 8px;font-size:.84rem;border-radius:8px}
 .pay-add-actions{display:flex;justify-content:flex-end;gap:6px}
 
@@ -173,32 +166,16 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .filter-popover{max-width:1120px;margin:8px auto 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;animation:fadeUp .18s ease}
 .filter-popover select,.filter-popover input{padding:8px 12px;font-size:.86rem;border-radius:9px}
 
-.bottom-nav{
-  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;
-  z-index:25;max-width:760px;margin:0 auto;
-  background:var(--header-bg);backdrop-filter:blur(16px);
-  border:1px solid var(--border);border-radius:26px;
-  box-shadow:0 12px 30px rgba(76,29,149,.16);padding:6px 8px;
-  transition:background-color .25s ease,border-color .25s ease;
-}
+.bottom-nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;z-index:25;max-width:760px;margin:0 auto;background:var(--header-bg);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:26px;box-shadow:0 12px 30px rgba(76,29,149,.16);padding:6px 8px;transition:background-color .25s ease,border-color .25s ease}
 .bottom-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.bnav-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  flex:1;min-width:0;padding:6px 4px;border-radius:18px;border:none;background:transparent;
-  color:var(--muted);font-size:.69rem;font-weight:600;cursor:pointer;
-  transition:color .18s ease,background-color .2s ease,transform .14s ease;position:relative;
-}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;min-width:0;padding:6px 4px;border-radius:18px;border:none;background:transparent;color:var(--muted);font-size:.69rem;font-weight:700;cursor:pointer;transition:color .18s ease,background-color .2s ease,transform .14s ease;position:relative}
 .bnav-btn svg{width:20px;height:20px;stroke-width:1.9;flex-shrink:0;transition:transform .16s ease,color .18s ease}
 .bnav-btn:hover{color:var(--text);background:var(--section-bg)}
 .bnav-btn:active{transform:scale(.95)}
 .bnav-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .bnav-btn.active{background:var(--pill-bg);color:var(--accent)}
 .bnav-btn.active svg{stroke-width:2.4}
-.bnav-plus{
-  flex:0 0 54px;width:54px;height:54px;border-radius:50%;padding:0;
-  background:var(--accent);color:var(--accent-ink);border:3px solid var(--surface);
-  transform:translateY(-12px);box-shadow:0 10px 22px rgba(124,58,237,.38);
-}
+.bnav-plus{flex:0 0 54px;width:54px;height:54px;border-radius:50%;padding:0;background:var(--accent);color:var(--accent-ink);border:3px solid var(--surface);transform:translateY(-12px);box-shadow:0 10px 22px rgba(124,58,237,.38)}
 .bnav-plus svg{width:25px;height:25px;stroke-width:2.5}
 .bnav-plus:hover{background:var(--accent-hover);color:var(--accent-ink);transform:translateY(-14px)}
 .bnav-plus:active{transform:translateY(-10px) scale(.95)}
@@ -208,34 +185,22 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .view-panel{animation:fadeUp .2s ease}
 .view-card-shell{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(76,29,149,.08)}
 .view-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border)}
-.view-head h2{font-size:1.12rem;font-weight:700;color:var(--text)}
+.view-head h2{font-size:1.12rem;font-weight:800;color:var(--text)}
 .view-actions{display:flex;gap:8px;flex-wrap:wrap}
 
 .account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .account-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .account-lbl{font-size:.78rem;color:var(--muted);font-weight:600}
-.account-val{font-size:.92rem;font-weight:600;color:var(--text);word-break:break-all}
+.account-val{font-size:.92rem;font-weight:700;color:var(--text);word-break:break-all}
 
-.status-tabs-bar{
-  display:flex;align-items:center;gap:8px;overflow-x:auto;
-  padding:4px 2px 10px;margin-bottom:12px;
-  scrollbar-width:thin;scrollbar-color:var(--border) transparent;-webkit-overflow-scrolling:touch;
-}
+.status-tabs-bar{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;-webkit-overflow-scrolling:touch}
 .status-tabs-bar::-webkit-scrollbar{height:5px}
 .status-tabs-bar::-webkit-scrollbar-thumb{background:var(--border);border-radius:999px}
-.status-tab{
-  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--border);color:var(--muted);
-  font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;
-  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .14s ease;
-}
+.status-tab{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .14s ease}
 .status-tab:hover{border-color:var(--accent);color:var(--text)}
 .status-tab:active{transform:scale(.97)}
 .status-tab.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.status-tab-count{
-  background:var(--surface-2);color:var(--text);border:1px solid var(--border);
-  font-size:.74rem;font-weight:600;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:999px;line-height:1.35;
-}
+.status-tab-count{background:var(--surface-2);color:var(--text);border:1px solid var(--border);font-size:.74rem;font-weight:700;padding:1px 7px;border-radius:999px;line-height:1.35}
 .status-tab.active .status-tab-count{background:rgba(255,255,255,.22);color:inherit;border-color:transparent}
 
 .logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
@@ -254,7 +219,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .meta-pill{background:var(--surface-2);color:var(--text);padding:3px 9px;border-radius:7px;border:1px solid var(--border);font-weight:500;transition:background-color .25s ease,border-color .25s ease}
 .compact-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;margin-top:2px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted)}
 .compact-tags{display:flex;flex-wrap:wrap;gap:5px}
-.mini-flag{background:var(--section-bg);border:1px solid var(--border);color:var(--muted);padding:2px 7px;border-radius:6px;font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums}
+.mini-flag{background:var(--section-bg);border:1px solid var(--border);color:var(--muted);padding:2px 7px;border-radius:6px;font-size:.72rem;font-weight:600}
 .mini-flag-green{background:var(--done-bg);border-color:var(--done-bd);color:var(--done-fg)}
 .mini-flag-red{background:var(--iss-bg);border-color:var(--iss-bd);color:var(--iss-fg)}
 .open-hint{color:var(--accent);font-weight:600;font-size:.78rem;white-space:nowrap}
@@ -263,7 +228,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .detail-section strong{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:3px}
 .detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .detail-pay-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.detail-pay-pill{padding:5px 10px;border-radius:8px;font-size:.83rem;font-weight:600;font-variant-numeric:tabular-nums}
+.detail-pay-pill{padding:5px 10px;border-radius:8px;font-size:.83rem;font-weight:700}
 
 .trash-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;animation:fadeUp .2s ease}
 .trash-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -296,20 +261,20 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .report-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .report-kpi-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
 .report-kpi-lbl{font-size:.75rem;color:var(--muted);font-weight:600;margin-bottom:4px}
-.report-kpi-num{font-size:1.18rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
-.report-kpi-sub{font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px;display:flex;flex-direction:column;gap:1px}
+.report-kpi-num{font-size:1.18rem;font-weight:800;color:var(--text)}
+.report-kpi-sub{font-size:.78rem;font-weight:700;margin-top:3px;display:flex;flex-direction:column;gap:1px}
 .report-kpi-usd{color:var(--accent)}
 .report-kpi-iqd{color:var(--purple)}
 .report-kpi-green{color:var(--done-fg)}
 .report-kpi-red{color:var(--iss-fg)}
-.report-compare-bar{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--accent);border-radius:9px;padding:8px 12px;font-size:.82rem;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.report-compare-bar{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--accent);border-radius:9px;padding:8px 12px;font-size:.82rem;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .report-breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .report-box{background:var(--section-bg);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:10px}
 .report-box h4{font-size:.85rem;color:var(--accent);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.report-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.82rem;font-variant-numeric:tabular-nums}
+.report-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.82rem}
 .report-row:last-child{border-bottom:none}
 .report-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
-.report-table{width:100%;border-collapse:collapse;font-size:.79rem;min-width:760px;font-variant-numeric:tabular-nums}
+.report-table{width:100%;border-collapse:collapse;font-size:.79rem;min-width:760px}
 .report-table th,.report-table td{padding:8px 9px;border-bottom:1px solid var(--border);text-align:start;vertical-align:top}
 .report-table th{background:var(--surface);color:var(--accent);font-weight:700;position:sticky;top:0;white-space:nowrap}
 .report-table tr.clickable-row{cursor:pointer}
@@ -335,22 +300,22 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-#pdf-paper{--pdf-font:'IBM Plex Sans Arabic','Noto Naskh Arabic','Vazirmatn',serif;background:#ffffff;color:#1e1b4b;padding:24px;border-radius:8px;direction:rtl;font-family:var(--pdf-font);line-height:1.65;animation:fadeUp .22s ease}
-#pdf-paper *,#pdf-paper *::before,*#pdf-paper *::after{font-family:var(--pdf-font)}
+#pdf-paper{--pdf-font:'IBM Plex Sans Arabic','Noto Naskh Arabic','Vazirmatn',serif;background:#ffffff;color:#1e1b4b;padding:24px;border-radius:8px;direction:rtl;font-family:var(--pdf-font);animation:fadeUp .22s ease}
+#pdf-paper *,#pdf-paper *::before,#pdf-paper *::after{font-family:var(--pdf-font)}
 .pdf-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2.5px solid #4c1d95;padding-bottom:12px;margin-bottom:14px;gap:14px}
 .pdf-brand-row{display:flex;align-items:center;gap:12px}
 .pdf-logo-box{width:46px;height:46px;border-radius:12px;border:1.5px solid #4c1d95;background:#f8f7fc;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .pdf-logo-box img{width:100%;height:100%;object-fit:cover;display:block}
-.pdf-header h1{font-size:1.15rem;font-weight:700;color:#1e1b4b;margin-bottom:2px;line-height:1.45}
+.pdf-header h1{font-size:1.15rem;font-weight:700;color:#1e1b4b;margin-bottom:2px;line-height:1.4}
 .pdf-header p{font-size:.82rem;font-weight:500;color:#4c1d95}
-.pdf-meta-box{text-align:left;font-size:.8rem;color:#1e1b4b;font-weight:600;font-variant-numeric:tabular-nums}
+.pdf-meta-box{text-align:left;font-size:.8rem;color:#1e1b4b;font-weight:600}
 .pdf-intro-box{background:#f8f7fc;border:1px solid #c4b5fd;border-right:4px solid #4c1d95;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:.84rem;color:#1e1b4b;white-space:pre-wrap;word-break:break-word}
-.pdf-summary-bar{display:flex;flex-wrap:wrap;gap:8px;background:#f1eef9;border:1.5px solid #6d28d9;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:.84rem;font-weight:700;color:#1e1b4b;font-variant-numeric:tabular-nums}
+.pdf-summary-bar{display:flex;flex-wrap:wrap;gap:8px;background:#f1eef9;border:1.5px solid #6d28d9;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:.84rem;font-weight:700;color:#1e1b4b}
 .pdf-entry{border:1.5px solid #6d28d9;border-radius:8px;padding:13px;margin-bottom:12px;page-break-inside:avoid;background:#ffffff}
 .pdf-entry-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #a78bfa;padding-bottom:7px;margin-bottom:9px;gap:8px}
 .pdf-entry-title{font-size:1rem;font-weight:700;color:#1e1b4b}
 .pdf-status{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:#ede9fe;color:#4c1d95;border:1.5px solid #7c3aed}
-.pdf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:8px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.pdf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:8px;font-size:.85rem}
 .pdf-field{background:#f8f7fc;padding:6px 10px;border-radius:6px;border:1px solid #c4b5fd;color:#1e1b4b}
 .pdf-field b{color:#4c1d95;font-weight:700;margin-inline-end:4px}
 .pdf-block{margin-top:7px;padding:8px 11px;background:#f8f7fc;border:1px solid #ddd6fe;border-right:4px solid #7c3aed;border-radius:4px;font-size:.86rem;color:#1e1b4b;white-space:pre-wrap;word-break:break-word}
@@ -363,16 +328,16 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .pdf-sign-sub{font-size:.77rem;font-weight:500;color:#5b547a;margin-top:4px;white-space:pre-wrap}
 .pdf-footer{margin-top:14px;padding-top:9px;border-top:1.5px solid #7c3aed;text-align:center;font-size:.77rem;font-weight:600;color:#4c1d95}
 
-.rep-pdf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.rep-pdf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .rep-pdf-kpi{background:#f8f7fc;border:1px solid #c4b5fd;border-radius:8px;padding:8px 10px}
-.rep-pdf-kpi .k{font-size:.75rem;color:#5b547a;font-weight:600}
-.rep-pdf-kpi .v{font-size:.98rem;font-weight:700;color:#1e1b4b;margin-top:2px}
+.rep-pdf-kpi .k{font-size:.75rem;color:#5b547a;font-weight:700}
+.rep-pdf-kpi .v{font-size:.98rem;font-weight:800;color:#1e1b4b;margin-top:2px}
 .rep-pdf-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .rep-pdf-box{background:#f8f7fc;border:1px solid #c4b5fd;border-radius:8px;padding:10px 12px}
 .rep-pdf-box h3{font-size:.88rem;color:#4c1d95;margin-bottom:6px;border-bottom:1px solid #ddd6fe;padding-bottom:4px}
-.rep-pdf-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #ddd6fe;font-size:.82rem;font-variant-numeric:tabular-nums}
+.rep-pdf-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #ddd6fe;font-size:.82rem}
 .rep-pdf-row:last-child{border-bottom:none}
-.rep-pdf-table{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:6px;font-variant-numeric:tabular-nums}
+.rep-pdf-table{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:6px}
 .rep-pdf-table th,.rep-pdf-table td{border:1px solid #c4b5fd;padding:6px 8px;text-align:start;vertical-align:top}
 .rep-pdf-table th{background:#f1eef9;color:#4c1d95;font-weight:700}
 
@@ -387,7 +352,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
   .bnav-btn{font-size:.64rem;padding:5px 2px}
   .bnav-plus{flex:0 0 50px;width:50px;height:50px;transform:translateY(-11px)}
 }
-@media print{body *{visibility:hidden}.bottom-nav{display:none!important}#pdf-paper,#pdf-paper *{visibility:visible;color:#000000!important}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0;background:#ffffff!important}}
+@media print{body *{visibility:hidden}.bottom-nav,.offline-pill{display:none!important}#pdf-paper,#pdf-paper *{visibility:visible;color:#000000!important}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0;background:#ffffff!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -420,6 +385,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
         <button type="button" id="btn-clear-search" class="search-clear-btn hidden" aria-label="Clear"><i data-lucide="x" style="width:13px;height:13px"></i></button>
       </div>
       <div class="top-left-actions">
+        <span id="offline-badge" class="offline-pill hidden" title="Offline"><i data-lucide="wifi-off" style="width:13px;height:13px"></i><span id="offline-badge-text">ئۆفلاین</span></span>
         <button type="button" id="btn-toggle-filter" class="icon-circle-btn btn-filter-circle" aria-label="Filter"><i data-lucide="sliders-horizontal" style="width:17px;height:17px"></i><span id="filter-active-dot" class="filter-dot hidden"></span></button>
       </div>
     </div>
@@ -676,10 +642,14 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,EmailAuthProvider,reauthenticateWithCredential,updatePassword}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,orderBy}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,orderBy}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyAfeWmyFrBlrbhe1QXzn6Z2HkyXYGPzIgk",authDomain:"automation-log-51eb0.firebaseapp.com",projectId:"automation-log-51eb0",storageBucket:"automation-log-51eb0.firebasestorage.app",messagingSenderId:"789842627220",appId:"1:789842627220:web:162e73ac105681bd890281",measurementId:"G-PN7LPZ3HME"});
-const auth=getAuth(app),db=getFirestore(app),logsRef=collection(db,"automation_logs");
+const auth=getAuth(app);
+const db=initializeFirestore(app,{
+  localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})
+});
+const logsRef=collection(db,"automation_logs");
 const $=id=>document.getElementById(id),setText=(id,v)=>{if($(id))$(id).textContent=v;};
 const FIELDS=["title","site","date","brand","materials","details","solution","notes"];
 const FIELD_KEYS=["fTitle","fSite","fDate","fSystem","fBrand","fStatus","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
@@ -690,7 +660,17 @@ const todayISO=()=>new Date().toISOString().split("T")[0],TRASH_MS=30*24*60*60*1
 
 const ico=(name,size=15,cls="")=>`<span class="ui-ico ${cls}" aria-hidden="true"><i data-lucide="${name}" style="width:${size}px;height:${size}px"></i></span>`;
 const btnContent=(name,text,size=15)=>`<span class="btn-content">${ico(name,size)}<span>${esc(text)}</span></span>`;
-const refreshIcons=()=>{if(window.lucide)lucide.createIcons();};
+const refreshIcons=()=>{if(window.lucide?.createIcons)try{lucide.createIcons();}catch{}};
+
+function syncOnlineBadge(){
+  const online=navigator.onLine;
+  const badge=$("offline-badge");
+  if(badge)badge.classList.toggle("hidden",online);
+  setText("offline-badge-text",lang==="ar"?"أوفلاين":"ئۆفلاین");
+  refreshIcons();
+}
+window.addEventListener("online",()=>{syncOnlineBadge();showAlert(lang==="ar"?"عاد الاتصال بالإنترنت.":"ئینتەرنێت گەڕایەوە؛ داتاکان هاوکات دەکرێن.");});
+window.addEventListener("offline",()=>{syncOnlineBadge();showAlert(lang==="ar"?"أنت الآن بدون إنترنت؛ يتم العرض من الذاكرة المحلية.":"ئێستا بێ ئینتەرنێتیت؛ داتاکان لە خەزنی ناوخۆیی دەخوێنرێنەوە.","error");});
 
 function fmtDate(raw){
   if(!raw)return"";
@@ -761,10 +741,7 @@ function normalizeFeeItems(l){
   const parts=raw.split("+").map(s=>s.trim()).filter(Boolean);
   if(parts.length>1){
     const out=[];
-    parts.forEach(p=>{
-      const n=parseNum(p);
-      if(n>0)out.push({amount:n,currency:/iqd|دینار|دينار/i.test(p)?"IQD":"USD"});
-    });
+    parts.forEach(p=>{const n=parseNum(p);if(n>0)out.push({amount:n,currency:/iqd|دینار|دينار/i.test(p)?"IQD":"USD"});});
     if(out.length)return out;
   }
   const num=parseNum(raw);
@@ -801,10 +778,7 @@ function getPaidSumsFromLog(l){
     return sums;
   }
   if(Array.isArray(l?.paidHistory)&&l.paidHistory.length){
-    l.paidHistory.forEach(it=>{
-      const c=normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD";
-      sums[c]+=Math.max(0,parseNum(it.amount));
-    });
+    l.paidHistory.forEach(it=>{const c=normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD";sums[c]+=Math.max(0,parseNum(it.amount));});
     return sums;
   }
   return sums;
@@ -813,15 +787,11 @@ function getPaidSumsFromLog(l){
 function getRemainingSumsFromData(feeItems,paidSums){
   const total={USD:0,IQD:0};
   feeItems.forEach(it=>{total[it.currency]=(total[it.currency]||0)+it.amount;});
-  return{
-    USD:Math.max(0,total.USD-(paidSums.USD||0)),
-    IQD:Math.max(0,total.IQD-(paidSums.IQD||0))
-  };
+  return{USD:Math.max(0,total.USD-(paidSums.USD||0)),IQD:Math.max(0,total.IQD-(paidSums.IQD||0))};
 }
 
 function formatMoneyPairText(sums,mode="USD",targetLang=lang,zeroFallback=null){
-  const u=sums.USD||0,d=sums.IQD||0;
-  const parts=[];
+  const u=sums.USD||0,d=sums.IQD||0,parts=[];
   if(u>0)parts.push(fmtMoney(u,"USD",targetLang));
   if(d>0)parts.push(fmtMoney(d,"IQD",targetLang));
   if(parts.length)return parts.join(" + ");
@@ -830,16 +800,10 @@ function formatMoneyPairText(sums,mode="USD",targetLang=lang,zeroFallback=null){
 }
 
 function getLogPaymentSummary(l,targetLang=lang){
-  const d=t(targetLang);
-  const feeItems=normalizeFeeItems(l);
-  const mode=detectFeeMode(l);
-  const paidSums=getPaidSumsFromLog(l);
-  const remSums=getRemainingSumsFromData(feeItems,paidSums);
-  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0);
-  const hasRem=(remSums.USD>0)||(remSums.IQD>0);
+  const d=t(targetLang),feeItems=normalizeFeeItems(l),mode=detectFeeMode(l),paidSums=getPaidSumsFromLog(l),remSums=getRemainingSumsFromData(feeItems,paidSums);
+  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0),hasRem=(remSums.USD>0)||(remSums.IQD>0);
   const hasStructured=(l?.paidAmounts&&typeof l.paidAmounts==="object")||(Array.isArray(l?.paidHistory)&&l.paidHistory.length)||feeItems.length>0;
   const legacyText=!hasStructured&&l?.payment?String(l.payment).trim():"";
-
   const paidText=hasPaid?formatMoneyPairText(paidSums,mode,targetLang):d.nothingPaid;
   const remText=formatMoneyPairText(remSums,mode,targetLang);
   const fullText=legacyText?legacyText:`${d.lblPaid}: ${paidText} | ${d.lblRem}: ${remText}`;
@@ -885,17 +849,11 @@ const I18N={
     settingsReset:"ڕێکخستنەکان گەڕێندرانەوە بۆ دۆخی بنەڕەت.",
     secSystems:"لیستی جۆری سیستەمەکان",secStatuses:"لیستی دۆخەکانی کار",
     addSystemPh:"سیستەمی نوێ بنووسە...",addStatusPh:"دۆخی نوێ بنووسە...",addItemBtn:"زیادکردن",delItemBtn:"سڕینەوە",
-    cAccHead:"١. سەردێڕ و زانیاریی سەرەوەی گرێبەست",
-    cAccTerms:"٢. ناونیشانی بەشەکان و مەرجەکانی گرێبەست",
-    cAccSign:"٣. واژۆ و کۆتایی لاپەڕە",
-    cSingleTitle:"سەردێڕی گرێبەستی تاک (بەکارهێنانی {title} بۆ ناوی کار)",
-    cAllTitle:"سەردێڕی گرێبەستی گشتی",cSub:"ژێرسەردێڕ / پێناسەی گرێبەست",
-    cIntro:"دەقی سەرووی گرێبەست",cIntroPh:"نموونە: تیمی ئەندازیاریی ئۆتۆمەیشن - هەولێر",
-    cTotalLbl:"ناونیشانی شریتی کۆی حەقدەست",
-    cShowTotal:"پیشاندانی شریتی کۆی گشتیی حەقدەست لە گرێبەست (PDF)",
-    cSecLabelsTitle:"دەستکاریکردنی ناونیشانی بەشەکانی ناو گرێبەست:",
-    cTermsTitle:"ناونیشانی بەشی مەرجەکانی گرێبەست",
-    cTermsBody:"مەرج و بڕگەکانی گرێبەست",cTermsBodyPh:"١. گەرەنتیی کاری ئەنجامدراو...",
+    cAccHead:"١. سەردێڕ و زانیاریی سەرەوەی گرێبەست",cAccTerms:"٢. ناونیشانی بەشەکان و مەرجەکانی گرێبەست",cAccSign:"٣. واژۆ و کۆتایی لاپەڕە",
+    cSingleTitle:"سەردێڕی گرێبەستی تاک (بەکارهێنانی {title} بۆ ناوی کار)",cAllTitle:"سەردێڕی گرێبەستی گشتی",cSub:"ژێرسەردێڕ / پێناسەی گرێبەست",
+    cIntro:"دەقی سەرووی گرێبەست",cIntroPh:"نموونە: تیمی ئەندازیاریی ئۆتۆمەیشن - هەولێر",cTotalLbl:"ناونیشانی شریتی کۆی حەقدەست",
+    cShowTotal:"پیشاندانی شریتی کۆی گشتیی حەقدەست لە گرێبەست (PDF)",cSecLabelsTitle:"دەستکاریکردنی ناونیشانی بەشەکانی ناو گرێبەست:",
+    cTermsTitle:"ناونیشانی بەشی مەرجەکانی گرێبەست",cTermsBody:"مەرج و بڕگەکانی گرێبەست",cTermsBodyPh:"١. گەرەنتیی کاری ئەنجامدراو...",
     cHandover:"دەقی وەرگرتن و ڕادەستکردنی کار",cHandoverPh:"نموونە: کارەکان بە سەرکەوتوویی ڕادەست کران.",
     cSignFirst:"ناونیشانی واژۆی لایەنی یەکەم",cSignFirstSub:"ژێردەق / ناو و پۆستی لایەنی یەکەم",cSignFirstSubPh:"ناو / واژۆ",
     cSignSecond:"ناونیشانی واژۆی لایەنی دووەم",cSignSecondSub:"ژێردەق / ناو و پۆستی لایەنی دووەم",cSignSecondSubPh:"ناو / واژۆ",
@@ -908,8 +866,7 @@ const I18N={
     trashEmpty:"سەبەتەی سڕدراوەکان بەتاڵە.",trashDays:d=>`${d} ڕۆژ ماوە`,restoreBtn:"گەڕاندنەوە",permDelBtn:"سڕینەوەی یەکجارەکی",
     restored:"پڕۆژەکە گەڕێندرایەوە بۆ لیستی سەرەکی.",movedTrash:"پڕۆژەکە برایە سەبەتەی سڕدراوەکان.",permDeleted:"پڕۆژەکە بە یەکجاری سڕایەوە.",
     logout:"دەرچوون",
-    reportTitle:"ڕاپۆرت و ئاماری گشتگیر",
-    repTabOverview:"گشتی",repTabFinance:"دارایی و قەرز",repTabTech:"تەکنیکی و مەواد",repTabList:"لیستی کارەکان",
+    reportTitle:"ڕاپۆرت و ئاماری گشتگیر",repTabOverview:"گشتی",repTabFinance:"دارایی و قەرز",repTabTech:"تەکنیکی و مەواد",repTabList:"لیستی کارەکان",
     repPdfTitles:{overview:"ڕاپۆرتی گشتیی کارەکان",finance:"ڕاپۆرتی دارایی و قەرز",tech:"ڕاپۆرتی تەکنیکی و مەواد",list:"لیستی کارەکان"},
     repFrom:"لە",repTo:"تا",repAllSites:"هەموو شوێن/کارگەکان",repPayAll:"هەموو دۆخی دارایی",
     repPayPaidFull:"تەواو دراوە",repPayPartial:"بەشێک دراوە",repPayNone:"هیچ نەدراوە",repPayHasRem:"ماوەی هەیە",
@@ -928,29 +885,20 @@ const I18N={
     connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",
     emptyAll:"هێشتا هیچ کارێک تۆمار نەکراوە. کلیک لە (+) بکە بۆ دەستپێکردن.",emptyFilter:"هیچ تۆمارێک لەگەڵ گەڕانەکەت ناگونجێت.",
     openDetails:"زیاتر",flagFinance:"حیساب و پارە",flagMaterials:"مەوادی کڕدراو",flagDetails:"وردەکاری",flagSolution:"چارەسەر",flagNotes:"تێبینی",
-    lblSite:"شوێن / کارگە",lblDate:"بەروار",lblSystem:"جۆری سیستەم",lblBrand:"براند و مۆدێل",
-    lblAmount:"حەقدەست",lblPayment:"دۆخی پارەدان",
-    lblMaterials:"مەوادی کڕدراو",lblDetails:"وردەکاری و کێشە",
-    lblSolution:"چارەسەر",lblNotes:"تێبینی",
-    btnPdf:"PDF",btnEdit:"دەستکاری",btnDel:"سڕینەوە",modalAdd:"تۆمارکردنی کاری نوێ",modalEdit:"دەستکاریکردنی تۆمار",
-    viewModalTitle:"زیاتر",
-    fTitle:"ناونیشانی کار / پڕۆژە *",fTitlePh:"نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١",
-    fSite:"ناوی کارگە / شوێن / کڕیار *",fSitePh:"نموونە: کارگەی ئاسن - هەولێر",fDate:"بەروار *",fSystem:"جۆری سیستەم",
-    fBrand:"براند و مۆدێلی ئامێر",fBrandPh:"نموونە: Siemens S7-1200 / Delta VFD",fStatus:"دۆخی کار",
-    fAmount:"حەقدەست / بڕی پارەی کار",fAmountPh:"500",fDualUsdPh:"دۆلار (500)",fDualIqdPh:"دینار (600000)",
-    fPayment:"دۆخی پارەدان (دراوە و ماوە)",
-    fMaterials:"مەوادی کڕدراو بۆ کڕیار",fMaterialsPh:"وایر، کێبڵ ترەی، ئەشیا...",
-    fDetails:"وردەکاری و کێشە تەکنیکییەکان",fDetailsPh:"I/O، IP، کۆدی هەڵە...",
-    fSolution:"چارەسەر و پارچە گۆڕدراوەکان",fSolutionPh:"ئەو کارەی ئەنجام دراوە...",
-    fNotes:"تێبینی",fNotesPh:"باکئەپ، سەردانی داهاتوو...",
+    lblSite:"شوێن / کارگە",lblDate:"بەروار",lblSystem:"جۆری سیستەم",lblBrand:"براند و مۆدێل",lblAmount:"حەقدەست",lblPayment:"دۆخی پارەدان",
+    lblMaterials:"مەوادی کڕدراو",lblDetails:"وردەکاری و کێشە",lblSolution:"چارەسەر",lblNotes:"تێبینی",
+    btnPdf:"PDF",btnEdit:"دەستکاری",btnDel:"سڕینەوە",modalAdd:"تۆمارکردنی کاری نوێ",modalEdit:"دەستکاریکردنی تۆمار",viewModalTitle:"زیاتر",
+    fTitle:"ناونیشانی کار / پڕۆژە *",fTitlePh:"نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١",fSite:"ناوی کارگە / شوێن / کڕیار *",fSitePh:"نموونە: کارگەی ئاسن - هەولێر",
+    fDate:"بەروار *",fSystem:"جۆری سیستەم",fBrand:"براند و مۆدێلی ئامێر",fBrandPh:"نموونە: Siemens S7-1200 / Delta VFD",fStatus:"دۆخی کار",
+    fAmount:"حەقدەست / بڕی پارەی کار",fAmountPh:"500",fDualUsdPh:"دۆلار (500)",fDualIqdPh:"دینار (600000)",fPayment:"دۆخی پارەدان (دراوە و ماوە)",
+    fMaterials:"مەوادی کڕدراو بۆ کڕیار",fMaterialsPh:"وایر، کێبڵ ترەی، ئەشیا...",fDetails:"وردەکاری و کێشە تەکنیکییەکان",fDetailsPh:"I/O، IP، کۆدی هەڵە...",
+    fSolution:"چارەسەر و پارچە گۆڕدراوەکان",fSolutionPh:"ئەو کارەی ئەنجام دراوە...",fNotes:"تێبینی",fNotesPh:"باکئەپ، سەردانی داهاتوو...",
     cancel:"پاشگەزبوونەوە",save:"خەزنکردن لە هەور",saving:"خەزن دەکرێت...",
     savedNew:"کاری نوێ بە سەرکەوتوویی لە هەور خەزن کرا.",savedEdit:"تۆمارەکە بە سەرکەوتوویی نوێ کرایەوە.",saveErr:"کێشەیەک لە کاتی خەزنکردن ڕوویدا: ",
-    confirmDel:t=>`پڕۆژەی "${t}" دەبرێتە سەبەتەی سڕدراوەکان (تا ٣٠ ڕۆژ). بەردەوام بم؟`,
-    confirmPermDel:t=>`دڵنیایت دەتەوێت "${t}" بە یەکجاری بسڕیتەوە؟`,delErr:"نەتوانرا بسڕدرێتەوە: ",
-    noPdfData:"هیچ تۆمارێک نییە بۆ دروستکردنی PDF.",pdfModalTitle:"پێشبینین و ناردن و داگرتنی فایلی PDF",
+    confirmDel:t=>`پڕۆژەی "${t}" دەبرێتە سەبەتەی سڕدراوەکان (تا ٣٠ ڕۆژ). بەردەوام بم؟`,confirmPermDel:t=>`دڵنیایت دەتەوێت "${t}" بە یەکجاری بسڕیتەوە؟`,
+    delErr:"نەتوانرا بسڕدرێتەوە: ",noPdfData:"هیچ تۆمارێک نییە بۆ دروستکردنی PDF.",pdfModalTitle:"پێشبینین و ناردن و داگرتنی فایلی PDF",
     pdfDownload:"داگرتنی فایلی PDF",pdfDownloading:"دروست دەکرێت...",pdfShare:"شێر / ناردن",pdfSharing:"ئامادە دەکرێت...",
-    pdfShared:"فایلەکە ئامادە کرا بۆ ناردن.",
-    pdfShareFallback:"فایلی PDF داگیرا و دەقی عەقدەکە کۆپی کرا؛ ئێستا دەتوانیت لە واتسئەپ یان تێلێگرام بیلکێنیت و بینێریت.",
+    pdfShared:"فایلەکە ئامادە کرا بۆ ناردن.",pdfShareFallback:"فایلی PDF داگیرا و دەقی عەقدەکە کۆپی کرا؛ ئێستا دەتوانیت لە واتسئەپ یان تێلێگرام بیلکێنیت و بینێریت.",
     pdfPrint:"چاپکردن",pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە."
   },
   ar:{
@@ -959,99 +907,63 @@ const I18N={
     bnavHome:"الأعمال",bnavReport:"التقرير",bnavSettings:"الإعدادات",bnavAccount:"الحساب",
     accountViewTitle:"خيارات الحساب والنظام",accountPrefLbl:"المظهر واللغة",accountTrashLbl:"المحذوفات",
     lblPaid:"المدفوع",lblRem:"المتبقي",nothingPaid:"لم يُدفع شيء",addPaidBtn:"إضافة",paidPh:"اكتب المبلغ المدفوع...",
-    contractSingle:t=>`عقد عمل فني - ${t}`,contractAll:"قائمة أعمال هندسة الأتمتة",
-    contractSub:"نظام تسجيل الأعمال وهندسة الأتمتة",
+    contractSingle:t=>`عقد عمل فني - ${t}`,contractAll:"قائمة أعمال هندسة الأتمتة",contractSub:"نظام تسجيل الأعمال وهندسة الأتمتة",
     pdfDate:"التاريخ:",pdfCount:"العدد:",pdfTotalFee:"إجمالي الأجور:",pdfSite:"الموقع:",pdfWorkDate:"تاريخ العمل:",
-    pdfSystem:"النظام:",pdfBrand:"الماركة والموديل:",pdfAmount:"الأجور:",pdfPayment:"الدفع:",
-    pdfMaterials:"المواد المشتراة:",pdfUnspecified:"",
-    pdfDetails:"التفاصيل والأعطال:",pdfSolution:"الحل:",pdfNotes:"ملاحظات:",
-    pdfTermsTitle:"شروط العقد:",
-    signFirst:"الطرف الأول (المهندس)",signSecond:"الطرف الثاني (العميل)",
-    pdfFooter:"نظام سجل هندسة الأتمتة (Automation Log)",
+    pdfSystem:"النظام:",pdfBrand:"الماركة والموديل:",pdfAmount:"الأجور:",pdfPayment:"الدفع:",pdfMaterials:"المواد المشتراة:",pdfUnspecified:"",
+    pdfDetails:"التفاصيل والأعطال:",pdfSolution:"الحل:",pdfNotes:"ملاحظات:",pdfTermsTitle:"شروط العقد:",
+    signFirst:"الطرف الأول (المهندس)",signSecond:"الطرف الثاني (العميل)",pdfFooter:"نظام سجل هندسة الأتمتة (Automation Log)",
     langBtn:"کوردی",pdfLangBtn:"عقد كوردی",themeLight:"وضع النهار",themeDark:"وضع الليل",
-    accountLbl:"الحساب النشط",docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",
-    settingsTitle:"الإعدادات العامة",
-    passBtn:"تغيير كلمة المرور",passTitle:"تغيير كلمة المرور",
-    lblCurPass:"كلمة المرور الحالية",lblNewPass:"كلمة المرور الجديدة",lblConfirmPass:"تأكيد كلمة المرور الجديدة",
-    savePass:"حفظ كلمة المرور",savingPass:"جاري التغيير...",
-    passMismatch:"كلمة المرور الجديدة وتأكيدها غير متطابقين.",
-    passShort:"يجب أن تتكون كلمة المرور الجديدة من ٦ أحرف أو أرقام على الأقل.",
-    passWrongCur:"كلمة المرور الحالية غير صحيحة.",
-    passWeak:"كلمة المرور الجديدة ضعيفة، يرجى اختيار كلمة أقوى.",
-    passUpdated:"تم تغيير كلمة المرور بنجاح.",
-    passErr:"تعذر تغيير كلمة المرور: ",
-    tabFields:"١. أسماء الحقول",tabLists:"٢. الأنظمة والحالات",tabContract:"٣. تعديل العقد",
-    saveSettings:"حفظ الإعدادات",resetSettings:"استعادة الافتراضي",
-    settingsSaved:"تم حفظ الإعدادات العامة وتحديثها في جميع الأقسام.",
-    settingsReset:"تمت استعادة الإعدادات إلى الوضع الافتراضي.",
-    secSystems:"قائمة أنواع الأنظمة",secStatuses:"قائمة حالات العمل",
-    addSystemPh:"اكتب نظاماً جديداً...",addStatusPh:"اكتب حالة جديدة...",addItemBtn:"إضافة",delItemBtn:"حذف",
-    cAccHead:"١. العنوان ومعلومات أعلى العقد",
-    cAccTerms:"٢. عناوين الأقسام وشروط العقد",
-    cAccSign:"٣. التوقيع ونهاية الصفحة",
-    cSingleTitle:"عنوان عقد الفرد (استخدم {title} لاسم العمل)",
-    cAllTitle:"عنوان العقد العام",cSub:"العنوان الفرعي / وصف العقد",
-    cIntro:"نص أعلى العقد",cIntroPh:"مثال: فريق هندسة الأتمتة - أربيل",
-    cTotalLbl:"عنوان شريط إجمالي الأجور",
-    cShowTotal:"إظهار شريط إجمالي الأجور في العقد (PDF)",
-    cSecLabelsTitle:"تعديل عناوين الأقسام داخل العقد:",
-    cTermsTitle:"عنوان قسم شروط وبنود العقد",
-    cTermsBody:"شروط وبنود العقد",cTermsBodyPh:"١. ضمان العمل المنفذ...",
+    accountLbl:"الحساب النشط",docTitle:"سجل أعمال مهندس الأتمتة | Automation Log",settingsTitle:"الإعدادات العامة",
+    passBtn:"تغيير كلمة المرور",passTitle:"تغيير كلمة المرور",lblCurPass:"كلمة المرور الحالية",lblNewPass:"كلمة المرور الجديدة",lblConfirmPass:"تأكيد كلمة المرور الجديدة",
+    savePass:"حفظ كلمة المرور",savingPass:"جاري التغيير...",passMismatch:"كلمة المرور الجديدة وتأكيدها غير متطابقين.",
+    passShort:"يجب أن تتكون كلمة المرور الجديدة من ٦ أحرف أو أرقام على الأقل.",passWrongCur:"كلمة المرور الحالية غير صحيحة.",
+    passWeak:"كلمة المرور الجديدة ضعيفة، يرجى اختيار كلمة أقوى.",passUpdated:"تم تغيير كلمة المرور بنجاح.",passErr:"تعذر تغيير كلمة المرور: ",
+    tabFields:"١. أسماء الحقول",tabLists:"٢. الأنظمة والحالات",tabContract:"٣. تعديل العقد",saveSettings:"حفظ الإعدادات",resetSettings:"استعادة الافتراضي",
+    settingsSaved:"تم حفظ الإعدادات العامة وتحديثها في جميع الأقسام.",settingsReset:"تمت استعادة الإعدادات إلى الوضع الافتراضي.",
+    secSystems:"قائمة أنواع الأنظمة",secStatuses:"قائمة حالات العمل",addSystemPh:"اكتب نظاماً جديداً...",addStatusPh:"اكتب حالة جديدة...",addItemBtn:"إضافة",delItemBtn:"حذف",
+    cAccHead:"١. العنوان ومعلومات أعلى العقد",cAccTerms:"٢. عناوين الأقسام وشروط العقد",cAccSign:"٣. التوقيع ونهاية الصفحة",
+    cSingleTitle:"عنوان عقد الفرد (استخدم {title} لاسم العمل)",cAllTitle:"عنوان العقد العام",cSub:"العنوان الفرعي / وصف العقد",
+    cIntro:"نص أعلى العقد",cIntroPh:"مثال: فريق هندسة الأتمتة - أربيل",cTotalLbl:"عنوان شريط إجمالي الأجور",
+    cShowTotal:"إظهار شريط إجمالي الأجور في العقد (PDF)",cSecLabelsTitle:"تعديل عناوين الأقسام داخل العقد:",
+    cTermsTitle:"عنوان قسم شروط وبنود العقد",cTermsBody:"شروط وبنود العقد",cTermsBodyPh:"١. ضمان العمل المنفذ...",
     cHandover:"نص الاستلام والتسليم",cHandoverPh:"مثال: تم تسليم الأعمال بنجاح.",
     cSignFirst:"عنوان توقيع الطرف الأول",cSignFirstSub:"النص الفرعي للطرف الأول",cSignFirstSubPh:"الاسم / التوقيع",
     cSignSecond:"عنوان توقيع الطرف الثاني",cSignSecondSub:"النص الفرعي للطرف الثاني",cSignSecondSubPh:"الاسم / التوقيع",
     cFooter:"نص أسفل العقد (التذييل)",
-    loginTitle:"سجل مهندس الأتمتة",loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",
-    loginEmail:"البريد الإلكتروني",loginPass:"كلمة المرور",loginBtn:"تسجيل الدخول",loginWait:"يرجى الانتظار...",
-    loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
-    addAria:"تسجيل عمل جديد",filterAria:"تصفية",
-    trashBtn:n=>`سلة المحذوفات (${n})`,trashTitle:"سلة المحذوفات (لمدة ٣٠ يوماً)",
+    loginTitle:"سجل مهندس الأتمتة",loginSub:"تسجيل الدخول لعرض وتسجيل الأعمال والمهام الفنية",loginEmail:"البريد الإلكتروني",loginPass:"كلمة المرور",
+    loginBtn:"تسجيل الدخول",loginWait:"يرجى الانتظار...",loginErr:"البريد الإلكتروني أو كلمة المرور غير صحيحة، يرجى التحقق والمحاولة مرة أخرى.",
+    addAria:"تسجيل عمل جديد",filterAria:"تصفية",trashBtn:n=>`سلة المحذوفات (${n})`,trashTitle:"سلة المحذوفات (لمدة ٣٠ يوماً)",
     trashEmpty:"سلة المحذوفات فارغة.",trashDays:d=>`متبقي ${d} يوم`,restoreBtn:"استعادة",permDelBtn:"حذف نهائي",
     restored:"تمت استعادة المشروع إلى القائمة الرئيسية.",movedTrash:"تم نقل المشروع إلى سلة المحذوفات.",permDeleted:"تم حذف المشروع نهائياً.",
-    logout:"تسجيل الخروج",
-    reportTitle:"التقرير والإحصاءات الشاملة",
-    repTabOverview:"تقرير عام",repTabFinance:"تقرير مالي ومتبقي",repTabTech:"تقرير فني ومواد",repTabList:"قائمة الأعمال",
+    logout:"تسجيل الخروج",reportTitle:"التقرير والإحصاءات الشاملة",repTabOverview:"تقرير عام",repTabFinance:"تقرير مالي ومتبقي",repTabTech:"تقرير فني ومواد",repTabList:"قائمة الأعمال",
     repPdfTitles:{overview:"التقرير العام للأعمال",finance:"التقرير المالي والمتبقي",tech:"التقرير الفني والمواد",list:"قائمة الأعمال"},
     repFrom:"من",repTo:"إلى",repAllSites:"جميع المواقع/المصانع",repPayAll:"جميع حالات الدفع",
     repPayPaidFull:"مدفوع بالكامل",repPayPartial:"مدفوع جزئياً",repPayNone:"لم يُدفع شيء",repPayHasRem:"عليه متبقي",
     reportTotalJobs:"إجمالي الأعمال",reportTotalFee:"إجمالي الأجور",reportTotalPaid:"إجمالي المدفوع",reportTotalRem:"إجمالي المتبقي",
     repCollectionRate:"نسبة التحصيل",repComparePrev:"مقارنة بالعام السابق",repDebtorsTitle:"الأعمال ذات المتبقي",
-    repTopSitesTitle:"أكثر المواقع / المصانع",repBrandStatsTitle:"الماركات والموديلات",
-    repMatSummary:"ملخص المواد والأعطال",repWithMat:"أعمال فيها مواد",repWithIssue:"أعطال / بانتظار قطعة",
-    repTrashAlert:n=>`تنبيه: يوجد ${n} سجل في سلة المحذوفات ولم يُحتسب في هذا التقرير.`,
+    repTopSitesTitle:"أكثر المواقع / المصانع",repBrandStatsTitle:"الماركات والموديلات",repMatSummary:"ملخص المواد والأعطال",
+    repWithMat:"أعمال فيها مواد",repWithIssue:"أعطال / بانتظار قطعة",repTrashAlert:n=>`تنبيه: يوجد ${n} سجل في سلة المحذوفات ولم يُحتسب في هذا التقرير.`,
     repColTitle:"العنوان",repColSite:"الموقع",repColDate:"التاريخ",repColStatus:"الحالة",repColFee:"الأجور",repColPaid:"المدفوع",repColRem:"المتبقي",repColMat:"المواد المشتراة",
-    repCsvBtn:"CSV / Excel",repCsvSaved:"تم تحميل ملف CSV بنجاح.",
-    reportByStatus:"الإحصاء حسب الحالة",reportBySystem:"الإحصاء حسب نوع النظام",
-    reportToPdf:"PDF هذا القسم",reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",
-    searchPh:"بحث عن مصنع، عنوان، PLC...",allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
-    allYears:"جميع السنوات",clearFilters:"مسح",loadErr:"تعذر جلب البيانات.",
+    repCsvBtn:"CSV / Excel",repCsvSaved:"تم تحميل ملف CSV بنجاح.",reportByStatus:"الإحصاء حسب الحالة",reportBySystem:"الإحصاء حسب نوع النظام",
+    reportToPdf:"PDF هذا القسم",reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",searchPh:"بحث عن مصنع، عنوان، PLC...",
+    allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",allYears:"جميع السنوات",clearFilters:"مسح",loadErr:"تعذر جلب البيانات.",
     permErr:"مشكلة في صلاحيات قاعدة البيانات (Rules): يرجى التأكد في Firebase ضمن Firestore > Rules من وجود allow read, write: if request.auth != null;.",
-    connErr:"حدث خطأ في الاتصال بقاعدة البيانات: ",
-    emptyAll:"لم يتم تسجيل أي عمل بعد. اضغط على (+) للبدء.",emptyFilter:"لا توجد سجلات مطابقة لبحثك.",
+    connErr:"حدث خطأ في الاتصال بقاعدة البيانات: ",emptyAll:"لم يتم تسجيل أي عمل بعد. اضغط على (+) للبدء.",emptyFilter:"لا توجد سجلات مطابقة لبحثك.",
     openDetails:"المزيد",flagFinance:"المالية والدفع",flagMaterials:"مواد مشتراة",flagDetails:"التفاصيل",flagSolution:"الحل",flagNotes:"ملاحظات",
-    lblSite:"الموقع / المصنع",lblDate:"التاريخ",lblSystem:"نوع النظام",lblBrand:"الماركة والموديل",
-    lblAmount:"الأجور",lblPayment:"حالة الدفع",
-    lblMaterials:"المواد المشتراة",lblDetails:"التفاصيل والأعطال",
-    lblSolution:"الحل",lblNotes:"ملاحظات",
-    btnPdf:"PDF",btnEdit:"تعديل",btnDel:"حذف",modalAdd:"تسجيل عمل جديد",modalEdit:"تعديل السجل",
-    viewModalTitle:"المزيد",
-    fTitle:"عنوان العمل / المشروع *",fTitlePh:"مثال: برمجة PLC",
-    fSite:"اسم المصنع / الموقع / العميل *",fSitePh:"مثال: مصنع أربيل",fDate:"التاريخ *",fSystem:"نوع النظام",
-    fBrand:"الماركة وموديل الجهاز",fBrandPh:"Siemens S7-1200",fStatus:"حالة العمل",
-    fAmount:"الأجور / مبلغ العمل",fAmountPh:"500",fDualUsdPh:"دولار (500)",fDualIqdPh:"دينار (600000)",
-    fPayment:"حالة الدفع (المدفوع والمتبقي)",
-    fMaterials:"المواد المشتراة للعميل",fMaterialsPh:"واير، كيبل تري...",
-    fDetails:"التفاصيل والأعطال الفنية",fDetailsPh:"I/O، IP، كود الخطأ...",
-    fSolution:"الحل والقطع المستبدلة",fSolutionPh:"ما تم إنجازه...",
-    fNotes:"ملاحظات",fNotesPh:"نسخة احتياطية...",
-    cancel:"پاشگەزبوونەوە",save:"خەزنکردن لە هەور",saving:"خەزن دەکرێت...",
-    savedNew:"کاری نوێ بە سەرکەوتوویی لە هەور خەزن کرا.",savedEdit:"تۆمارەکە بە سەرکەوتوویی نوێ کرایەوە.",saveErr:"کێشەیەک لە کاتی خەزنکردن ڕوویدا: ",
-    confirmDel:t=>`پڕۆژەی "${t}" دەبرێتە سەبەتەی سڕدراوەکان (تا ٣٠ ڕۆژ). بەردەوام بم؟`,
-    confirmPermDel:t=>`دڵنیایت دەتەوێت "${t}" بە یەکجاری بسڕیتەوە؟`,delErr:"نەتوانرا بسڕدرێتەوە: ",
-    noPdfData:"هیچ تۆمارێک نییە بۆ دروستکردنی PDF.",pdfModalTitle:"پێشبینین و ناردن و داگرتنی فایلی PDF",
+    lblSite:"الموقع / المصنع",lblDate:"التاريخ",lblSystem:"نوع النظام",lblBrand:"الماركة والموديل",lblAmount:"الأجور",lblPayment:"حالة الدفع",
+    lblMaterials:"المواد المشتراة",lblDetails:"التفاصيل والأعطال",lblSolution:"الحل",lblNotes:"ملاحظات",
+    btnPdf:"PDF",btnEdit:"تعديل",btnDel:"حذف",modalAdd:"تسجيل عمل جديد",modalEdit:"تعديل السجل",viewModalTitle:"المزيد",
+    fTitle:"عنوان العمل / المشروع *",fTitlePh:"مثال: برمجة PLC",fSite:"اسم المصنع / الموقع / العميل *",fSitePh:"مثال: مصنع أربيل",
+    fDate:"التاريخ *",fSystem:"نوع النظام",fBrand:"الماركة وموديل الجهاز",fBrandPh:"Siemens S7-1200",fStatus:"حالة العمل",
+    fAmount:"الأجور / مبلغ العمل",fAmountPh:"500",fDualUsdPh:"دولار (500)",fDualIqdPh:"دينار (600000)",fPayment:"حالة الدفع (المدفوع والمتبقي)",
+    fMaterials:"المواد المشتراة للعميل",fMaterialsPh:"واير، كيبل تري...",fDetails:"التفاصيل والأعطال الفنية",fDetailsPh:"I/O، IP، كود الخطأ...",
+    fSolution:"الحل والقطع المستبدلة",fSolutionPh:"ما تم إنجازه...",fNotes:"ملاحظات",fNotesPh:"نسخة احتياطية...",
+    cancel:"پاشگەزبوونەوە",save:"خەزنکردن لە هەور",saving:"خەزن دەکرێت...",savedNew:"کاری نوێ بە سەرکەوتوویی لە هەور خەزن کرا.",
+    savedEdit:"تۆمارەکە بە سەرکەوتوویی نوێ کرایەوە.",saveErr:"کێشەیەک لە کاتی خەزنکردن ڕوویدا: ",
+    confirmDel:t=>`پڕۆژەی "${t}" دەبرێتە سەبەتەی سڕدراوەکان (تا ٣٠ ڕۆژ). بەردەوام بم؟`,confirmPermDel:t=>`دڵنیایت دەتەوێت "${t}" بە یەکجاری بسڕیتەوە؟`,
+    delErr:"نەتوانرا بسڕدرێتەوە: ",noPdfData:"هیچ تۆمارێک نییە بۆ دروستکردنی PDF.",pdfModalTitle:"پێشبینین و ناردن و داگرتنی فایلی PDF",
     pdfDownload:"داگرتنی فایلی PDF",pdfDownloading:"دروست دەکرێت...",pdfShare:"شێر / ناردن",pdfSharing:"ئامادە دەکرێت...",
-    pdfShared:"فایلەکە ئامادە کرا بۆ ناردن.",
-    pdfShareFallback:"فایلی PDF داگیرا و دەقی عەقدەکە کۆپی کرا؛ ئێستا دەتوانیت لە واتسئەپ یان تێلێگرام بیلکێنیت و بینێریت.",
+    pdfShared:"فایلەکە ئامادە کرا بۆ ناردن.",pdfShareFallback:"فایلی PDF داگیرا و دەقی عەقدەکە کۆپی کرا؛ ئێستا دەتوانیت لە واتسئەپ یان تێلێگرام بیلکێنیت و بینێریت.",
     pdfPrint:"چاپکردن",pdfFallback:"ئەگەر داگرتنە ڕاستەوخۆکە لەم وێبگەڕەدا کاری نەکرد، دوگمەی (چاپکردن) دابگرە و Save as PDF هەڵبژێرە."
   }
 };
@@ -1072,25 +984,18 @@ const trashLogs=()=>allLogs.filter(l=>Boolean(l.deletedAt));
 function switchView(viewName){
   currentView=viewName;
   ["home","report","settings","account"].forEach(v=>{
-    const panel=$("view-"+v);
-    if(panel)panel.classList.toggle("hidden",v!==viewName);
-    const btn=$("bnav-"+v);
-    if(btn)btn.classList.toggle("active",v===viewName);
+    const panel=$("view-"+v);if(panel)panel.classList.toggle("hidden",v!==viewName);
+    const btn=$("bnav-"+v);if(btn)btn.classList.toggle("active",v===viewName);
   });
   if(viewName==="report")renderReportView();
   if(viewName==="settings"){draftSys=[...getSystems()];draftSt=[...getStatuses()];renderSettingsTabs();}
   if(viewName==="account")updateTrashCount();
-  refreshIcons();
-  window.scrollTo({top:0,behavior:"smooth"});
+  refreshIcons();window.scrollTo({top:0,behavior:"smooth"});
 }
-
-document.querySelectorAll(".bottom-nav .bnav-btn[data-view]").forEach(btn=>{
-  btn.onclick=()=>switchView(btn.dataset.view);
-});
+document.querySelectorAll(".bottom-nav .bnav-btn[data-view]").forEach(btn=>btn.onclick=()=>switchView(btn.dataset.view));
 
 function syncSearchAndFilterUI(){
-  const hasQ=Boolean($("search-input").value.trim());
-  const stVal=$("filter-status").value;
+  const hasQ=Boolean($("search-input").value.trim()),stVal=$("filter-status").value;
   const hasF=Boolean($("filter-system").value||stVal||$("filter-year").value);
   $("btn-clear-search").classList.toggle("hidden",!hasQ);
   $("filter-active-dot").classList.toggle("hidden",!hasF);
@@ -1099,58 +1004,36 @@ function syncSearchAndFilterUI(){
 $("btn-toggle-filter").onclick=()=>{$("filter-popover").classList.toggle("hidden");syncSearchAndFilterUI();};
 $("btn-clear-search").onclick=()=>{$("search-input").value="";syncSearchAndFilterUI();renderLogs();};
 
-function openPasswordModal(){
-  $("password-form").reset();
-  const fb=$("password-feedback");fb.textContent="";fb.className="alert hidden";
-  $("password-modal").classList.remove("hidden");
-  refreshIcons();
-}
+function openPasswordModal(){$("password-form").reset();const fb=$("password-feedback");fb.textContent="";fb.className="alert hidden";$("password-modal").classList.remove("hidden");refreshIcons();}
 const closePasswordModal=()=>$("password-modal").classList.add("hidden");
-$("btn-open-password").onclick=openPasswordModal;
-$("btn-close-password").onclick=$("btn-cancel-password").onclick=closePasswordModal;
+$("btn-open-password").onclick=openPasswordModal;$("btn-close-password").onclick=$("btn-cancel-password").onclick=closePasswordModal;
 $("password-modal").addEventListener("click",e=>{if(e.target===$("password-modal"))closePasswordModal();});
-
-function showPassFeedback(msg,type="error"){
-  const fb=$("password-feedback");fb.textContent=msg;fb.className=`alert alert-${type}`;
-}
+function showPassFeedback(msg,type="error"){const fb=$("password-feedback");fb.textContent=msg;fb.className=`alert alert-${type}`;}
 
 $("password-form").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const d=t();
-  const curPass=$("cur-password").value;
-  const newPass=$("new-password").value;
-  const confPass=$("confirm-password").value;
-  const user=auth.currentUser;
-
+  e.preventDefault();const d=t(),curPass=$("cur-password").value,newPass=$("new-password").value,confPass=$("confirm-password").value,user=auth.currentUser;
   if(!user||!user.email){showPassFeedback(d.passErr+"No active user.");return;}
+  if(!navigator.onLine){showPassFeedback(lang==="ar"?"تغيير كلمة المرور يتطلب اتصالاً بالإنترنت.":"گۆڕینی وشەی نهێنی پێویستی بە ئینتەرنێتە.");return;}
   if(newPass.length<6){showPassFeedback(d.passShort);return;}
   if(newPass!==confPass){showPassFeedback(d.passMismatch);return;}
-
   const btn=$("btn-save-password");setBtn(btn,d.savingPass,true);
   try{
     const cred=EmailAuthProvider.credential(user.email,curPass);
-    await reauthenticateWithCredential(user,cred);
-    await updatePassword(user,newPass);
-    $("password-form").reset();
-    showPassFeedback(d.passUpdated,"success");
+    await reauthenticateWithCredential(user,cred);await updatePassword(user,newPass);
+    $("password-form").reset();showPassFeedback(d.passUpdated,"success");
     setTimeout(()=>{closePasswordModal();showAlert(d.passUpdated);},1100);
   }catch(err){
     if(err?.code==="auth/wrong-password"||err?.code==="auth/invalid-credential")showPassFeedback(d.passWrongCur);
     else if(err?.code==="auth/weak-password")showPassFeedback(d.passWeak);
     else showPassFeedback(d.passErr+(err?.message||""));
-  }finally{
-    setBtn(btn,d.savePass,false,"save");
-  }
+  }finally{setBtn(btn,d.savePass,false,"save");}
 });
 
 function applyTheme(){
   document.body.classList.toggle("dark-mode",theme==="dark");
-  const isDark=theme==="dark";
-  const label=isDark?t().themeLight:t().themeDark;
-  const icoName=isDark?"sun":"moon";
+  const isDark=theme==="dark",label=isDark?t().themeLight:t().themeDark,icoName=isDark?"sun":"moon";
   document.querySelectorAll(".js-theme").forEach(b=>{b.innerHTML=btnContent(icoName,label,14);});
-  const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute("content",isDark?"#120e1f":"#f8f7fc");
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",isDark?"#120e1f":"#f8f7fc");
   refreshIcons();
 }
 document.querySelectorAll(".js-theme").forEach(b=>b.onclick=()=>{theme=theme==="light"?"dark":"light";localStorage.setItem(KEYS.theme,theme);applyTheme();});
@@ -1160,17 +1043,8 @@ function showAlert(msg,type="success"){
   if(type==="success")setTimeout(()=>{if(alertState?.msg===msg){el.classList.add("hidden");alertState=null;}},3500);
 }
 
-function getAvailableYears(){
-  const set=new Set([new Date().getFullYear().toString()]);
-  activeLogs().forEach(l=>{const y=(l.date||"").slice(0,4);if(/^\d{4}$/.test(y))set.add(y);});
-  return [...set].sort((a,b)=>b.localeCompare(a));
-}
-
-function getAvailableSites(){
-  const set=new Set();
-  activeLogs().forEach(l=>{const s=(l.site||"").trim();if(s)set.add(s);});
-  return [...set].sort((a,b)=>a.localeCompare(b));
-}
+function getAvailableYears(){const set=new Set([new Date().getFullYear().toString()]);activeLogs().forEach(l=>{const y=(l.date||"").slice(0,4);if(/^\d{4}$/.test(y))set.add(y);});return[...set].sort((a,b)=>b.localeCompare(a));}
+function getAvailableSites(){const set=new Set();activeLogs().forEach(l=>{const s=(l.site||"").trim();if(s)set.add(s);});return[...set].sort((a,b)=>a.localeCompare(b));}
 
 function populateSelects(){
   const pfSys=$("filter-system").value,pfSt=$("filter-status").value,pfYr=$("filter-year").value,pmSys=$("f-system").value,pmSt=$("f-status").value,pmCur=$("f-currency-mode").value;
@@ -1182,59 +1056,25 @@ function populateSelects(){
   $("f-status").innerHTML=statuses.map(v=>`<option value="${esc(v)}">${esc(trSt(v))}</option>`).join("");
   $("f-currency-mode").innerHTML=["USD","IQD","DUAL"].map(m=>`<option value="${m}">${esc(currencyLabel(m))}</option>`).join("");
   $("paid-add-currency").innerHTML=["USD","IQD"].map(m=>`<option value="${m}">${esc(currencyLabel(m))}</option>`).join("");
-  $("filter-system").value=systems.includes(pfSys)?pfSys:"";
-  $("filter-status").value=statuses.includes(pfSt)?pfSt:"";
-  $("filter-year").value=years.includes(pfYr)?pfYr:"";
-  $("f-system").value=systems.includes(pmSys)?pmSys:(systems[0]||"PLC");
-  $("f-status").value=statuses.includes(pmSt)?pmSt:(statuses[0]||"تەواوبوو");
+  $("filter-system").value=systems.includes(pfSys)?pfSys:"";$("filter-status").value=statuses.includes(pfSt)?pfSt:"";$("filter-year").value=years.includes(pfYr)?pfYr:"";
+  $("f-system").value=systems.includes(pmSys)?pmSys:(systems[0]||"PLC");$("f-status").value=statuses.includes(pmSt)?pmSt:(statuses[0]||"تەواوبوو");
   $("f-currency-mode").value=["USD","IQD","DUAL"].includes(pmCur)?pmCur:"USD";
-  syncCurrencyInputs();
-  syncSearchAndFilterUI();
+  syncCurrencyInputs();syncSearchAndFilterUI();
 }
 
-function getFormPaidSums(){
-  const sums={USD:0,IQD:0};
-  formPaidHistory.forEach(it=>{
-    const c=normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD";
-    sums[c]+=Math.max(0,parseNum(it.amount));
-  });
-  return sums;
-}
-
+function getFormPaidSums(){const sums={USD:0,IQD:0};formPaidHistory.forEach(it=>{const c=normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD";sums[c]+=Math.max(0,parseNum(it.amount));});return sums;}
 function syncPaymentCalculator(){
-  const d=t();
-  const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  const feeItems=readAmountFormValues();
-  const paidSums=getFormPaidSums();
-  const remSums=getRemainingSumsFromData(feeItems,paidSums);
-
-  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0);
-  const paidEl=$("paid-display-box");
-  if(hasPaid){
-    paidEl.textContent=formatMoneyPairText(paidSums,mode,lang);
-    paidEl.className="pay-val-display pay-val-green";
-  }else{
-    paidEl.textContent=d.nothingPaid;
-    paidEl.className="pay-val-display pay-val-red";
-  }
-
-  const hasRem=(remSums.USD>0)||(remSums.IQD>0);
-  const remEl=$("rem-display-box");
-  remEl.textContent=formatMoneyPairText(remSums,mode,lang);
-  remEl.className=`pay-val-display ${hasRem?"pay-val-red":"pay-val-green"}`;
-
-  $("btn-undo-paid").classList.toggle("hidden",formPaidHistory.length===0);
-  $("paid-add-currency").classList.toggle("hidden",mode!=="DUAL");
+  const d=t(),mode=normalizeCurrencyCode($("f-currency-mode").value),feeItems=readAmountFormValues(),paidSums=getFormPaidSums(),remSums=getRemainingSumsFromData(feeItems,paidSums);
+  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0),paidEl=$("paid-display-box");
+  if(hasPaid){paidEl.textContent=formatMoneyPairText(paidSums,mode,lang);paidEl.className="pay-val-display pay-val-green";}else{paidEl.textContent=d.nothingPaid;paidEl.className="pay-val-display pay-val-red";}
+  const hasRem=(remSums.USD>0)||(remSums.IQD>0),remEl=$("rem-display-box");
+  remEl.textContent=formatMoneyPairText(remSums,mode,lang);remEl.className=`pay-val-display ${hasRem?"pay-val-red":"pay-val-green"}`;
+  $("btn-undo-paid").classList.toggle("hidden",formPaidHistory.length===0);$("paid-add-currency").classList.toggle("hidden",mode!=="DUAL");
 }
-
 function syncCurrencyInputs(){
-  const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  const isDual=mode==="DUAL";
-  $("f-amount-single-wrap").classList.toggle("hidden",isDual);
-  $("f-amount-dual-wrap").classList.toggle("hidden",!isDual);
-  if(!isDual){
-    $("f-amount-single").placeholder=mode==="IQD"?t().fDualIqdPh:t().fDualUsdPh;
-  }
+  const mode=normalizeCurrencyCode($("f-currency-mode").value),isDual=mode==="DUAL";
+  $("f-amount-single-wrap").classList.toggle("hidden",isDual);$("f-amount-dual-wrap").classList.toggle("hidden",!isDual);
+  if(!isDual)$("f-amount-single").placeholder=mode==="IQD"?t().fDualIqdPh:t().fDualUsdPh;
   syncPaymentCalculator();
 }
 $("f-currency-mode").addEventListener("change",syncCurrencyInputs);
@@ -1242,112 +1082,47 @@ $("f-amount-single").addEventListener("input",syncPaymentCalculator);
 $("f-amount-usd").addEventListener("input",syncPaymentCalculator);
 $("f-amount-iqd").addEventListener("input",syncPaymentCalculator);
 
-function openPaidPopover(){
-  const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  $("paid-add-input").value="";
-  $("paid-add-currency").value=mode==="IQD"?"IQD":"USD";
-  $("paid-add-currency").classList.toggle("hidden",mode!=="DUAL");
-  $("paid-add-popover").classList.remove("hidden");
-  requestAnimationFrame(()=>$("paid-add-input").focus());
-}
+function openPaidPopover(){const mode=normalizeCurrencyCode($("f-currency-mode").value);$("paid-add-input").value="";$("paid-add-currency").value=mode==="IQD"?"IQD":"USD";$("paid-add-currency").classList.toggle("hidden",mode!=="DUAL");$("paid-add-popover").classList.remove("hidden");requestAnimationFrame(()=>$("paid-add-input").focus());}
 const closePaidPopover=()=>$("paid-add-popover").classList.add("hidden");
-
 function commitPaidAddition(){
-  const val=parseNum($("paid-add-input").value);
-  if(val<=0){closePaidPopover();return;}
+  const val=parseNum($("paid-add-input").value);if(val<=0){closePaidPopover();return;}
   const mode=normalizeCurrencyCode($("f-currency-mode").value);
   const cur=mode==="DUAL"?(normalizeCurrencyCode($("paid-add-currency").value)==="IQD"?"IQD":"USD"):(mode==="IQD"?"IQD":"USD");
-  formPaidHistory.push({amount:val,currency:cur});
-  closePaidPopover();
-  syncPaymentCalculator();
+  formPaidHistory.push({amount:val,currency:cur});closePaidPopover();syncPaymentCalculator();
 }
-
-$("btn-open-add-paid").onclick=()=>{
-  if($("paid-add-popover").classList.contains("hidden"))openPaidPopover();
-  else closePaidPopover();
-};
-$("btn-cancel-add-paid").onclick=closePaidPopover;
-$("btn-confirm-add-paid").onclick=commitPaidAddition;
-$("paid-add-input").addEventListener("keydown",e=>{
-  if(e.key==="Enter"){e.preventDefault();commitPaidAddition();}
-  else if(e.key==="Escape"){e.preventDefault();closePaidPopover();}
-});
-$("btn-undo-paid").onclick=()=>{
-  if(formPaidHistory.length){formPaidHistory.pop();syncPaymentCalculator();}
-};
+$("btn-open-add-paid").onclick=()=>{$("paid-add-popover").classList.contains("hidden")?openPaidPopover():closePaidPopover();};
+$("btn-cancel-add-paid").onclick=closePaidPopover;$("btn-confirm-add-paid").onclick=commitPaidAddition;
+$("paid-add-input").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();commitPaidAddition();}else if(e.key==="Escape"){e.preventDefault();closePaidPopover();}});
+$("btn-undo-paid").onclick=()=>{if(formPaidHistory.length){formPaidHistory.pop();syncPaymentCalculator();}};
 
 function setAmountFormValues(l){
   closePaidPopover();
-  if(!l){
-    $("f-currency-mode").value="USD";
-    $("f-amount-single").value="";
-    $("f-amount-usd").value="";
-    $("f-amount-iqd").value="";
-    formPaidHistory=[];
-    syncCurrencyInputs();
-    return;
-  }
-  const items=normalizeFeeItems(l);
-  const mode=detectFeeMode(l);
-  $("f-currency-mode").value=mode;
-  const usdItem=items.find(x=>x.currency==="USD");
-  const iqdItem=items.find(x=>x.currency==="IQD");
-  if(mode==="DUAL"){
-    $("f-amount-usd").value=usdItem?usdItem.amount:"";
-    $("f-amount-iqd").value=iqdItem?iqdItem.amount:"";
-    $("f-amount-single").value="";
-  }else if(mode==="IQD"){
-    $("f-amount-single").value=iqdItem?iqdItem.amount:"";
-    $("f-amount-usd").value="";
-    $("f-amount-iqd").value="";
-  }else{
-    $("f-amount-single").value=usdItem?usdItem.amount:"";
-    $("f-amount-usd").value="";
-    $("f-amount-iqd").value="";
-  }
-
-  if(Array.isArray(l.paidHistory)&&l.paidHistory.length){
-    formPaidHistory=l.paidHistory.map(it=>({amount:parseNum(it.amount),currency:normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD"})).filter(it=>it.amount>0);
-  }else{
-    const ps=getPaidSumsFromLog(l);
-    formPaidHistory=[];
-    if(ps.USD>0)formPaidHistory.push({amount:ps.USD,currency:"USD"});
-    if(ps.IQD>0)formPaidHistory.push({amount:ps.IQD,currency:"IQD"});
-  }
+  if(!l){$("f-currency-mode").value="USD";$("f-amount-single").value="";$("f-amount-usd").value="";$("f-amount-iqd").value="";formPaidHistory=[];syncCurrencyInputs();return;}
+  const items=normalizeFeeItems(l),mode=detectFeeMode(l);$("f-currency-mode").value=mode;
+  const usdItem=items.find(x=>x.currency==="USD"),iqdItem=items.find(x=>x.currency==="IQD");
+  if(mode==="DUAL"){$("f-amount-usd").value=usdItem?usdItem.amount:"";$("f-amount-iqd").value=iqdItem?iqdItem.amount:"";$("f-amount-single").value="";}
+  else if(mode==="IQD"){$("f-amount-single").value=iqdItem?iqdItem.amount:"";$("f-amount-usd").value="";$("f-amount-iqd").value="";}
+  else{$("f-amount-single").value=usdItem?usdItem.amount:"";$("f-amount-usd").value="";$("f-amount-iqd").value="";}
+  if(Array.isArray(l.paidHistory)&&l.paidHistory.length)formPaidHistory=l.paidHistory.map(it=>({amount:parseNum(it.amount),currency:normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD"})).filter(it=>it.amount>0);
+  else{const ps=getPaidSumsFromLog(l);formPaidHistory=[];if(ps.USD>0)formPaidHistory.push({amount:ps.USD,currency:"USD"});if(ps.IQD>0)formPaidHistory.push({amount:ps.IQD,currency:"IQD"});}
   syncCurrencyInputs();
 }
-
 function readAmountFormValues(){
-  const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  const items=[];
-  if(mode==="DUAL"){
-    const u=parseNum($("f-amount-usd").value);
-    const d=parseNum($("f-amount-iqd").value);
-    if(u>0)items.push({amount:u,currency:"USD"});
-    if(d>0)items.push({amount:d,currency:"IQD"});
-  }else{
-    const val=parseNum($("f-amount-single").value);
-    if(val>0)items.push({amount:val,currency:mode});
-  }
+  const mode=normalizeCurrencyCode($("f-currency-mode").value),items=[];
+  if(mode==="DUAL"){const u=parseNum($("f-amount-usd").value),d=parseNum($("f-amount-iqd").value);if(u>0)items.push({amount:u,currency:"USD"});if(d>0)items.push({amount:d,currency:"IQD"});}
+  else{const val=parseNum($("f-amount-single").value);if(val>0)items.push({amount:val,currency:mode});}
   return items;
 }
 
 const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText(labelIdForKey(k),fieldLabel(k)));
-function updateTrashCount(){
-  const cnt=trashLogs().length;
-  setBtnIcon("btn-open-trash","trash-2",t().trashBtn(cnt),14);
-  $("bnav-trash-dot").classList.toggle("hidden",cnt===0);
-}
-
+function updateTrashCount(){const cnt=trashLogs().length;setBtnIcon("btn-open-trash","trash-2",t().trashBtn(cnt),14);$("bnav-trash-dot").classList.toggle("hidden",cnt===0);}
 function refreshLiveViews(){
-  applyFormFieldLabels();populateSelects();renderStatsAndLogs();
+  applyFormFieldLabels();populateSelects();renderStatsAndLogs();syncOnlineBadge();
   if(!$("log-modal").classList.contains("hidden"))syncPaymentCalculator();
   if(currentView==="report")renderReportView();
   if(currentView==="settings")renderSettingsTabs();
   if(!$("trash-modal").classList.contains("hidden"))renderTrashModal();
-  if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
-    const cur=activeLogs().find(x=>x.id===activeViewLogId);if(cur)openViewModal(cur);
-  }
+  if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){const cur=activeLogs().find(x=>x.id===activeViewLogId);if(cur)openViewModal(cur);}
   if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
 }
 
@@ -1355,54 +1130,27 @@ function computeReportData(list){
   const fee={USD:0,IQD:0},paid={USD:0,IQD:0},rem={USD:0,IQD:0};
   let withMat=0,withIssue=0,paidFull=0,paidPartial=0,paidNone=0;
   const siteMap=new Map(),brandMap=new Map(),debtors=[];
-
   list.forEach(l=>{
-    const items=normalizeFeeItems(l);
-    items.forEach(it=>{fee[it.currency]=(fee[it.currency]||0)+it.amount;});
-    const pay=getLogPaymentSummary(l,lang);
-    paid.USD+=pay.paidSums.USD||0;
-    paid.IQD+=pay.paidSums.IQD||0;
-    rem.USD+=pay.remSums.USD||0;
-    rem.IQD+=pay.remSums.IQD||0;
-
+    const items=normalizeFeeItems(l);items.forEach(it=>{fee[it.currency]=(fee[it.currency]||0)+it.amount;});
+    const pay=getLogPaymentSummary(l,lang);paid.USD+=pay.paidSums.USD||0;paid.IQD+=pay.paidSums.IQD||0;rem.USD+=pay.remSums.USD||0;rem.IQD+=pay.remSums.IQD||0;
     if(pay.hasRem)debtors.push({log:l,pay});
-    if(!pay.hasPaid&&items.length)paidNone++;
-    else if(pay.hasRem)paidPartial++;
-    else if(items.length)paidFull++;
-
+    if(!pay.hasPaid&&items.length)paidNone++;else if(pay.hasRem)paidPartial++;else if(items.length)paidFull++;
     if((l.materials||"").trim())withMat++;
     if(l.status==="کێشەی هەیە"||l.status==="چاوەڕێی پارچە"||l.status==="کێشەی پارە")withIssue++;
-
-    const site=(l.site||"").trim();
-    if(site){
-      const cur=siteMap.get(site)||{count:0,USD:0,IQD:0};
-      cur.count++;
-      items.forEach(it=>{cur[it.currency]=(cur[it.currency]||0)+it.amount;});
-      siteMap.set(site,cur);
-    }
-    const brand=(l.brand||"").trim();
-    if(brand)brandMap.set(brand,(brandMap.get(brand)||0)+1);
+    const site=(l.site||"").trim();if(site){const cur=siteMap.get(site)||{count:0,USD:0,IQD:0};cur.count++;items.forEach(it=>{cur[it.currency]=(cur[it.currency]||0)+it.amount;});siteMap.set(site,cur);}
+    const brand=(l.brand||"").trim();if(brand)brandMap.set(brand,(brandMap.get(brand)||0)+1);
   });
-
-  const rate=(cur)=>fee[cur]>0?Math.min(100,Math.round((paid[cur]/fee[cur])*100)):0;
-  const topSites=[...siteMap.entries()].sort((a,b)=>b[1].count-a[1].count).slice(0,6);
-  const topBrands=[...brandMap.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6);
-  return{fee,paid,rem,withMat,withIssue,paidFull,paidPartial,paidNone,rateUsd:rate("USD"),rateIqd:rate("IQD"),topSites,topBrands,debtors};
+  const rate=cur=>fee[cur]>0?Math.min(100,Math.round((paid[cur]/fee[cur])*100)):0;
+  return{fee,paid,rem,withMat,withIssue,paidFull,paidPartial,paidNone,rateUsd:rate("USD"),rateIqd:rate("IQD"),topSites:[...siteMap.entries()].sort((a,b)=>b[1].count-a[1].count).slice(0,6),topBrands:[...brandMap.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6),debtors};
 }
-
 function getFilteredReportLogs(){
   const f=reportFilters;
   return activeLogs().filter(l=>{
     const dStr=fmtDate(l.date||"");
-    if(f.year&&!dStr.startsWith(f.year+"-"))return false;
-    if(f.from&&dStr&&dStr<f.from)return false;
-    if(f.to&&dStr&&dStr>f.to)return false;
-    if(f.status&&l.status!==f.status)return false;
-    if(f.system&&l.system!==f.system)return false;
-    if(f.site&&(l.site||"").trim()!==f.site)return false;
+    if(f.year&&!dStr.startsWith(f.year+"-"))return false;if(f.from&&dStr&&dStr<f.from)return false;if(f.to&&dStr&&dStr>f.to)return false;
+    if(f.status&&l.status!==f.status)return false;if(f.system&&l.system!==f.system)return false;if(f.site&&(l.site||"").trim()!==f.site)return false;
     if(f.payFilter){
-      const pay=getLogPaymentSummary(l,lang);
-      const hasFee=normalizeFeeItems(l).length>0;
+      const pay=getLogPaymentSummary(l,lang),hasFee=normalizeFeeItems(l).length>0;
       if(f.payFilter==="paid_full"&&!(hasFee&&!pay.hasRem))return false;
       if(f.payFilter==="partial"&&!(pay.hasPaid&&pay.hasRem))return false;
       if(f.payFilter==="none"&&!(hasFee&&!pay.hasPaid))return false;
@@ -1411,56 +1159,31 @@ function getFilteredReportLogs(){
     return true;
   });
 }
-
 function renderReportView(){
-  const d=t();
-  setText("report-view-title",d.reportTitle);
-  setBtnIcon("btn-report-to-pdf","file-down",d.reportToPdf,14);
-  setBtnIcon("btn-report-csv","download",d.repCsvBtn,14);
-
-  const years=getAvailableYears(),statuses=getStatuses(),systems=getSystems(),sites=getAvailableSites();
-  const list=getFilteredReportLogs();
-  const m=computeReportData(list);
-
+  const d=t();setText("report-view-title",d.reportTitle);setBtnIcon("btn-report-to-pdf","file-down",d.reportToPdf,14);setBtnIcon("btn-report-csv","download",d.repCsvBtn,14);
+  const years=getAvailableYears(),statuses=getStatuses(),systems=getSystems(),sites=getAvailableSites(),list=getFilteredReportLogs(),m=computeReportData(list);
   let compareHtml="";
   if(reportFilters.year){
-    const prevYr=String(Number(reportFilters.year)-1);
-    const prevList=activeLogs().filter(l=>fmtDate(l.date||"").startsWith(prevYr+"-"));
-    const prevM=computeReportData(prevList);
-    const diffJobs=list.length-prevList.length;
-    compareHtml=`<div class="report-compare-bar">
-      <span><strong>${esc(d.repComparePrev)} (${prevYr}):</strong> ${diffJobs>=0?"+":""}${diffJobs} ${esc(d.reportTotalJobs)}</span>
-      <span><span class="report-kpi-usd">${esc(fmtMoney(prevM.fee.USD,"USD"))}</span> | <span class="report-kpi-iqd">${esc(fmtMoney(prevM.fee.IQD,"IQD"))}</span></span>
-    </div>`;
+    const prevYr=String(Number(reportFilters.year)-1),prevList=activeLogs().filter(l=>fmtDate(l.date||"").startsWith(prevYr+"-")),prevM=computeReportData(prevList),diffJobs=list.length-prevList.length;
+    compareHtml=`<div class="report-compare-bar"><span><strong>${esc(d.repComparePrev)} (${prevYr}):</strong> ${diffJobs>=0?"+":""}${diffJobs} ${esc(d.reportTotalJobs)}</span><span><span class="report-kpi-usd">${esc(fmtMoney(prevM.fee.USD,"USD"))}</span> | <span class="report-kpi-iqd">${esc(fmtMoney(prevM.fee.IQD,"IQD"))}</span></span></div>`;
   }
-
-  const trashCount=trashLogs().length;
-  const trashAlertHtml=trashCount?`<div class="report-trash-note">${ico("alert-triangle",14)} ${esc(d.repTrashAlert(trashCount))}</div>`:"";
-
+  const trashCount=trashLogs().length,trashAlertHtml=trashCount?`<div class="report-trash-note">${ico("alert-triangle",14)} ${esc(d.repTrashAlert(trashCount))}</div>`:"";
   let tabBodyHtml="";
   if(reportTab==="overview"){
     const stRows=statuses.map(s=>`<div class="report-row"><span class="auto-dir">${esc(trSt(s))}</span><strong>${list.filter(l=>l.status===s).length}</strong></div>`).join("");
     const sysRows=systems.map(s=>`<div class="report-row"><span class="auto-dir">${esc(trSys(s))}</span><strong>${list.filter(l=>l.system===s).length}</strong></div>`).join("");
     tabBodyHtml=`${compareHtml}<div class="report-breakdown-grid"><div class="report-box"><h4>${esc(d.reportByStatus)}</h4>${stRows}</div><div class="report-box"><h4>${esc(d.reportBySystem)}</h4>${sysRows}</div></div>${trashAlertHtml}`;
   }else if(reportTab==="finance"){
-    const debRows=m.debtors.length
-      ?m.debtors.map(({log:l,pay})=>`<div class="report-row clickable-row" data-open-id="${esc(l.id)}"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)}</span><span class="report-kpi-red">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`).join("")
-      :`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
+    const debRows=m.debtors.length?m.debtors.map(({log:l,pay})=>`<div class="report-row clickable-row" data-open-id="${esc(l.id)}"><span class="auto-dir"><strong>${esc(l.title)}</strong> · ${esc(l.site)}</span><span class="report-kpi-red">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`).join(""):`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
     tabBodyHtml=`<div class="report-breakdown-grid"><div class="report-box"><h4>${esc(d.repCollectionRate)}</h4><div class="report-row"><span>${esc(d.curDollar)}</span><strong class="report-kpi-green">${m.rateUsd}%</strong></div><div class="report-row"><span>${esc(d.curDinar)}</span><strong class="report-kpi-green">${m.rateIqd}%</strong></div><div class="report-row"><span>${esc(d.repPayPaidFull)}</span><strong>${m.paidFull}</strong></div><div class="report-row"><span>${esc(d.repPayPartial)}</span><strong>${m.paidPartial}</strong></div><div class="report-row"><span>${esc(d.repPayNone)}</span><strong>${m.paidNone}</strong></div></div><div class="report-box"><h4>${esc(d.repDebtorsTitle)} (${m.debtors.length})</h4><div style="max-height:210px;overflow-y:auto">${debRows}</div></div></div>`;
   }else if(reportTab==="tech"){
     const siteRows=m.topSites.length?m.topSites.map(([name,info])=>`<div class="report-row"><span class="auto-dir"><strong>${esc(name)}</strong> (${info.count})</span><span><span class="report-kpi-usd">${esc(fmtMoney(info.USD,"USD"))}</span> · <span class="report-kpi-iqd">${esc(fmtMoney(info.IQD,"IQD"))}</span></span></div>`).join(""):`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
     const brandRows=m.topBrands.length?m.topBrands.map(([name,cnt])=>`<div class="report-row"><span class="auto-dir">${esc(name)}</span><strong>${cnt}</strong></div>`).join(""):`<div style="color:var(--muted);font-size:.82rem;padding:6px 0">${esc(d.reportNoItems)}</div>`;
     tabBodyHtml=`<div class="report-breakdown-grid"><div class="report-box"><h4>${esc(d.repTopSitesTitle)}</h4>${siteRows}</div><div class="report-box"><h4>${esc(d.repBrandStatsTitle)}</h4>${brandRows}</div></div><div class="report-box"><h4>${esc(d.repMatSummary)}</h4><div class="report-row"><span>${esc(d.repWithMat)}</span><strong>${m.withMat}</strong></div><div class="report-row"><span>${esc(d.repWithIssue)}</span><strong>${m.withIssue}</strong></div></div>`;
   }else{
-    const rowsHtml=list.length?list.map(l=>{
-      const feeTxt=formatFeeDisplay(l)||"-";
-      const pay=getLogPaymentSummary(l,lang);
-      const matTxt=(l.materials||"").trim()||"-";
-      return `<tr class="clickable-row" data-open-id="${esc(l.id)}"><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site)}</td><td>${dateTag(l.date)}</td><td><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></td><td class="report-kpi-usd">${esc(feeTxt)}</td><td class="${pay.hasPaid?"report-kpi-green":"report-kpi-red"}">${esc(pay.paidText)}</td><td class="${pay.hasRem?"report-kpi-red":"report-kpi-green"}">${esc(pay.remText)}</td><td class="report-mat-cell auto-dir">${esc(matTxt)}</td></tr>`;
-    }).join(""):`<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px">${esc(d.reportNoItems)}</td></tr>`;
+    const rowsHtml=list.length?list.map(l=>{const feeTxt=formatFeeDisplay(l)||"-",pay=getLogPaymentSummary(l,lang),matTxt=(l.materials||"").trim()||"-";return `<tr class="clickable-row" data-open-id="${esc(l.id)}"><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site)}</td><td>${dateTag(l.date)}</td><td><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span></td><td class="report-kpi-usd">${esc(feeTxt)}</td><td class="${pay.hasPaid?"report-kpi-green":"report-kpi-red"}">${esc(pay.paidText)}</td><td class="${pay.hasRem?"report-kpi-red":"report-kpi-green"}">${esc(pay.remText)}</td><td class="report-mat-cell auto-dir">${esc(matTxt)}</td></tr>`;}).join(""):`<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px">${esc(d.reportNoItems)}</td></tr>`;
     tabBodyHtml=`<div class="report-table-wrap"><table class="report-table"><thead><tr><th>${esc(d.repColTitle)}</th><th>${esc(d.repColSite)}</th><th>${esc(d.repColDate)}</th><th>${esc(d.repColStatus)}</th><th>${esc(d.repColFee)}</th><th>${esc(d.repColPaid)}</th><th>${esc(d.repColRem)}</th><th>${esc(d.repColMat)}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
   }
-
   $("report-view-body").innerHTML=`
     <div class="report-filters-grid">
       <select id="rep-year"><option value="">${esc(d.allYears)}</option>${years.map(y=>`<option value="${esc(y)}"${reportFilters.year===y?" selected":""}>${esc(y)}</option>`).join("")}</select>
@@ -1469,14 +1192,8 @@ function renderReportView(){
       <select id="rep-site"><option value="">${esc(d.repAllSites)}</option>${sites.map(s=>`<option value="${esc(s)}"${reportFilters.site===s?" selected":""}>${esc(s)}</option>`).join("")}</select>
     </div>
     <div class="report-filters-grid2">
-      <div class="date-chip-box">
-        <span class="date-chip-lbl">${esc(d.repFrom)}</span>
-        <input type="date" id="rep-from" lang="en-GB" dir="ltr" value="${esc(reportFilters.from)}" aria-label="${esc(d.repFrom)}"/>
-      </div>
-      <div class="date-chip-box">
-        <span class="date-chip-lbl">${esc(d.repTo)}</span>
-        <input type="date" id="rep-to" lang="en-GB" dir="ltr" value="${esc(reportFilters.to)}" aria-label="${esc(d.repTo)}"/>
-      </div>
+      <div class="date-chip-box"><span class="date-chip-lbl">${esc(d.repFrom)}</span><input type="date" id="rep-from" lang="en-GB" dir="ltr" value="${esc(reportFilters.from)}"/></div>
+      <div class="date-chip-box"><span class="date-chip-lbl">${esc(d.repTo)}</span><input type="date" id="rep-to" lang="en-GB" dir="ltr" value="${esc(reportFilters.to)}"/></div>
       <select id="rep-pay-filter"><option value="">${esc(d.repPayAll)}</option><option value="paid_full"${reportFilters.payFilter==="paid_full"?" selected":""}>${esc(d.repPayPaidFull)}</option><option value="partial"${reportFilters.payFilter==="partial"?" selected":""}>${esc(d.repPayPartial)}</option><option value="none"${reportFilters.payFilter==="none"?" selected":""}>${esc(d.repPayNone)}</option><option value="has_rem"${reportFilters.payFilter==="has_rem"?" selected":""}>${esc(d.repPayHasRem)}</option></select>
       <button type="button" id="btn-rep-clear" class="btn btn-secondary btn-sm">${esc(d.clearFilters)}</button>
     </div>
@@ -1494,78 +1211,44 @@ function renderReportView(){
     </div>
     ${tabBodyHtml}
   `;
-
   const bindF=(id,key)=>{const el=$(id);if(el)el.onchange=()=>{reportFilters[key]=el.value;renderReportView();};};
-  bindF("rep-year","year");bindF("rep-status","status");bindF("rep-system","system");
-  bindF("rep-site","site");bindF("rep-from","from");bindF("rep-to","to");bindF("rep-pay-filter","payFilter");
+  bindF("rep-year","year");bindF("rep-status","status");bindF("rep-system","system");bindF("rep-site","site");bindF("rep-from","from");bindF("rep-to","to");bindF("rep-pay-filter","payFilter");
   $("btn-rep-clear").onclick=()=>{reportFilters={year:"",status:"",system:"",site:"",payFilter:"",from:"",to:""};renderReportView();};
   $("report-view-body").querySelectorAll("[data-rtab]").forEach(b=>b.onclick=()=>{reportTab=b.dataset.rtab;renderReportView();});
-  $("report-view-body").querySelectorAll("[data-open-id]").forEach(el=>el.onclick=()=>{
-    const found=activeLogs().find(x=>x.id===el.dataset.openId);
-    if(found)openViewModal(found);
-  });
+  $("report-view-body").querySelectorAll("[data-open-id]").forEach(el=>el.onclick=()=>{const found=activeLogs().find(x=>x.id===el.dataset.openId);if(found)openViewModal(found);});
   refreshIcons();
 }
 
 $("btn-report-csv").onclick=()=>{
-  const list=getFilteredReportLogs();
-  if(!list.length)return showAlert(t().noPdfData,"error");
-  const d=t();
-  const headers=[d.repColTitle,d.repColSite,d.repColDate,d.lblSystem,d.lblBrand,d.repColStatus,d.repColFee,d.repColPaid,d.repColRem,d.repColMat];
-  const csvEsc=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const lines=[headers.map(csvEsc).join(",")];
-  list.forEach(l=>{
-    const pay=getLogPaymentSummary(l,lang);
-    lines.push([l.title,l.site,fmtDate(l.date),trSys(l.system),l.brand||"",trSt(l.status),formatFeeDisplay(l)||"",pay.paidText,pay.remText,(l.materials||"").replace(/\r?\n/g," ")].map(csvEsc).join(","));
-  });
-  const blob=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv;charset=utf-8;"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");a.href=url;a.download=`report-automation-${todayISO()}.csv`;a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),3000);
-  showAlert(d.repCsvSaved);
+  const list=getFilteredReportLogs();if(!list.length)return showAlert(t().noPdfData,"error");
+  const d=t(),headers=[d.repColTitle,d.repColSite,d.repColDate,d.lblSystem,d.lblBrand,d.repColStatus,d.repColFee,d.repColPaid,d.repColRem,d.repColMat];
+  const csvEsc=v=>`"${String(v??"").replace(/"/g,'""')}"`,lines=[headers.map(csvEsc).join(",")];
+  list.forEach(l=>{const pay=getLogPaymentSummary(l,lang);lines.push([l.title,l.site,fmtDate(l.date),trSys(l.system),l.brand||"",trSt(l.status),formatFeeDisplay(l)||"",pay.paidText,pay.remText,(l.materials||"").replace(/\r?\n/g," ")].map(csvEsc).join(","));});
+  const blob=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=`report-automation-${todayISO()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);showAlert(d.repCsvSaved);
 };
-
-$("btn-report-to-pdf").onclick=()=>{
-  const list=getFilteredReportLogs();
-  if(!list.length)return showAlert(t().noPdfData,"error");
-  openPdf(list,"report",reportTab);
-};
+$("btn-report-to-pdf").onclick=()=>{const list=getFilteredReportLogs();if(!list.length)return showAlert(t().noPdfData,"error");openPdf(list,"report",reportTab);};
 
 function renderSettingsTabs(){
   const d=t(),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{};
-  setText("settings-view-title",d.settingsTitle);
-  setText("tab-btn-fields",d.tabFields);setText("tab-btn-lists",d.tabLists);setText("tab-btn-contract",d.tabContract);
-  setBtnIcon("btn-reset-settings","rotate-ccw",d.resetSettings,14);
-  setBtnIcon("btn-save-settings","save",d.saveSettings,14);
-
+  setText("settings-view-title",d.settingsTitle);setText("tab-btn-fields",d.tabFields);setText("tab-btn-lists",d.tabLists);setText("tab-btn-contract",d.tabContract);
+  setBtnIcon("btn-reset-settings","rotate-ccw",d.resetSettings,14);setBtnIcon("btn-save-settings","save",d.saveSettings,14);
   $("tab-panel-fields").innerHTML=FIELD_KEYS.map(k=>`<div class="form-group" style="margin-bottom:10px"><label for="set-lbl-${k}">${esc(d[k])}</label><input type="text" id="set-lbl-${k}" class="auto-dir" value="${esc(customLbl[k]||d[k])}"/></div>`).join("");
-
   const listBlock=(items,type,ph,addId,listId)=>items.map((val,idx)=>`<div class="set-list-row" data-type="${type}" data-idx="${idx}"><input type="text" class="auto-dir set-item-inp" value="${esc(val)}"/><button type="button" class="btn btn-danger btn-sm set-item-del" aria-label="${esc(d.delItemBtn)}">${ico("trash-2",14)}</button></div>`).join("")+`<div class="set-add-row"><input type="text" id="${addId}" class="auto-dir" placeholder="${esc(ph)}"/><button type="button" id="${listId}" class="btn btn-primary btn-sm">${btnContent("plus",d.addItemBtn,14)}</button></div>`;
   $("tab-panel-lists").innerHTML=`<div class="set-sec-title">${esc(d.secSystems)}</div><div id="set-sys-list">${listBlock(draftSys,"sys",d.addSystemPh,"new-sys-inp","btn-add-sys")}</div><div class="set-sec-title">${esc(d.secStatuses)}</div><div id="set-st-list">${listBlock(draftSt,"st",d.addStatusPh,"new-st-inp","btn-add-st")}</div>`;
-
   const cField=(id,lbl,val,ph)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><input type="text" id="${id}" class="auto-dir" value="${esc(val||"")}" placeholder="${esc(ph)}"/></div>`;
   const cArea=(id,lbl,val,ph,rows=3)=>`<div class="form-group" style="margin-bottom:10px"><label for="${id}">${esc(lbl)}</label><textarea id="${id}" class="auto-dir" style="min-height:${rows*26}px" placeholder="${esc(ph)}">${esc(val||"")}</textarea></div>`;
-  const showTotalChecked=cfg.showTotal!==false?" checked":"";
   const secLabelsHtml=PDF_SEC_KEYS.map(k=>{const defTitle=d[k.replace("f","lbl")];return `<div class="form-group" style="margin-bottom:8px"><label for="c-sec-${k}">${esc(defTitle)}</label><input type="text" id="c-sec-${k}" class="auto-dir" value="${esc(secLbls[k]||"")}" placeholder="${esc(defTitle)}"/></div>`;}).join("");
-
   $("tab-panel-contract").innerHTML=`
-    <details class="contract-acc" open><summary>${esc(d.cAccHead)}</summary><div class="contract-acc-body">${cField("c-single-title",d.cSingleTitle,cfg.singleTitle,d.contractSingle("{title}"))}${cField("c-all-title",d.cAllTitle,cfg.allTitle,d.contractAll)}${cField("c-sub",d.cSub,cfg.sub,d.contractSub)}${cArea("c-intro",d.cIntro,cfg.intro,d.cIntroPh,2)}${cField("c-total-lbl",d.cTotalLbl,cfg.totalLbl,d.pdfTotalFee)}<label class="check-row" for="c-show-total"><input type="checkbox" id="c-show-total"${showTotalChecked}/><span>${esc(d.cShowTotal)}</span></label></div></details>
+    <details class="contract-acc" open><summary>${esc(d.cAccHead)}</summary><div class="contract-acc-body">${cField("c-single-title",d.cSingleTitle,cfg.singleTitle,d.contractSingle("{title}"))}${cField("c-all-title",d.cAllTitle,cfg.allTitle,d.contractAll)}${cField("c-sub",d.cSub,cfg.sub,d.contractSub)}${cArea("c-intro",d.cIntro,cfg.intro,d.cIntroPh,2)}${cField("c-total-lbl",d.cTotalLbl,cfg.totalLbl,d.pdfTotalFee)}<label class="check-row" for="c-show-total"><input type="checkbox" id="c-show-total"${cfg.showTotal!==false?" checked":""}/><span>${esc(d.cShowTotal)}</span></label></div></details>
     <details class="contract-acc"><summary>${esc(d.cAccTerms)}</summary><div class="contract-acc-body">${cField("c-terms-title",d.cTermsTitle,cfg.termsTitle,d.pdfTermsTitle)}${cArea("c-terms-body",d.cTermsBody,cfg.termsBody,d.cTermsBodyPh,4)}${cArea("c-handover",d.cHandover,cfg.handover,d.cHandoverPh,2)}<div class="set-sec-title" style="margin-top:12px">${esc(d.cSecLabelsTitle)}</div><div class="form-grid-2">${secLabelsHtml}</div></div></details>
     <details class="contract-acc"><summary>${esc(d.cAccSign)}</summary><div class="contract-acc-body"><div class="form-grid-2"><div>${cField("c-sign1",d.cSignFirst,cfg.signFirst,d.signFirst)}${cArea("c-sign1-sub",d.cSignFirstSub,cfg.signFirstSub,d.cSignFirstSubPh,2)}</div><div>${cField("c-sign2",d.cSignSecond,cfg.signSecond,d.signSecond)}${cArea("c-sign2-sub",d.cSignSecondSub,cfg.signSecondSub,d.cSignSecondSubPh,2)}</div></div>${cField("c-footer",d.cFooter,cfg.footer,d.pdfFooter)}</div></details>
   `;
-
-  const syncDrafts=()=>{
-    draftSys=[...$("tab-panel-lists").querySelectorAll('[data-type="sys"] .set-item-inp')].map(i=>i.value.trim()).filter(Boolean);
-    draftSt=[...$("tab-panel-lists").querySelectorAll('[data-type="st"] .set-item-inp')].map(i=>i.value.trim()).filter(Boolean);
-  };
+  const syncDrafts=()=>{draftSys=[...$("tab-panel-lists").querySelectorAll('[data-type="sys"] .set-item-inp')].map(i=>i.value.trim()).filter(Boolean);draftSt=[...$("tab-panel-lists").querySelectorAll('[data-type="st"] .set-item-inp')].map(i=>i.value.trim()).filter(Boolean);};
   $("tab-panel-lists").onclick=ev=>{
     const delBtn=ev.target.closest(".set-item-del");
     if(delBtn){syncDrafts();const row=delBtn.closest(".set-list-row"),idx=Number(row.dataset.idx);if(row.dataset.type==="sys")draftSys.splice(idx,1);else draftSt.splice(idx,1);renderSettingsTabs();return;}
-    if(ev.target.closest("#btn-add-sys")||ev.target.closest("#btn-add-st")){
-      syncDrafts();
-      const isSys=Boolean(ev.target.closest("#btn-add-sys")),v=$(isSys?"new-sys-inp":"new-st-inp").value.trim();
-      if(v){(isSys?draftSys:draftSt).push(v);renderSettingsTabs();}
-    }
+    if(ev.target.closest("#btn-add-sys")||ev.target.closest("#btn-add-st")){syncDrafts();const isSys=Boolean(ev.target.closest("#btn-add-sys")),v=$(isSys?"new-sys-inp":"new-st-inp").value.trim();if(v){(isSys?draftSys:draftSt).push(v);renderSettingsTabs();}}
   };
   refreshIcons();
 }
@@ -1574,150 +1257,99 @@ $("view-settings").querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=()=>{
   $("view-settings").querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
   ["fields","lists","contract"].forEach(p=>$("tab-panel-"+p).classList.toggle("hidden",p!==btn.dataset.tab));
 });
-
 $("btn-save-settings").onclick=()=>{
-  const lblMap={};
-  FIELD_KEYS.forEach(k=>{const v=$("set-lbl-"+k)?.value.trim();if(v&&v!==t()[k])lblMap[k]=v;});
-  localStorage.setItem(KEYS.labels,JSON.stringify(lblMap));
+  const lblMap={};FIELD_KEYS.forEach(k=>{const v=$("set-lbl-"+k)?.value.trim();if(v&&v!==t()[k])lblMap[k]=v;});localStorage.setItem(KEYS.labels,JSON.stringify(lblMap));
   const readRows=tp=>[...$("tab-panel-lists").querySelectorAll(`[data-type="${tp}"] .set-item-inp`)].map(i=>i.value.trim()).filter(Boolean);
   const sysRows=readRows("sys"),stRows=readRows("st"),addS=$("new-sys-inp")?.value.trim(),addT=$("new-st-inp")?.value.trim();
   if(addS)sysRows.push(addS);if(addT)stRows.push(addT);
-  saveManagedList(KEYS.sysList,sysRows.length?sysRows:[...DEFAULT_SYSTEMS]);
-  saveManagedList(KEYS.stList,stRows.length?stRows:[...DEFAULT_STATUSES]);
-  const secLabels={};
-  PDF_SEC_KEYS.forEach(k=>{const v=$("c-sec-"+k)?.value.trim();if(v)secLabels[k]=v;});
+  saveManagedList(KEYS.sysList,sysRows.length?sysRows:[...DEFAULT_SYSTEMS]);saveManagedList(KEYS.stList,stRows.length?stRows:[...DEFAULT_STATUSES]);
+  const secLabels={};PDF_SEC_KEYS.forEach(k=>{const v=$("c-sec-"+k)?.value.trim();if(v)secLabels[k]=v;});
   localStorage.setItem(KEYS.contract,JSON.stringify({
-    singleTitle:$("c-single-title")?.value.trim()||"",allTitle:$("c-all-title")?.value.trim()||"",
-    sub:$("c-sub")?.value.trim()||"",intro:$("c-intro")?.value.trim()||"",
-    totalLbl:$("c-total-lbl")?.value.trim()||"",showTotal:$("c-show-total")?$("c-show-total").checked:true,
-    termsTitle:$("c-terms-title")?.value.trim()||"",termsBody:$("c-terms-body")?.value.trim()||"",
-    handover:$("c-handover")?.value.trim()||"",secLabels,
-    signFirst:$("c-sign1")?.value.trim()||"",signFirstSub:$("c-sign1-sub")?.value.trim()||"",
-    signSecond:$("c-sign2")?.value.trim()||"",signSecondSub:$("c-sign2-sub")?.value.trim()||"",
-    footer:$("c-footer")?.value.trim()||""
+    singleTitle:$("c-single-title")?.value.trim()||"",allTitle:$("c-all-title")?.value.trim()||"",sub:$("c-sub")?.value.trim()||"",intro:$("c-intro")?.value.trim()||"",
+    totalLbl:$("c-total-lbl")?.value.trim()||"",showTotal:$("c-show-total")?$("c-show-total").checked:true,termsTitle:$("c-terms-title")?.value.trim()||"",
+    termsBody:$("c-terms-body")?.value.trim()||"",handover:$("c-handover")?.value.trim()||"",secLabels,signFirst:$("c-sign1")?.value.trim()||"",
+    signFirstSub:$("c-sign1-sub")?.value.trim()||"",signSecond:$("c-sign2")?.value.trim()||"",signSecondSub:$("c-sign2-sub")?.value.trim()||"",footer:$("c-footer")?.value.trim()||""
   }));
   refreshLiveViews();showAlert(t().settingsSaved);
 };
-
-$("btn-reset-settings").onclick=()=>{
-  [KEYS.labels,KEYS.sysList,KEYS.stList,KEYS.contract].forEach(k=>localStorage.removeItem(k));
-  draftSys=[...DEFAULT_SYSTEMS];draftSt=[...DEFAULT_STATUSES];
-  renderSettingsTabs();refreshLiveViews();showAlert(t().settingsReset);
-};
+$("btn-reset-settings").onclick=()=>{[KEYS.labels,KEYS.sysList,KEYS.stList,KEYS.contract].forEach(k=>localStorage.removeItem(k));draftSys=[...DEFAULT_SYSTEMS];draftSt=[...DEFAULT_STATUSES];renderSettingsTabs();refreshLiveViews();showAlert(t().settingsReset);};
 
 function applyLang(){
-  document.documentElement.lang=lang;document.documentElement.dir="rtl";document.title=t().docTitle;
-  const d=t();
+  document.documentElement.lang=lang;document.documentElement.dir="rtl";document.title=t().docTitle;const d=t();
   document.querySelectorAll(".js-lang").forEach(b=>{b.innerHTML=btnContent("globe",d.langBtn,14);});
-  setText("bnav-lbl-home",d.bnavHome);setText("bnav-lbl-report",d.bnavReport);
-  setText("bnav-lbl-settings",d.bnavSettings);setText("bnav-lbl-account",d.bnavAccount);
-  setText("account-view-title",d.accountViewTitle);setText("account-lbl",d.accountLbl);
-  setText("account-pref-lbl",d.accountPrefLbl);setText("account-trash-lbl",d.accountTrashLbl);
-  setBtnIcon("btn-open-password","key-round",d.passBtn,14);
-  setText("password-modal-title",d.passTitle);setText("lbl-cur-pass",d.lblCurPass);
-  setText("lbl-new-pass",d.lblNewPass);setText("lbl-confirm-pass",d.lblConfirmPass);
+  setText("bnav-lbl-home",d.bnavHome);setText("bnav-lbl-report",d.bnavReport);setText("bnav-lbl-settings",d.bnavSettings);setText("bnav-lbl-account",d.bnavAccount);
+  setText("account-view-title",d.accountViewTitle);setText("account-lbl",d.accountLbl);setText("account-pref-lbl",d.accountPrefLbl);setText("account-trash-lbl",d.accountTrashLbl);
+  setBtnIcon("btn-open-password","key-round",d.passBtn,14);setText("password-modal-title",d.passTitle);setText("lbl-cur-pass",d.lblCurPass);setText("lbl-new-pass",d.lblNewPass);setText("lbl-confirm-pass",d.lblConfirmPass);
   setBtnIcon("btn-save-password","save",d.savePass,14);setText("btn-cancel-password",d.cancel);
-  setText("login-title",d.loginTitle);setText("login-sub",d.loginSub);
-  setText("lbl-login-email",d.loginEmail);setText("lbl-login-pass",d.loginPass);
-  setBtnIcon("login-btn","log-in",d.loginBtn,15);
-  $("btn-toggle-filter").setAttribute("aria-label",d.filterAria);$("btn-toggle-filter").title=d.filterAria;
-  $("bnav-add").setAttribute("aria-label",d.addAria);$("bnav-add").title=d.addAria;
-  setText("trash-modal-title",d.trashTitle);updateTrashCount();
-  setBtnIcon("btn-logout","log-out",d.logout,14);
-  setText("lbl-dual-usd",d.curDollar);setText("lbl-dual-iqd",d.curDinar);
-  setText("lbl-paid-title",d.lblPaid);setText("lbl-rem-title",d.lblRem);
-  setBtnIcon("btn-confirm-add-paid","check",d.addPaidBtn,13);$("paid-add-input").placeholder=d.paidPh;
-  $("f-amount-usd").placeholder=d.fDualUsdPh;$("f-amount-iqd").placeholder=d.fDualIqdPh;
+  setText("login-title",d.loginTitle);setText("login-sub",d.loginSub);setText("lbl-login-email",d.loginEmail);setText("lbl-login-pass",d.loginPass);setBtnIcon("login-btn","log-in",d.loginBtn,15);
+  $("btn-toggle-filter").setAttribute("aria-label",d.filterAria);$("btn-toggle-filter").title=d.filterAria;$("bnav-add").setAttribute("aria-label",d.addAria);$("bnav-add").title=d.addAria;
+  setText("trash-modal-title",d.trashTitle);updateTrashCount();setBtnIcon("btn-logout","log-out",d.logout,14);
+  setText("lbl-dual-usd",d.curDollar);setText("lbl-dual-iqd",d.curDinar);setText("lbl-paid-title",d.lblPaid);setText("lbl-rem-title",d.lblRem);
+  setBtnIcon("btn-confirm-add-paid","check",d.addPaidBtn,13);$("paid-add-input").placeholder=d.paidPh;$("f-amount-usd").placeholder=d.fDualUsdPh;$("f-amount-iqd").placeholder=d.fDualIqdPh;
   $("search-input").placeholder=d.searchPh;setText("btn-clear-filters",d.clearFilters);
   const phMap={"f-title":d.fTitlePh,"f-site":d.fSitePh,"f-brand":d.fBrandPh,"f-materials":d.fMaterialsPh,"f-details":d.fDetailsPh,"f-solution":d.fSolutionPh,"f-notes":d.fNotesPh};
   Object.entries(phMap).forEach(([id,v])=>{if($(id))$(id).placeholder=v;});
   setText("btn-cancel-modal",d.cancel);setBtnIcon("btn-save-log","cloud-upload",d.save,15);
   setBtnIcon("btn-view-pdf","file-down",d.btnPdf,14);setBtnIcon("btn-view-edit","pencil",d.btnEdit,14);setBtnIcon("btn-view-delete","trash-2",d.btnDel,14);
-  setText("pdf-modal-title",d.pdfModalTitle);
-  setBtnIcon("btn-download-pdf","download",d.pdfDownload,14);setBtnIcon("btn-share-pdf","share-2",d.pdfShare,14);setBtnIcon("btn-print-pdf","printer",d.pdfPrint,14);
+  setText("pdf-modal-title",d.pdfModalTitle);setBtnIcon("btn-download-pdf","download",d.pdfDownload,14);setBtnIcon("btn-share-pdf","share-2",d.pdfShare,14);setBtnIcon("btn-print-pdf","printer",d.pdfPrint,14);
   if(!$("login-error").classList.contains("hidden"))setText("login-error",d.loginErr);
   applyTheme();refreshLiveViews();refreshIcons();
 }
-
 document.querySelectorAll(".js-lang").forEach(b=>b.onclick=()=>{lang=lang==="ckb"?"ar":"ckb";pdfLang=lang;localStorage.setItem(KEYS.lang,lang);applyLang();});
 
 $("login-form").addEventListener("submit",async e=>{
-  e.preventDefault();$("login-error").classList.add("hidden");
-  const btn=$("login-btn");setBtn(btn,t().loginWait,true);
+  e.preventDefault();$("login-error").classList.add("hidden");const btn=$("login-btn");setBtn(btn,t().loginWait,true);
   try{await signInWithEmailAndPassword(auth,$("login-email").value.trim(),$("login-password").value);}
   catch{setText("login-error",t().loginErr);$("login-error").classList.remove("hidden");}
   finally{setBtn(btn,t().loginBtn,false,"log-in");}
 });
 $("btn-logout").onclick=async()=>{await signOut(auth);};
 
-function renderSkeletons(){
-  $("logs-container").innerHTML=[0,1,2].map(i=>`<div class="skeleton-card" style="animation-delay:${i*80}ms" aria-hidden="true"><div class="skel-head">${logoHtml("22px","skel-logo")}<div class="skel-line skel-title"></div></div><div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div></div></div>`).join("");
-}
-
+function renderSkeletons(){$("logs-container").innerHTML=[0,1,2].map(i=>`<div class="skeleton-card" style="animation-delay:${i*80}ms" aria-hidden="true"><div class="skel-head">${logoHtml("22px","skel-logo")}<div class="skel-line skel-title"></div></div><div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div></div></div>`).join("");}
 async function purgeExpiredTrash(list){
+  if(!navigator.onLine)return;
   const now=Date.now();
-  for(const item of list){
-    if(item.deletedAt&&(now-item.deletedAt>=TRASH_MS)&&!purgedIds.has(item.id)){
-      purgedIds.add(item.id);
-      try{await deleteDoc(doc(db,"automation_logs",item.id));}catch(err){purgedIds.delete(item.id);console.error(err);}
-    }
-  }
+  for(const item of list){if(item.deletedAt&&(now-item.deletedAt>=TRASH_MS)&&!purgedIds.has(item.id)){purgedIds.add(item.id);try{await deleteDoc(doc(db,"automation_logs",item.id));}catch(err){purgedIds.delete(item.id);console.error(err);}}}
 }
-
 function renderStatusTabs(){
   const act=activeLogs(),selectedSt=$("filter-status").value,d=t();
   const extraStatuses=[...new Set(act.map(l=>l.status).filter(Boolean).filter(s=>!getStatuses().includes(s)))];
-  const allStList=[...getStatuses(),...extraStatuses];
   const allTab=`<button type="button" role="tab" aria-selected="${selectedSt===""}" class="status-tab${selectedSt===""?" active":""}" data-st=""><span>${esc(d.tabAll)}</span><span class="status-tab-count">${act.length}</span></button>`;
-  const stTabs=allStList.map(st=>{
-    const cnt=act.filter(l=>l.status===st).length;
-    return `<button type="button" role="tab" aria-selected="${selectedSt===st}" class="status-tab${selectedSt===st?" active":""}" data-st="${esc(st)}"><span class="auto-dir">${esc(trSt(st))}</span><span class="status-tab-count">${cnt}</span></button>`;
-  }).join("");
+  const stTabs=[...getStatuses(),...extraStatuses].map(st=>`<button type="button" role="tab" aria-selected="${selectedSt===st}" class="status-tab${selectedSt===st?" active":""}" data-st="${esc(st)}"><span class="auto-dir">${esc(trSt(st))}</span><span class="status-tab-count">${act.filter(l=>l.status===st).length}</span></button>`).join("");
   $("status-tabs-bar").innerHTML=allTab+stTabs;
 }
-
-$("status-tabs-bar").addEventListener("click",e=>{
-  const tab=e.target.closest(".status-tab");if(!tab)return;
-  $("filter-status").value=tab.dataset.st||"";
-  syncSearchAndFilterUI();renderStatsAndLogs();
-});
-
+$("status-tabs-bar").addEventListener("click",e=>{const tab=e.target.closest(".status-tab");if(!tab)return;$("filter-status").value=tab.dataset.st||"";syncSearchAndFilterUI();renderStatsAndLogs();});
 function renderStatsAndLogs(){updateTrashCount();renderStatusTabs();renderLogs();}
 
 onAuthStateChanged(auth,user=>{
   if(user){
     $("login-screen").classList.add("hidden");$("app-screen").classList.remove("hidden");
-    setText("user-email-display",user.email);switchView(currentView);renderSkeletons();refreshIcons();
-    unsub=onSnapshot(query(logsRef,orderBy("createdAt","desc")),snap=>{
+    setText("user-email-display",user.email);switchView(currentView);renderSkeletons();syncOnlineBadge();refreshIcons();
+    unsub=onSnapshot(query(logsRef,orderBy("createdAt","desc")),{includeMetadataChanges:true},snap=>{
       allLogs=snap.docs.map(d=>({id:d.id,...d.data()}));
       purgeExpiredTrash(trashLogs());populateSelects();renderStatsAndLogs();
       if(!$("trash-modal").classList.contains("hidden"))renderTrashModal();
       if(currentView==="report")renderReportView();
-      if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
-        const upd=activeLogs().find(x=>x.id===activeViewLogId);if(upd)openViewModal(upd);else closeViewModal();
-      }
+      if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){const upd=activeLogs().find(x=>x.id===activeViewLogId);if(upd)openViewModal(upd);else closeViewModal();}
     },err=>{
       console.error(err);
+      if(!navigator.onLine&&allLogs.length)return;
       showAlert(err.code==="permission-denied"?t().permErr:t().connErr+err.message,"error");
       $("logs-container").innerHTML=`<div class="empty-state">${esc(t().loadErr)}</div>`;
     });
   }else{
-    closePasswordModal();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();
-    currentView="home";
+    closePasswordModal();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();currentView="home";
     $("app-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");
   }
 });
 
 const getFiltered=()=>{
-  const q=$("search-input").value.trim().toLowerCase();
-  const sys=$("filter-system").value,st=$("filter-status").value,yr=$("filter-year").value;
+  const q=$("search-input").value.trim().toLowerCase(),sys=$("filter-system").value,st=$("filter-status").value,yr=$("filter-year").value;
   return activeLogs().filter(l=>{
-    if(sys&&l.system!==sys)return false;
-    if(st&&l.status!==st)return false;
-    if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
+    if(sys&&l.system!==sys)return false;if(st&&l.status!==st)return false;if(yr&&!(l.date||"").startsWith(yr+"-"))return false;
     if(!q)return true;
     const payCkb=getLogPaymentSummary(l,"ckb").fullText,payAr=getLogPaymentSummary(l,"ar").fullText;
-    return [l.title,l.site,l.brand,formatFeeDisplay(l,"ckb"),formatFeeDisplay(l,"ar"),payCkb,payAr,l.payment,l.materials,l.details,l.solution,l.notes,l.date,fmtDate(l.date),trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
+    return[l.title,l.site,l.brand,formatFeeDisplay(l,"ckb"),formatFeeDisplay(l,"ar"),payCkb,payAr,l.payment,l.materials,l.details,l.solution,l.notes,l.date,fmtDate(l.date),trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
   });
 };
 const metaPills=l=>`<span class="meta-pill auto-dir">${ico("map-pin",12)} ${esc(l.site)}</span><span class="meta-pill">${ico("calendar",12)} ${dateTag(l.date)}</span><span class="meta-pill auto-dir">${ico("cpu",12)} ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">${ico("wrench",12)} ${esc(l.brand)}</span>`:""}`;
@@ -1726,16 +1358,11 @@ function renderLogs(){
   const list=getFiltered(),d=t(),act=activeLogs();
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(act.length?d.emptyFilter:d.emptyAll)}</div>`;return;}
   $("logs-container").innerHTML=list.map((l,idx)=>{
-    const feeTxt=formatFeeDisplay(l,lang);
-    const pay=getLogPaymentSummary(l,lang);
-    const flags=[];
+    const feeTxt=formatFeeDisplay(l,lang),pay=getLogPaymentSummary(l,lang),flags=[];
     if(feeTxt)flags.push(`<span class="mini-flag" dir="auto">${ico("wallet",11)} ${esc(feeTxt)}</span>`);
     if(feeTxt||pay.hasPaid||pay.legacyText){
       if(pay.legacyText)flags.push(`<span class="mini-flag" dir="auto">${ico("credit-card",11)} ${esc(pay.legacyText)}</span>`);
-      else{
-        flags.push(`<span class="mini-flag ${pay.hasPaid?"mini-flag-green":"mini-flag-red"}" dir="auto">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span>`);
-        if(pay.hasRem)flags.push(`<span class="mini-flag mini-flag-red" dir="auto">${esc(d.lblRem)}: ${esc(pay.remText)}</span>`);
-      }
+      else{flags.push(`<span class="mini-flag ${pay.hasPaid?"mini-flag-green":"mini-flag-red"}" dir="auto">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span>`);if(pay.hasRem)flags.push(`<span class="mini-flag mini-flag-red" dir="auto">${esc(d.lblRem)}: ${esc(pay.remText)}</span>`);}
     }
     if(l.materials)flags.push(`<span class="mini-flag" dir="auto">${ico("package",11)} ${esc(d.flagMaterials)}</span>`);
     if(l.details)flags.push(`<span class="mini-flag" dir="auto">${ico("file-text",11)} ${esc(d.flagDetails)}</span>`);
@@ -1747,27 +1374,16 @@ function renderLogs(){
 }
 
 function openViewModal(l){
-  activeViewLogId=l.id;setText("view-modal-title",l.title||t().viewModalTitle);
-  const d=t();
-  const feeTxt=formatFeeDisplay(l,lang);
-  const pay=getLogPaymentSummary(l,lang);
+  activeViewLogId=l.id;setText("view-modal-title",l.title||t().viewModalTitle);const d=t(),feeTxt=formatFeeDisplay(l,lang),pay=getLogPaymentSummary(l,lang);
   const sec=(ok,color,iconName,lbl,body)=>ok?`<div class="detail-section"${color?` style="border-right-color:${color}"`:""}><strong${color?` style="color:${color}"`:""}>${iconName?ico(iconName,13):""}${esc(lbl)}:</strong><span class="auto-dir">${body}</span></div>`:"";
-
   let payHtml="";
-  if(pay.legacyText){
-    payHtml=`\n${esc(fieldLabel("fPayment"))}: ${esc(pay.legacyText)}`;
-  }else if(feeTxt||pay.hasPaid){
-    payHtml=`<div class="detail-pay-pills"><span class="detail-pay-pill ${pay.hasPaid?"pay-val-green":"pay-val-red"}">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span><span class="detail-pay-pill ${pay.hasRem?"pay-val-red":"pay-val-green"}">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`;
-  }
-  const finBody=`${esc(feeTxt||"-")}${payHtml}`;
-
-  $("view-modal-body").innerHTML=`<div class="detail-meta"><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span>${metaPills(l)}</div>`+sec(feeTxt||pay.hasPaid||pay.legacyText,"var(--accent)","wallet",fieldLabel("fAmount"),finBody)+sec(l.materials,"var(--purple)","package",fieldLabel("fMaterials"),esc(l.materials))+sec(l.details,"","file-text",fieldLabel("fDetails"),esc(l.details))+sec(l.solution,"var(--green)","check-circle-2",fieldLabel("fSolution"),esc(l.solution))+sec(l.notes,"var(--cyan)","sticky-note",fieldLabel("fNotes"),esc(l.notes));
-  $("view-modal").classList.remove("hidden");
-  refreshIcons();
+  if(pay.legacyText)payHtml=`\n${esc(fieldLabel("fPayment"))}: ${esc(pay.legacyText)}`;
+  else if(feeTxt||pay.hasPaid)payHtml=`<div class="detail-pay-pills"><span class="detail-pay-pill ${pay.hasPaid?"pay-val-green":"pay-val-red"}">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span><span class="detail-pay-pill ${pay.hasRem?"pay-val-red":"pay-val-green"}">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`;
+  $("view-modal-body").innerHTML=`<div class="detail-meta"><span class="badge ${SC[l.status]||"status-progress"}">${esc(trSt(l.status))}</span>${metaPills(l)}</div>`+sec(feeTxt||pay.hasPaid||pay.legacyText,"var(--accent)","wallet",fieldLabel("fAmount"),`${esc(feeTxt||"-")}${payHtml}`)+sec(l.materials,"var(--purple)","package",fieldLabel("fMaterials"),esc(l.materials))+sec(l.details,"","file-text",fieldLabel("fDetails"),esc(l.details))+sec(l.solution,"var(--green)","check-circle-2",fieldLabel("fSolution"),esc(l.solution))+sec(l.notes,"var(--cyan)","sticky-note",fieldLabel("fNotes"),esc(l.notes));
+  $("view-modal").classList.remove("hidden");refreshIcons();
 }
 function closeViewModal(){activeViewLogId=null;$("view-modal").classList.add("hidden");}
 $("btn-close-view").onclick=closeViewModal;$("view-modal").addEventListener("click",e=>{if(e.target===$("view-modal"))closeViewModal();});
-
 const activeLog=()=>activeLogs().find(x=>x.id===activeViewLogId);
 $("btn-view-pdf").onclick=()=>{const l=activeLog();if(l){closeViewModal();openPdf([l],"single");}};
 $("btn-view-edit").onclick=()=>{const l=activeLog();if(l){closeViewModal();openModal(l);}};
@@ -1779,10 +1395,7 @@ $("btn-view-delete").onclick=async()=>{
 function renderTrashModal(){
   const d=t(),list=trashLogs().filter(l=>Date.now()-(l.deletedAt||0)<TRASH_MS);
   if(!list.length){$("trash-modal-body").innerHTML=`<div class="empty-state">${esc(d.trashEmpty)}</div>`;return;}
-  $("trash-modal-body").innerHTML=list.map(l=>{
-    const rem=Math.max(1,Math.ceil((TRASH_MS-(Date.now()-l.deletedAt))/(24*60*60*1000)));
-    return `<div class="trash-card" data-id="${esc(l.id)}"><div class="trash-top"><strong class="auto-dir">${esc(l.title)}</strong><span class="trash-days">${esc(d.trashDays(rem))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="trash-actions"><button type="button" class="btn btn-primary btn-sm trash-restore">${btnContent("rotate-ccw",d.restoreBtn,13)}</button><button type="button" class="btn btn-danger btn-sm trash-perm-del">${btnContent("trash-2",d.permDelBtn,13)}</button></div></div>`;
-  }).join("");
+  $("trash-modal-body").innerHTML=list.map(l=>{const rem=Math.max(1,Math.ceil((TRASH_MS-(Date.now()-l.deletedAt))/(24*60*60*1000)));return `<div class="trash-card" data-id="${esc(l.id)}"><div class="trash-top"><strong class="auto-dir">${esc(l.title)}</strong><span class="trash-days">${esc(d.trashDays(rem))}</span></div><div class="log-meta">${metaPills(l)}</div><div class="trash-actions"><button type="button" class="btn btn-primary btn-sm trash-restore">${btnContent("rotate-ccw",d.restoreBtn,13)}</button><button type="button" class="btn btn-danger btn-sm trash-perm-del">${btnContent("trash-2",d.permDelBtn,13)}</button></div></div>`;}).join("");
   refreshIcons();
 }
 $("btn-open-trash").onclick=()=>{renderTrashModal();$("trash-modal").classList.remove("hidden");};
@@ -1795,71 +1408,38 @@ $("trash-modal-body").addEventListener("click",async e=>{
 });
 
 const onFilterChange=()=>{syncSearchAndFilterUI();renderStatsAndLogs();};
-$("search-input").addEventListener("input",onFilterChange);
-$("filter-system").addEventListener("change",onFilterChange);
-$("filter-status").addEventListener("change",onFilterChange);
-$("filter-year").addEventListener("change",onFilterChange);
-$("btn-clear-filters").onclick=()=>{
-  $("filter-system").value=$("filter-status").value=$("filter-year").value="";
-  onFilterChange();
-};
+$("search-input").addEventListener("input",onFilterChange);$("filter-system").addEventListener("change",onFilterChange);$("filter-status").addEventListener("change",onFilterChange);$("filter-year").addEventListener("change",onFilterChange);
+$("btn-clear-filters").onclick()=>{$("filter-system").value=$("filter-status").value=$("filter-year").value="";onFilterChange();};
 
 function openModal(l=null){
-  populateSelects();applyFormFieldLabels();setText("modal-title",l?t().modalEdit:t().modalAdd);
-  $("edit-id").value=l?l.id:"";
-  if(l){
-    FIELDS.forEach(f=>$("f-"+f).value=f==="date"?fmtDate(l.date||todayISO()):(l[f]||""));
-    const systems=getSystems(),statuses=getStatuses();
-    $("f-system").value=systems.includes(l.system)?l.system:(systems[0]||"PLC");
-    $("f-status").value=statuses.includes(l.status)?l.status:(statuses[0]||"تەواوبوو");
-    setAmountFormValues(l);
-  }else{
-    $("log-form").reset();$("f-date").value=todayISO();
-    $("f-system").value=getSystems()[0]||"PLC";$("f-status").value=getStatuses()[0]||"تەواوبوو";
-    setAmountFormValues(null);
-  }
-  $("log-modal").classList.remove("hidden");
-  refreshIcons();
+  populateSelects();applyFormFieldLabels();setText("modal-title",l?t().modalEdit:t().modalAdd);$("edit-id").value=l?l.id:"";
+  if(l){FIELDS.forEach(f=>$("f-"+f).value=f==="date"?fmtDate(l.date||todayISO()):(l[f]||""));const systems=getSystems(),statuses=getStatuses();$("f-system").value=systems.includes(l.system)?l.system:(systems[0]||"PLC");$("f-status").value=statuses.includes(l.status)?l.status:(statuses[0]||"تەواوبوو");setAmountFormValues(l);}
+  else{$("log-form").reset();$("f-date").value=todayISO();$("f-system").value=getSystems()[0]||"PLC";$("f-status").value=getStatuses()[0]||"تەواوبوو";setAmountFormValues(null);}
+  $("log-modal").classList.remove("hidden");refreshIcons();
 }
 const closeModal=()=>$("log-modal").classList.add("hidden");
 $("bnav-add").onclick=()=>openModal();$("btn-close-modal").onclick=$("btn-cancel-modal").onclick=closeModal;
 
 $("log-form").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const btn=$("btn-save-log");setBtn(btn,t().saving,true);
-  const feeItems=readAmountFormValues();
-  const paidSums=getFormPaidSums();
-  const remSums=getRemainingSumsFromData(feeItems,paidSums);
-  const mode=normalizeCurrencyCode($("f-currency-mode").value);
-  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0);
-  const paidTxt=hasPaid?formatMoneyPairText(paidSums,mode,"ckb"):I18N.ckb.nothingPaid;
-  const remTxt=formatMoneyPairText(remSums,mode,"ckb");
-
-  const payload={
-    system:$("f-system").value,status:$("f-status").value,feeItems,
-    amount:feeItems.map(it=>fmtMoney(it.amount,it.currency,"ckb")).join(" + "),
-    paidHistory:[...formPaidHistory],paidAmounts:paidSums,remainingAmounts:remSums,
-    payment:(feeItems.length||hasPaid)?`${I18N.ckb.lblPaid}: ${paidTxt} | ${I18N.ckb.lblRem}: ${remTxt}`:"",
-    updatedAt:Date.now()
-  };
-  FIELDS.forEach(f=>payload[f]=$("f-"+f).value.trim());
-  if(payload.date)payload.date=fmtDate(payload.date);
+  e.preventDefault();const btn=$("btn-save-log");setBtn(btn,t().saving,true);
+  const feeItems=readAmountFormValues(),paidSums=getFormPaidSums(),remSums=getRemainingSumsFromData(feeItems,paidSums),mode=normalizeCurrencyCode($("f-currency-mode").value);
+  const hasPaid=(paidSums.USD>0)||(paidSums.IQD>0),paidTxt=hasPaid?formatMoneyPairText(paidSums,mode,"ckb"):I18N.ckb.nothingPaid,remTxt=formatMoneyPairText(remSums,mode,"ckb");
+  const payload={system:$("f-system").value,status:$("f-status").value,feeItems,amount:feeItems.map(it=>fmtMoney(it.amount,it.currency,"ckb")).join(" + "),paidHistory:[...formPaidHistory],paidAmounts:paidSums,remainingAmounts:remSums,payment:(feeItems.length||hasPaid)?`${I18N.ckb.lblPaid}: ${paidTxt} | ${I18N.ckb.lblRem}: ${remTxt}`:"",updatedAt:Date.now()};
+  FIELDS.forEach(f=>payload[f]=$("f-"+f).value.trim());if(payload.date)payload.date=fmtDate(payload.date);
   const id=$("edit-id").value;
   try{
-    if(id){await updateDoc(doc(db,"automation_logs",id),payload);showAlert(t().savedEdit);}
-    else{payload.createdAt=Date.now();payload.deletedAt=null;await addDoc(logsRef,payload);showAlert(t().savedNew);}
+    if(id){await updateDoc(doc(db,"automation_logs",id),payload);showAlert(navigator.onLine?t().savedEdit:(lang==="ar"?"تم الحفظ محلياً وسيتم المزامنة عند عودة الإنترنت.":"لە خەزنی ناوخۆیی پاشەکەوت کرا و لەگەڵ هاتنەوەی ئینتەرنێت هاوکات دەبێت."));}
+    else{payload.createdAt=Date.now();payload.deletedAt=null;await addDoc(logsRef,payload);showAlert(navigator.onLine?t().savedNew:(lang==="ar"?"تم الحفظ محلياً وسيتم المزامنة عند عودة الإنترنت.":"لە خەزنی ناوخۆیی پاشەکەوت کرا و لەگەڵ هاتنەوەی ئینتەرنێت هاوکات دەبێت."));}
     populateSelects();closeModal();
   }catch(err){console.error(err);showAlert(t().saveErr+err.message,"error");}
   finally{setBtn(btn,t().save,false,"cloud-upload");}
 });
 
 $("logs-container").addEventListener("click",e=>{const card=e.target.closest(".log-card"),l=card&&activeLogs().find(x=>x.id===card.dataset.id);if(l)openViewModal(l);});
-
 const appendColon=s=>{const tStr=String(s||"").trim();return(!tStr||tStr.endsWith(":")||tStr.endsWith("："))?tStr:`${tStr}:`;};
 
 function renderReportPdfBody(list,section,d){
-  const m=computeReportData(list);
-  const sumsHtml=pair=>`<div>${esc(fmtMoney(pair.USD,"USD",pdfLang))}</div><div>${esc(fmtMoney(pair.IQD,"IQD",pdfLang))}</div>`;
+  const m=computeReportData(list),sumsHtml=pair=>`<div>${esc(fmtMoney(pair.USD,"USD",pdfLang))}</div><div>${esc(fmtMoney(pair.IQD,"IQD",pdfLang))}</div>`;
   if(section==="finance"){
     const debRows=m.debtors.length?m.debtors.map(({log:l,pay})=>`<div class="rep-pdf-row"><span class="auto-dir"><strong>${esc(l.title)}</strong> (${esc(l.site||"")})</span><strong>${esc(d.lblRem)}: ${esc(pay.remText)}</strong></div>`).join(""):`<div class="rep-pdf-row"><span>${esc(d.reportNoItems)}</span></div>`;
     return `<div class="rep-pdf-kpis"><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalFee)}</div><div class="v">${sumsHtml(m.fee)}</div></div><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalPaid)}</div><div class="v">${sumsHtml(m.paid)}</div></div><div class="rep-pdf-kpi"><div class="k">${esc(d.reportTotalRem)}</div><div class="v">${sumsHtml(m.rem)}</div></div><div class="rep-pdf-kpi"><div class="k">${esc(d.repCollectionRate)}</div><div class="v">${d.curDollar}: ${m.rateUsd}%<br>${d.curDinar}: ${m.rateIqd}%</div></div></div><div class="rep-pdf-box"><h3>${esc(d.repDebtorsTitle)} (${m.debtors.length})</h3>${debRows}</div>`;
@@ -1867,8 +1447,7 @@ function renderReportPdfBody(list,section,d){
   if(section==="tech"){
     const siteRows=m.topSites.length?m.topSites.map(([name,info])=>`<div class="rep-pdf-row"><span class="auto-dir">${esc(name)}</span><strong>${info.count}</strong></div>`).join(""):`<div class="rep-pdf-row"><span>-</span></div>`;
     const brandRows=m.topBrands.length?m.topBrands.map(([name,cnt])=>`<div class="rep-pdf-row"><span class="auto-dir">${esc(name)}</span><strong>${cnt}</strong></div>`).join(""):`<div class="rep-pdf-row"><span>-</span></div>`;
-    const matList=list.filter(l=>(l.materials||"").trim());
-    const matRows=matList.length?matList.map(l=>`<tr><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site||"")}</td><td class="auto-dir">${esc(l.materials)}</td></tr>`).join(""):`<tr><td colspan="3" style="text-align:center">${esc(d.reportNoItems)}</td></tr>`;
+    const matList=list.filter(l=>(l.materials||"").trim()),matRows=matList.length?matList.map(l=>`<tr><td><strong class="auto-dir">${esc(l.title)}</strong></td><td class="auto-dir">${esc(l.site||"")}</td><td class="auto-dir">${esc(l.materials)}</td></tr>`).join(""):`<tr><td colspan="3" style="text-align:center">${esc(d.reportNoItems)}</td></tr>`;
     return `<div class="rep-pdf-cols"><div class="rep-pdf-box"><h3>${esc(d.repTopSitesTitle)}</h3>${siteRows}</div><div class="rep-pdf-box"><h3>${esc(d.repBrandStatsTitle)}</h3>${brandRows}</div></div><div class="rep-pdf-box"><h3>${esc(d.pdfMaterials)} (${matList.length})</h3><table class="rep-pdf-table"><thead><tr><th>${esc(d.repColTitle)}</th><th>${esc(d.repColSite)}</th><th>${esc(d.repColMat)}</th></tr></thead><tbody>${matRows}</tbody></table></div>`;
   }
   if(section==="list"){
@@ -1885,30 +1464,12 @@ function renderPdfContent(){
   const d=t(pdfLang),customLbl=loadCustomLabels(),cfg=loadContractCfg(),secLbls=cfg.secLabels||{},
         {list,mode,section}=pdfState,firstTitle=list[0]?.title||"";
   setBtnIcon("btn-pdf-lang","globe",pdfLang==="ar"?d.pdfLangBtn:t("ar").pdfLangBtn,14);
-
   const headerHtml=(title,sub)=>`<div class="pdf-header"><div class="pdf-brand-row"><div class="pdf-logo-box">${logoHtml("22px")}</div><div><h1 class="auto-dir">${esc(title)}</h1>${sub?`<p class="auto-dir">${esc(sub)}</p>`:""}</div></div><div class="pdf-meta-box"><div><strong>${esc(d.pdfDate)}</strong> ${dateTag(todayISO())}</div><div><strong>${esc(d.pdfCount)}</strong> ${list.length}</div></div></div>`;
-
-  if(mode==="report"){
-    const secKey=section||"overview";
-    const repTitle=d.repPdfTitles?.[secKey]||d.reportTitle;
-    $("pdf-paper").innerHTML=headerHtml(repTitle,cfg.sub||d.contractSub)+renderReportPdfBody(list,secKey,d)+`<div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
-    return;
-  }
-
+  if(mode==="report"){const secKey=section||"overview";$("pdf-paper").innerHTML=headerHtml(d.repPdfTitles?.[secKey]||d.reportTitle,cfg.sub||d.contractSub)+renderReportPdfBody(list,secKey,d)+`<div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;return;}
   const title=mode==="single"?(cfg.singleTitle?cfg.singleTitle.replaceAll("{title}",firstTitle):d.contractSingle(firstTitle)):(cfg.allTitle||d.contractAll);
   const lbl=k=>appendColon(secLbls[k]||customLbl[k]||d[k.replace("f","lbl")]);
   const blk=(val,color,key)=>(val&&String(val).trim())?`<div class="pdf-block"${color?` style="border-right-color:${color}"`:""}><strong>${esc(lbl(key))}</strong><span class="auto-dir">${esc(val)}</span></div>`:"";
-
-  const sums=sumFeeByCurrency(list),sumParts=[];
-  if(sums.USD>0)sumParts.push(`<span>${esc(fmtMoney(sums.USD,"USD",pdfLang))}</span>`);
-  if(sums.IQD>0)sumParts.push(`<span>${esc(fmtMoney(sums.IQD,"IQD",pdfLang))}</span>`);
-  const totalLabel=appendColon(cfg.totalLbl||d.pdfTotalFee);
-
-  const introHtml=cfg.intro?`<div class="pdf-intro-box auto-dir">${esc(cfg.intro)}</div>`:"";
-  const summaryHtml=(mode!=="single"&&cfg.showTotal!==false&&sumParts.length)?`<div class="pdf-summary-bar"><span>${esc(totalLabel)}</span>${sumParts.join(" | ")}</div>`:"";
-  const termsHtml=cfg.termsBody?`<div class="pdf-terms-box"><strong class="auto-dir">${esc(appendColon(cfg.termsTitle||d.pdfTermsTitle))}</strong><div class="auto-dir">${esc(cfg.termsBody)}</div></div>`:"";
-  const handoverHtml=cfg.handover?`<div class="pdf-handover-box auto-dir">${esc(cfg.handover)}</div>`:"";
-
+  const sums=sumFeeByCurrency(list),sumParts=[];if(sums.USD>0)sumParts.push(`<span>${esc(fmtMoney(sums.USD,"USD",pdfLang))}</span>`);if(sums.IQD>0)sumParts.push(`<span>${esc(fmtMoney(sums.IQD,"IQD",pdfLang))}</span>`);
   const entriesHtml=list.map((l,i)=>{
     const feeTxt=formatFeeDisplay(l,pdfLang),pay=getLogPaymentSummary(l,pdfLang),fields=[];
     if((l.site||"").trim())fields.push(`<div class="pdf-field"><b>${esc(lbl("fSite"))}</b> <span class="auto-dir">${esc(l.site)}</span></div>`);
@@ -1917,54 +1478,45 @@ function renderPdfContent(){
     if((l.brand||"").trim())fields.push(`<div class="pdf-field"><b>${esc(lbl("fBrand"))}</b> <span class="auto-dir">${esc(l.brand)}</span></div>`);
     if(feeTxt)fields.push(`<div class="pdf-field"><b>${esc(lbl("fAmount"))}</b> <span class="auto-dir">${esc(feeTxt)}</span></div>`);
     if(pay.legacyText)fields.push(`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${esc(pay.legacyText)}</span></div>`);
-    else if(pay.hasPaid||(feeTxt&&pay.hasRem)){
-      const parts=[];
-      if(pay.hasPaid)parts.push(`<span style="color:#047857;font-weight:700">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span>`);
-      if(pay.hasRem)parts.push(`<span style="color:#b91c1c;font-weight:700">${esc(d.lblRem)}: ${esc(pay.remText)}</span>`);
-      fields.push(`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${parts.join(" | ")}</span></div>`);
-    }
+    else if(pay.hasPaid||(feeTxt&&pay.hasRem)){const parts=[];if(pay.hasPaid)parts.push(`<span style="color:#047857;font-weight:700">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span>`);if(pay.hasRem)parts.push(`<span style="color:#b91c1c;font-weight:700">${esc(d.lblRem)}: ${esc(pay.remText)}</span>`);fields.push(`<div class="pdf-field"><b>${esc(lbl("fPayment"))}</b> <span class="auto-dir">${parts.join(" | ")}</span></div>`);}
     const statusBadge=(l.status||"").trim()?`<span class="pdf-status">${esc(trSt(l.status,pdfLang))}</span>`:"";
     return `<div class="pdf-entry"><div class="pdf-entry-head"><div class="pdf-entry-title auto-dir">${list.length>1?i+1+". ":""}${esc(l.title)}</div>${statusBadge}</div>${fields.length?`<div class="pdf-grid">${fields.join("")}</div>`:""}${blk(l.materials,"#6b21a8","fMaterials")}${blk(l.details,"","fDetails")}${blk(l.solution,"#047857","fSolution")}${blk(l.notes,"#5b21b6","fNotes")}</div>`;
   }).join("");
-
-  $("pdf-paper").innerHTML=headerHtml(title,cfg.sub||d.contractSub)+introHtml+summaryHtml+entriesHtml+termsHtml+handoverHtml+`<div class="pdf-sign-grid"><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signFirst||d.signFirst)}</strong>${cfg.signFirstSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signFirstSub)}</div>`:""}</div><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signSecond||d.signSecond)}</strong>${cfg.signSecondSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signSecondSub)}</div>`:""}</div></div><div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
+  $("pdf-paper").innerHTML=headerHtml(title,cfg.sub||d.contractSub)+(cfg.intro?`<div class="pdf-intro-box auto-dir">${esc(cfg.intro)}</div>`:"")+((mode!=="single"&&cfg.showTotal!==false&&sumParts.length)?`<div class="pdf-summary-bar"><span>${esc(appendColon(cfg.totalLbl||d.pdfTotalFee))}</span>${sumParts.join(" | ")}</div>`:"")+entriesHtml+(cfg.termsBody?`<div class="pdf-terms-box"><strong class="auto-dir">${esc(appendColon(cfg.termsTitle||d.pdfTermsTitle))}</strong><div class="auto-dir">${esc(cfg.termsBody)}</div></div>`:"")+(cfg.handover?`<div class="pdf-handover-box auto-dir">${esc(cfg.handover)}</div>`:"")+`<div class="pdf-sign-grid"><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signFirst||d.signFirst)}</strong>${cfg.signFirstSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signFirstSub)}</div>`:""}</div><div class="pdf-sign-box"><strong class="auto-dir">${esc(cfg.signSecond||d.signSecond)}</strong>${cfg.signSecondSub?`<div class="pdf-sign-sub auto-dir">${esc(cfg.signSecondSub)}</div>`:""}</div></div><div class="pdf-footer auto-dir">${esc(cfg.footer||d.pdfFooter)}</div>`;
 }
 
 function openPdf(list,mode,section=null){pdfLang=lang;pdfState={list,mode,section};renderPdfContent();$("pdf-modal").classList.remove("hidden");refreshIcons();}
 $("btn-pdf-lang").onclick=()=>{pdfLang=pdfLang==="ckb"?"ar":"ckb";renderPdfContent();refreshIcons();};
-
 const pdfOpts=fn=>({margin:[10,10,10,10],filename:fn,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}});
 const pdfName=()=>`contract${pdfState?.mode==="single"?`-${fmtDate(pdfState.list[0]?.date)||"job"}`:pdfState?.mode==="report"?`-report-${pdfState.section||"overview"}-${todayISO()}`:`-automation-${todayISO()}`}${pdfLang==="ar"?"-ar":"-ckb"}.pdf`;
 
 $("btn-close-pdf").onclick=()=>$("pdf-modal").classList.add("hidden");
 $("btn-print-pdf").onclick=()=>window.print();
-
 $("btn-download-pdf").onclick=async()=>{
+  if(!window.html2pdf){window.print();return;}
   const btn=$("btn-download-pdf");setBtn(btn,t().pdfDownloading,true);
   try{await html2pdf().set(pdfOpts(pdfName())).from($("pdf-paper")).save();}catch{alert(t().pdfFallback);}finally{setBtn(btn,t().pdfDownload,false,"download");}
 };
-
 $("btn-share-pdf").onclick=async()=>{
   if(!pdfState)return;
+  if(!window.html2pdf){window.print();return;}
   const btn=$("btn-share-pdf");setBtn(btn,t().pdfSharing,true);
   const fileName=pdfName(),d=t(pdfLang),first=pdfState.list[0]||{};
   const summaryText=pdfState.mode==="report"?`${d.repPdfTitles?.[pdfState.section||"overview"]||d.reportTitle} (${pdfState.list.length})`:`${pdfState.mode==="single"?d.contractSingle(first.title||""):d.contractAll}\n${d.pdfSite} ${first.site||""}\n${d.pdfWorkDate} ${fmtDate(first.date)||""}`;
   try{
-    const pdfBlob=await html2pdf().set(pdfOpts(fileName)).from($("pdf-paper")).outputPdf("blob");
-    const file=new File([pdfBlob],fileName,{type:"application/pdf"});
+    const pdfBlob=await html2pdf().set(pdfOpts(fileName)).from($("pdf-paper")).outputPdf("blob"),file=new File([pdfBlob],fileName,{type:"application/pdf"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:fileName,text:summaryText,files:[file]});showAlert(t().pdfShared);}
-    else{
-      const url=URL.createObjectURL(pdfBlob),a=document.createElement("a");a.href=url;a.download=fileName;a.click();
-      setTimeout(()=>URL.revokeObjectURL(url),4000);
-      if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(summaryText).catch(()=>{});
-      alert(t().pdfShareFallback);
-    }
+    else{const url=URL.createObjectURL(pdfBlob),a=document.createElement("a");a.href=url;a.download=fileName;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(summaryText).catch(()=>{});alert(t().pdfShareFallback);}
   }catch(err){if(err?.name!=="AbortError"){try{await html2pdf().set(pdfOpts(fileName)).from($("pdf-paper")).save();}catch{alert(t().pdfFallback);}}}
   finally{setBtn(btn,t().pdfShare,false,"share-2");}
 };
 
 applyLang();
 </script>
-<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script>
+<script>
+if("serviceWorker"in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
 </body>
 </html>
