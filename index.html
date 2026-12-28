@@ -31,6 +31,7 @@
   --wait-fg:#92400e;--wait-bg:rgba(245,158,11,.14);--wait-bd:rgba(245,158,11,.34);
   --pay-fg:#6b21a8;--pay-bg:rgba(147,51,234,.14);--pay-bd:rgba(147,51,234,.35);
   --iss-fg:#b91c1c;--iss-bg:rgba(220,38,38,.12);--iss-bd:rgba(220,38,38,.32);
+  --hero-grad:linear-gradient(155deg,#4c1d95 0%,#6d28d9 52%,#7c3aed 100%);
 }
 body.dark-mode{
   --bg:#120e1f;--surface:#1d1730;--surface-2:#271f40;--border:#3c2f63;--text:#f5f3ff;--muted:#b7add9;
@@ -49,6 +50,7 @@ body.dark-mode{
   --wait-fg:#fbbf24;--wait-bg:rgba(245,158,11,.16);--wait-bd:rgba(245,158,11,.35);
   --pay-fg:#e9d5ff;--pay-bg:rgba(168,85,247,.22);--pay-bd:rgba(192,132,252,.42);
   --iss-fg:#f87171;--iss-bg:rgba(239,68,68,.16);--iss-bd:rgba(239,68,68,.35);
+  --hero-grad:linear-gradient(155deg,#2e1065 0%,#4c1d95 55%,#5b21b6 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 button,a,summary,[role="button"],[role="tab"],.log-card,.bnav-btn,.status-tab,.check-row,.pay-plus-btn,.pay-undo-btn,.search-clear-btn,.icon-circle-btn,.card-menu-btn{-webkit-tap-highlight-color:transparent;user-select:none}
@@ -209,10 +211,50 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .view-head h2{font-size:1.12rem;font-weight:800;color:var(--text)}
 .view-actions{display:flex;gap:8px;flex-wrap:wrap}
 
-.account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.account-box{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.account-lbl{font-size:.78rem;color:var(--muted);font-weight:600}
-.account-val{font-size:.92rem;font-weight:700;color:var(--text);word-break:break-all}
+/* Account Hero Profile */
+.account-shell{max-width:680px;margin:0 auto}
+.profile-hero{
+  background:var(--hero-grad);
+  border-radius:24px 24px 32px 32px;
+  padding:32px 20px 54px;
+  text-align:center;
+  color:#ffffff;
+  box-shadow:0 14px 34px rgba(76,29,149,.26);
+  position:relative;
+  overflow:hidden;
+}
+.profile-hero::before,.profile-hero::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.07);
+}
+.profile-hero::before{width:170px;height:170px;top:-60px;inset-inline-end:-45px}
+.profile-hero::after{width:120px;height:120px;bottom:-35px;inset-inline-start:-30px}
+.profile-avatar{
+  width:92px;height:92px;border-radius:50%;margin:0 auto 14px;
+  background:#ffffff;border:4px solid rgba(255,255,255,.35);
+  box-shadow:0 10px 26px rgba(18,14,31,.28);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;z-index:1;
+}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-name{font-size:1.35rem;font-weight:800;letter-spacing:.1px;position:relative;z-index:1;margin-bottom:2px}
+.profile-role{font-size:.9rem;font-weight:500;color:rgba(255,255,255,.86);position:relative;z-index:1}
+
+.account-stack{
+  position:relative;z-index:2;
+  margin-top:-32px;padding:0 10px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.account-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:15px 16px;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 8px 20px rgba(76,29,149,.07);
+}
+.account-lbl{font-size:.78rem;color:var(--muted);font-weight:700}
+.account-val{font-size:.94rem;font-weight:700;color:var(--text);word-break:break-all}
+.account-logout-btn{
+  margin-top:4px;padding:13px 16px;border-radius:16px;font-size:.96rem;font-weight:700;width:100%;
+  box-shadow:0 6px 16px rgba(220,38,38,.08);
+}
 
 .status-tabs-bar{
   display:flex;align-items:center;gap:8px;overflow-x:auto;
@@ -395,6 +437,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
   .bottom-nav{left:10px;right:10px;border-radius:24px;padding:5px 6px}
   .bnav-btn{font-size:.64rem;padding:5px 2px}
   .bnav-plus{flex:0 0 50px;width:50px;height:50px;transform:translateY(-11px)}
+  .profile-hero{border-radius:0 0 30px 30px;margin:-14px -16px 0;padding:34px 20px 54px}
+  .account-stack{padding:0}
 }
 @media print{body *{visibility:hidden}.bottom-nav,.card-menu-btn,.card-menu-pop{display:none!important}#pdf-paper,#pdf-paper *{visibility:visible;color:#000000!important}#pdf-paper{position:absolute;inset:0;width:100%;padding:0;margin:0;border-radius:0;background:#ffffff!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -420,7 +464,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 </section>
 
 <div id="app-screen" class="hidden">
-  <header>
+  <header id="app-header">
     <div class="top-bar">
       <div id="top-logo-wrap" class="top-logo-wrap" title="تۆماری کاری ئۆتۆمەیشن"><span class="js-logo" data-size="18px"></span></div>
       <div class="top-search-box">
@@ -482,12 +526,13 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
     </section>
 
     <section id="view-account" class="view-panel hidden">
-      <div class="view-card-shell">
-        <div class="view-head">
-          <h2 id="account-view-title">بژاردەکانی هەژمار و سیستەم</h2>
-          <button type="button" id="btn-logout" class="btn btn-danger btn-sm"></button>
+      <div class="account-shell">
+        <div class="profile-hero">
+          <div class="profile-avatar"><span class="js-logo" data-size="38px"></span></div>
+          <div class="profile-name" id="profile-owner-name">شێرزاد ئەبوبەکر</div>
+          <div class="profile-role" id="profile-owner-role">ئەندازیاری ئۆتۆمەیشن</div>
         </div>
-        <div class="account-grid">
+        <div class="account-stack">
           <div class="account-box">
             <span class="account-lbl" id="account-lbl">هەژماری چالاک</span>
             <div class="account-val" id="user-email-display" dir="ltr"></div>
@@ -502,6 +547,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
             <span class="account-lbl" id="account-trash-lbl">سڕدراوەکان</span>
             <button type="button" id="btn-open-trash" class="btn btn-secondary btn-sm"></button>
           </div>
+          <button type="button" id="btn-logout" class="btn btn-danger account-logout-btn"></button>
         </div>
       </div>
     </section>
@@ -864,7 +910,8 @@ const I18N={
   ckb:{
     curDollar:"دۆلار",curDinar:"دینار",curDual:"جووت دراو",tabAll:"هەموو",
     bnavHome:"کارەکان",bnavReport:"ڕاپۆرت",bnavSettings:"ڕێکخستن",bnavAccount:"هەژمار",
-    accountViewTitle:"بژاردەکانی هەژمار و سیستەم",accountPrefLbl:"ڕووکار و زمان",accountTrashLbl:"سڕدراوەکان",
+    ownerName:"شێرزاد ئەبوبەکر",ownerRole:"ئەندازیاری ئۆتۆمەیشن",
+    accountPrefLbl:"ڕووکار و زمان",accountTrashLbl:"سڕدراوەکان",
     lblPaid:"دراوە",lblRem:"ماوە",nothingPaid:"هیچ نەدراوە",addPaidBtn:"زیادکردن",paidPh:"بڕی دراو بنووسە...",
     undoPaidTitle:"گەڕاندنەوە",addPaidAria:"زیادکردنی پارەی دراو",closeAria:"داخستن",cancelAria:"پاشگەزبوونەوە",
     appNameTitle:"تۆماری کاری ئۆتۆمەیشن",
@@ -968,7 +1015,8 @@ const I18N={
   ar:{
     curDollar:"دولار",curDinar:"دينار",curDual:"مزدوجة",tabAll:"الكل",
     bnavHome:"الأعمال",bnavReport:"التقرير",bnavSettings:"الإعدادات",bnavAccount:"الحساب",
-    accountViewTitle:"خيارات الحساب والنظام",accountPrefLbl:"المظهر واللغة",accountTrashLbl:"المحذوفات",
+    ownerName:"شيرزاد أبوبكر",ownerRole:"مهندس أتمتة",
+    accountPrefLbl:"المظهر واللغة",accountTrashLbl:"المحذوفات",
     lblPaid:"المدفوع",lblRem:"المتبقي",nothingPaid:"لم يُدفع شيء",addPaidBtn:"إضافة",paidPh:"اكتب المبلغ المدفوع...",
     undoPaidTitle:"تراجع",addPaidAria:"إضافة مبلغ مدفوع",closeAria:"إغلاق",cancelAria:"إلغاء",
     appNameTitle:"سجل أعمال الأتمتة",
@@ -1086,6 +1134,9 @@ const trashLogs=()=>allLogs.filter(l=>Boolean(l.deletedAt));
 
 function switchView(viewName){
   currentView=viewName;
+  const header=$("app-header");
+  if(header)header.classList.toggle("hidden",viewName!=="home");
+  if(viewName!=="home")$("filter-popover").classList.add("hidden");
   ["home","report","settings","account"].forEach(v=>{
     const panel=$("view-"+v);
     if(panel)panel.classList.toggle("hidden",v!==viewName);
@@ -1626,7 +1677,8 @@ function applyLang(){
   document.querySelectorAll(".js-lang").forEach(b=>{b.innerHTML=btnContent("globe",d.langBtn,14);});
   setText("bnav-lbl-home",d.bnavHome);setText("bnav-lbl-report",d.bnavReport);
   setText("bnav-lbl-settings",d.bnavSettings);setText("bnav-lbl-account",d.bnavAccount);
-  setText("account-view-title",d.accountViewTitle);setText("account-lbl",d.accountLbl);
+  setText("profile-owner-name",d.ownerName);setText("profile-owner-role",d.ownerRole);
+  setText("account-lbl",d.accountLbl);
   setText("account-pref-lbl",d.accountPrefLbl);setText("account-trash-lbl",d.accountTrashLbl);
   setBtnIcon("btn-open-password","key-round",d.passBtn,14);
   setText("password-modal-title",d.passTitle);setText("lbl-cur-pass",d.lblCurPass);
@@ -1646,7 +1698,7 @@ function applyLang(){
   $("btn-undo-paid").title=d.undoPaidTitle;$("btn-undo-paid").setAttribute("aria-label",d.undoPaidTitle);
   $("btn-open-add-paid").setAttribute("aria-label",d.addPaidAria);$("btn-open-add-paid").title=d.addPaidAria;
   setText("trash-modal-title",d.trashTitle);updateTrashCount();
-  setBtnIcon("btn-logout","log-out",d.logout,14);
+  setBtnIcon("btn-logout","log-out",d.logout,16);
   setText("lbl-dual-usd",d.curDollar);setText("lbl-dual-iqd",d.curDinar);
   setText("lbl-paid-title",d.lblPaid);setText("lbl-rem-title",d.lblRem);
   setBtnIcon("btn-confirm-add-paid","check",d.addPaidBtn,13);$("paid-add-input").placeholder=d.paidPh;
