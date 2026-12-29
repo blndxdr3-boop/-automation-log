@@ -165,7 +165,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .view-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:4px;margin-bottom:10px}
 .view-head h2{font-size:1.12rem;font-weight:800}
 .view-actions{display:flex;gap:8px;flex-wrap:wrap}
-#view-report .view-actions .btn{border-radius:999px;background:var(--surface);border:1px solid var(--border)}
+#view-report .view-actions .btn{border-radius:999px;padding:7px 14px}
 
 .settings-shell,.account-shell{max-width:680px;margin:0 auto}
 .settings-top-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 14px}
@@ -243,11 +243,11 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 
 .logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .log-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;z-index:1;transition:transform .16s ease,border-color .2s ease,box-shadow .2s ease;animation:fadeUp .24s cubic-bezier(.22,1,.36,1) both}
-.log-card.menu-open{z-index:45}
 .log-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(76,29,149,.14)}
+.log-card.menu-open{z-index:45;transform:none}
 .log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border)}
 .log-title{font-size:1rem;font-weight:700;flex:1;min-width:0}
-.log-top-right{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.log-top-right{position:relative;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
 .badge .ui-ico svg{width:12px;height:12px;stroke-width:2.3}
 .status-done{background:var(--done-bg);color:var(--done-fg);border:1px solid var(--done-bd)}
@@ -258,7 +258,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 
 .card-menu-btn{width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .card-menu-btn:hover{background:var(--surface-2);color:var(--text);border-color:var(--border)}
-.card-menu-pop{position:fixed;z-index:60;min-width:162px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 16px 36px rgba(18,14,31,.28);padding:5px;display:flex;flex-direction:column;gap:2px;animation:fadeUp .14s ease}
+.card-menu-pop{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:60;min-width:162px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 16px 36px rgba(18,14,31,.28);padding:5px;display:flex;flex-direction:column;gap:2px;animation:fadeUp .14s ease}
+.card-menu-pop.flip-up{top:auto;bottom:calc(100% + 6px)}
 .card-menu-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 11px;border:none;border-radius:8px;background:transparent;color:var(--text);font-size:.84rem;font-weight:600;cursor:pointer;text-align:start}
 .card-menu-item:hover{background:var(--surface-2)}
 .card-menu-item.danger{color:var(--del-fg)}.card-menu-item.danger:hover{background:var(--del-bg)}
@@ -446,7 +447,6 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
       <div class="view-head">
         <h2 id="report-view-title"></h2>
         <div class="view-actions">
-          <button type="button" id="btn-report-csv" class="btn btn-share btn-sm"></button>
           <button type="button" id="btn-report-to-pdf" class="btn btn-primary btn-sm"></button>
         </div>
       </div>
@@ -816,10 +816,9 @@ const I18N={
     repMatSummary:"کورتەی مەوادی کڕدراو و کێشەکان",repWithMat:"کارەکانی خاوەن مەواد",repWithIssue:"کێشە / چاوەڕێی پارچە",
     repTrashAlert:n=>`ئاگاداری: ${n} تۆمار لە سەبەتەی سڕدراوەکانن و لەم ڕاپۆرتەدا حیساب نەکراون.`,
     repColTitle:"ناونیشان",repColSite:"شوێن",repColDate:"بەروار",repColStatus:"دۆخ",repColFee:"حەقدەست",repColPaid:"دراوە",repColRem:"ماوە",repColMat:"مەوادی کڕدراو",
-    repCsvBtn:"CSV / Excel",repCsvSaved:"فایلی CSV بە سەرکەوتوویی داگیرا.",
     reportByStatus:"ئامار بەپێی دۆخ",reportBySystem:"ئامار بەپێی جۆری سیستەم",
     showAll:"پیشاندانی هەموو ▾",showLess:"پیشاندانی کەمتر ▴",
-    reportToPdf:"PDFـی ئەم بەشە",reportNoItems:"هیچ کارێک بۆ ئەم فلتەرە نییە.",
+    reportNoItems:"هیچ کارێک بۆ ئەم فلتەرە نییە.",
     searchPh:"گەڕان بەدوای کارگە، ناونیشان، PLC...",allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
     allYears:"هەموو ساڵەکان",clearFilters:"پاککردنەوە",loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
     permErr:"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.",
@@ -902,10 +901,9 @@ const I18N={
     repMatSummary:"ملخص المواد والأعطال",repWithMat:"أعمال فيها مواد",repWithIssue:"أعطال / بانتظار قطعة",
     repTrashAlert:n=>`تنبيه: يوجد ${n} سجل في سلة المحذوفات ولم يُحتسب في هذا التقرير.`,
     repColTitle:"العنوان",repColSite:"الموقع",repColDate:"التاريخ",repColStatus:"الحالة",repColFee:"الأجور",repColPaid:"المدفوع",repColRem:"المتبقي",repColMat:"المواد المشتراة",
-    repCsvBtn:"CSV / Excel",repCsvSaved:"تم تحميل ملف CSV بنجاح.",
     reportByStatus:"الإحصاء حسب الحالة",reportBySystem:"الإحصاء حسب نوع النظام",
     showAll:"عرض الكل ▾",showLess:"عرض أقل ▴",
-    reportToPdf:"PDF هذا القسم",reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",
+    reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",
     searchPh:"بحث عن مصنع، عنوان، PLC...",allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
     allYears:"جميع السنوات",clearFilters:"مسح",loadErr:"تعذر جلب البيانات.",
     permErr:"مشكلة في صلاحيات قاعدة البيانات (Rules): يرجى التأكد في Firebase ضمن Firestore > Rules من وجود allow read, write: if request.auth != null;.",
@@ -955,16 +953,16 @@ const closeModalById=id=>{
   el.classList.add("hidden");
   if(id==="view-modal")activeViewLogId=null;
 };
+const closeAllCardMenus=()=>{
+  document.querySelectorAll(".card-menu-pop").forEach(el=>el.classList.add("hidden"));
+  document.querySelectorAll(".log-card.menu-open").forEach(el=>el.classList.remove("menu-open"));
+};
 document.addEventListener("click",e=>{
   const closeBtn=e.target.closest("[data-close]");
   if(closeBtn)return closeModalById(closeBtn.dataset.close);
   if(e.target.matches(".modal-backdrop[data-backdrop-close]"))return closeModalById(e.target.id);
   if(!e.target.closest(".log-top-right")&&!e.target.closest(".card-menu-pop"))closeAllCardMenus();
 });
-const closeAllCardMenus=()=>{
-  document.querySelectorAll(".card-menu-pop").forEach(el=>el.classList.add("hidden"));
-  document.querySelectorAll(".log-card.menu-open").forEach(el=>el.classList.remove("menu-open"));
-};
 window.addEventListener("scroll",closeAllCardMenus,{passive:true});
 window.addEventListener("resize",closeAllCardMenus);
 
@@ -1230,8 +1228,7 @@ function renderReportView(){
   const d=t(),years=getAvailableYears(),statuses=getStatuses(),systems=getSystems(),sites=getAvailableSites();
   const list=getFilteredReportLogs(),m=computeReportData(list);
   setText("report-view-title",d.reportTitle);
-  setBtnIcon("btn-report-to-pdf","file-down",d.reportToPdf,14);
-  setBtnIcon("btn-report-csv","download",d.repCsvBtn,14);
+  setBtnIcon("btn-report-to-pdf","file-down",d.btnPdf,14);
 
   let compareHtml="";
   if(reportFilters.year){
@@ -1314,19 +1311,6 @@ function renderReportView(){
   refreshIcons();
 }
 
-$("btn-report-csv").onclick=()=>{
-  const list=getFilteredReportLogs();if(!list.length)return showAlert(t().noPdfData,"error");
-  const d=t(),csvEsc=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const lines=[[d.repColTitle,d.repColSite,d.repColDate,d.lblSystem,d.lblBrand,d.repColStatus,d.repColFee,d.repColPaid,d.repColRem,d.repColMat].map(csvEsc).join(",")];
-  list.forEach(l=>{
-    const pay=getLogPaymentSummary(l,lang);
-    lines.push([l.title,l.site,fmtDate(l.date),trSys(l.system),l.brand||"",trSt(l.status),formatFeeDisplay(l)||"",pay.paidText,pay.remText,(l.materials||"").replace(/\r?\n/g," ")].map(csvEsc).join(","));
-  });
-  const url=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv;charset=utf-8;"}));
-  Object.assign(document.createElement("a"),{href:url,download:`report-automation-${todayISO()}.csv`}).click();
-  setTimeout(()=>URL.revokeObjectURL(url),3000);
-  showAlert(d.repCsvSaved);
-};
 $("btn-report-to-pdf").onclick=()=>{
   const list=getFilteredReportLogs();if(!list.length)return showAlert(t().noPdfData,"error");
   openPdf(list,"report",reportTab);
@@ -1550,11 +1534,9 @@ function renderLogs(){
 }
 
 function positionCardMenu(btn,pop){
-  const r=btn.getBoundingClientRect(),pad=10;
-  pop.classList.remove("hidden");
-  const w=pop.offsetWidth||162,h=pop.offsetHeight||120;
-  pop.style.left=`${Math.round(Math.max(pad,Math.min(r.left,window.innerWidth-w-pad)))}px`;
-  pop.style.top=`${Math.round(r.bottom+6+h>window.innerHeight-pad?Math.max(pad,r.top-h-6):r.bottom+6)}px`;
+  pop.classList.remove("hidden","flip-up");
+  const r=btn.getBoundingClientRect(),h=pop.offsetHeight||126;
+  if(r.bottom+h+16>window.innerHeight&&r.top>h+16)pop.classList.add("flip-up");
 }
 
 function openViewModal(l){
