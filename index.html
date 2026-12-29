@@ -1782,10 +1782,22 @@ function renderPdfContent(){
 
 const openPdf=(list,mode,section=null)=>{closeAllCardMenus();pdfLang=lang;pdfState={list,mode,section};renderPdfContent();$("pdf-modal").classList.remove("hidden");};
 $("btn-pdf-lang").onclick=()=>{pdfLang=pdfLang==="ckb"?"ar":"ckb";renderPdfContent();};
-$("btn-print-pdf").onclick=()=>window.print();
 
 const pdfOpts=fn=>({margin:10,filename:fn,image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}});
 const pdfName=()=>`contract-${pdfState?.mode==="single"?fmtDate(pdfState.list[0]?.date)||"job":pdfState?.mode==="report"?`report-${pdfState.section||"overview"}-${todayISO()}`:`automation-${todayISO()}`}-${pdfLang}.pdf`;
+
+$("btn-print-pdf").onclick=async()=>{
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent)){
+    const btn=$("btn-print-pdf");setBtn(btn,t().pdfDownloading,true);
+    try{
+      await document.fonts?.ready;
+      await html2pdf().set(pdfOpts(pdfName())).from($("pdf-paper")).save();
+    }catch{window.print();}
+    finally{setBtn(btn,t().pdfPrint,false,"printer");}
+  }else{
+    window.print();
+  }
+};
 
 $("btn-download-pdf").onclick=async()=>{
   const btn=$("btn-download-pdf");setBtn(btn,t().pdfDownloading,true);
