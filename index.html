@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>تۆماری کاری ئەندازیاری ئۆتۆمەیشن | Automation Log</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#f8f7fc">
+<meta name="theme-color" content="#6d28d9">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,25 +126,38 @@ textarea{resize:vertical;min-height:90px}
 .alert-error{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);color:var(--err-fg)}
 .alert-success{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);color:var(--ok-fg)}
 
-header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:8px 14px}
+header{
+  position:sticky;top:0;z-index:20;
+  background-color:#5b21b6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z'/%3E%3Ccircle cx='28' cy='28' r='7'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='56' cy='0' r='4'/%3E%3Ccircle cx='0' cy='56' r='4'/%3E%3Ccircle cx='56' cy='56' r='4'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 50%,rgba(196,181,253,.24),transparent 42%),
+    radial-gradient(circle at 88% 30%,rgba(255,255,255,.14),transparent 38%),
+    var(--hero-grad);
+  background-size:56px 56px,auto,auto,auto;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  box-shadow:0 6px 20px rgba(76,29,149,.24);
+  padding:9px 14px;
+}
 .top-bar{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
-.top-logo-wrap{justify-self:start;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5b21b6);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(76,29,149,.18);transition:transform .2s ease}
+.top-logo-wrap{justify-self:start;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#5b21b6);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 4px 12px rgba(18,14,31,.25);transition:transform .2s ease}
 .top-logo-wrap:hover{transform:scale(1.05)}
-.top-title{justify-self:center;text-align:center;font-size:1.05rem;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;letter-spacing:-.01em}
-.top-actions{justify-self:end;display:inline-flex;align-items:center;gap:7px}
+.top-title{justify-self:center;text-align:center;font-size:1.06rem;font-weight:800;color:#ffffff;text-shadow:0 1px 6px rgba(18,14,31,.24);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;letter-spacing:-.01em}
+.top-actions{justify-self:end;display:inline-flex;align-items:center;gap:4px}
 
-.search-popover{max-width:1120px;margin:8px auto 2px;padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;animation:fadeUp .18s ease}
+.search-popover{max-width:1120px;margin:10px auto 2px;padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 26px rgba(18,14,31,.2);animation:fadeUp .18s ease}
 .top-search-box{position:relative;width:100%;display:flex;align-items:center}
 .top-search-input{height:38px;padding:6px 36px;border-radius:999px;font-size:.86rem;background:var(--surface-2)}
 .search-ico{position:absolute;right:12px;color:var(--muted);pointer-events:none;display:inline-flex}
 .search-clear-btn{position:absolute;left:8px;width:22px;height:22px;border-radius:50%;border:none;background:var(--surface);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .search-clear-btn:hover{color:var(--text);background:var(--border)}
 
-.icon-circle-btn{position:relative;width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--border);background:var(--surface-2);color:var(--text);transition:transform .16s ease,border-color .2s ease,background-color .2s ease,color .2s ease}
-.icon-circle-btn:hover,.icon-circle-btn.active{border-color:var(--accent);color:var(--accent);background:var(--lang-bg);transform:translateY(-1px)}
-.icon-circle-btn:active{transform:scale(.93)}
-.filter-dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface-2)}
-.filter-popover{max-width:1120px;margin:8px auto 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;animation:fadeUp .18s ease}
+.icon-circle-btn{position:relative;width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:transparent;color:#ffffff;transition:transform .16s ease,color .2s ease,opacity .2s ease}
+.icon-circle-btn:hover,.icon-circle-btn.active{color:#fde68a;transform:translateY(-1px)}
+.icon-circle-btn:active{transform:scale(.92)}
+.icon-circle-btn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+.filter-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 2px #5b21b6}
+.filter-popover{max-width:1120px;margin:10px auto 2px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 10px 26px rgba(18,14,31,.2);display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;animation:fadeUp .18s ease}
 .filter-popover select{padding:8px 12px;font-size:.86rem;border-radius:9px}
 
 .bottom-nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;z-index:25;max-width:760px;margin:0 auto;background:var(--header-bg);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:26px;box-shadow:0 12px 30px rgba(76,29,149,.16);padding:6px 8px}
@@ -162,7 +175,6 @@ header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-fil
 .bnav-plus svg{width:25px;height:25px;stroke-width:2.5}
 .bnav-plus:hover{background:var(--accent-hover);color:var(--accent-ink);transform:translateY(-14px)}
 .bnav-plus:active{transform:translateY(-10px) scale(.95)}
-.bnav-badge-dot{position:absolute;top:5px;inset-inline-end:22%;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 
 main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .view-panel{animation:fadeUp .2s ease}
@@ -174,7 +186,6 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .settings-shell,.account-shell{max-width:680px;margin:0 auto}
 .settings-top-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 14px}
 .settings-top-head h2{font-size:1.25rem;font-weight:800}
-.settings-top-ico{color:var(--muted);display:inline-flex}
 .settings-action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .settings-action-row .btn{border-radius:14px;padding:11px 14px;font-size:.9rem;font-weight:700}
 
@@ -384,9 +395,10 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 @media(max-width:768px){
   .form-grid-2,.pdf-grid,.pdf-sign-grid,.filter-popover,.currency-mode-box,.dual-amounts-wrap,.pay-status-grid,.report-breakdown-grid,.rep-pdf-kpis,.rep-pdf-cols{grid-template-columns:1fr}
   #pdf-paper{padding:16px}
-  .top-logo-wrap,.icon-circle-btn{width:35px;height:35px}
-  .top-title{font-size:.96rem}
-  .top-actions{gap:6px}
+  .top-logo-wrap{width:35px;height:35px}
+  .icon-circle-btn{width:34px;height:34px}
+  .top-title{font-size:.97rem}
+  .top-actions{gap:2px}
   .top-search-input{height:35px;font-size:.82rem}
   .bottom-nav{left:10px;right:10px;border-radius:24px;padding:5px 6px}
   .bnav-btn{font-size:.64rem;padding:5px 2px}
@@ -428,8 +440,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
       <div id="top-logo-wrap" class="top-logo-wrap"><span class="js-logo" data-size="18"></span></div>
       <div id="top-bar-title" class="top-title"></div>
       <div class="top-actions">
-        <button type="button" id="btn-toggle-search" class="icon-circle-btn"><i data-lucide="search" style="width:17px;height:17px"></i><span id="search-active-dot" class="filter-dot hidden"></span></button>
-        <button type="button" id="btn-toggle-filter" class="icon-circle-btn"><i data-lucide="sliders-horizontal" style="width:17px;height:17px"></i><span id="filter-active-dot" class="filter-dot hidden"></span></button>
+        <button type="button" id="btn-toggle-search" class="icon-circle-btn"><i data-lucide="search" style="width:19px;height:19px"></i><span id="search-active-dot" class="filter-dot hidden"></span></button>
+        <button type="button" id="btn-toggle-filter" class="icon-circle-btn"><i data-lucide="sliders-horizontal" style="width:19px;height:19px"></i><span id="filter-active-dot" class="filter-dot hidden"></span></button>
       </div>
     </div>
     <div id="search-popover" class="search-popover hidden">
@@ -469,7 +481,6 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
       <div class="settings-shell">
         <div class="settings-top-head">
           <h2 id="settings-view-title"></h2>
-          <span class="settings-top-ico" aria-hidden="true"><i data-lucide="square-pen" style="width:20px;height:20px"></i></span>
         </div>
         <div class="settings-action-row">
           <button type="button" id="btn-save-settings" class="btn btn-primary"></button>
@@ -526,7 +537,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
       <button type="button" id="bnav-report" class="bnav-btn" data-view="report"><i data-lucide="bar-chart-2" aria-hidden="true"></i><span class="bnav-lbl" id="bnav-lbl-report"></span></button>
       <button type="button" id="bnav-add" class="bnav-btn bnav-plus"><i data-lucide="plus" aria-hidden="true"></i></button>
       <button type="button" id="bnav-settings" class="bnav-btn" data-view="settings"><i data-lucide="settings" aria-hidden="true"></i><span class="bnav-lbl" id="bnav-lbl-settings"></span></button>
-      <button type="button" id="bnav-account" class="bnav-btn" data-view="account"><i data-lucide="user" aria-hidden="true"></i><span class="bnav-lbl" id="bnav-lbl-account"></span><span id="bnav-trash-dot" class="bnav-badge-dot hidden"></span></button>
+      <button type="button" id="bnav-account" class="bnav-btn" data-view="account"><i data-lucide="user" aria-hidden="true"></i><span class="bnav-lbl" id="bnav-lbl-account"></span></button>
     </div>
   </nav>
 </div>
@@ -548,7 +559,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
     <div class="modal-header"><h3 id="password-modal-title"></h3><button type="button" class="btn btn-secondary btn-sm js-close-modal" data-close="password-modal"><i data-lucide="x" style="width:15px;height:15px"></i></button></div>
     <form id="password-form" class="modal-body">
       <div id="password-feedback" class="alert hidden"></div>
-      <div class="form-group"><label id="lbl-cur-pass" for="cur-password"></label><input type="password" id="cur-password" dir="ltr" required autocomplete="current-password"/></div>
+      <div class="form-group"><label id="lbl-cur-pass" for="cur-password"></label><input type="text" id="cur-password" dir="ltr" required autocomplete="off"/></div>
       <div class="form-group"><label id="lbl-new-pass" for="new-password"></label><input type="password" id="new-password" dir="ltr" required minlength="6" autocomplete="new-password"/></div>
       <div class="form-group"><label id="lbl-confirm-pass" for="confirm-password"></label><input type="password" id="confirm-password" dir="ltr" required minlength="6" autocomplete="new-password"/></div>
       <div class="modal-footer modal-footer-inline">
@@ -689,7 +700,7 @@ const DEFAULT_STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی
 const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting","کێشەی پارە":"status-payment","کێشەی هەیە":"status-issue"};
 const STATUS_ICONS={"تەواوبوو":"check","لە کاردایە":"loader","چاوەڕێی پارچە":"hourglass","کێشەی پارە":"wallet","کێشەی هەیە":"alert-triangle"};
 const BAR_COLORS=["#059669","#7c3aed","#d97706","#6b21a8","#dc2626","#2563eb","#0d9488"];
-const KEYS={sysList:"managed_systems_v1",stList:"managed_statuses_v1",theme:"app_theme_v1",lang:"app_lang",labels:"custom_field_labels_v1",contract:"custom_contract_v1"};
+const KEYS={sysList:"managed_systems_v1",stList:"managed_statuses_v1",theme:"app_theme_v1",lang:"app_lang",labels:"custom_field_labels_v1",contract:"custom_contract_v1",curPass:"saved_cur_pass_v1"};
 
 let icoQueued=false;
 const refreshIcons=()=>{if(icoQueued||!window.lucide)return;icoQueued=true;queueMicrotask(()=>{icoQueued=false;lucide.createIcons();});};
@@ -1050,7 +1061,9 @@ document.querySelectorAll(".lang-choice-btn").forEach(btn=>btn.onclick=()=>{
 
 const showPassFeedback=(msg,type="error")=>{const fb=$("password-feedback");fb.textContent=msg;fb.className=`alert alert-${type}`;};
 $("btn-open-password").onclick=()=>{
-  $("password-form").reset();$("password-feedback").className="alert hidden";
+  $("password-form").reset();
+  $("cur-password").value=localStorage.getItem(KEYS.curPass)||"";
+  $("password-feedback").className="alert hidden";
   $("password-modal").classList.remove("hidden");
 };
 $("password-form").addEventListener("submit",async e=>{
@@ -1063,7 +1076,9 @@ $("password-form").addEventListener("submit",async e=>{
   try{
     await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,cur));
     await updatePassword(user,nw);
+    localStorage.setItem(KEYS.curPass,nw);
     $("password-form").reset();
+    $("cur-password").value=nw;
     showPassFeedback(d.passUpdated,"success");
     setTimeout(()=>{closeModalById("password-modal");showAlert(d.passUpdated);},1100);
   }catch(err){
@@ -1078,7 +1093,7 @@ function applyTheme(){
   $("btn-toggle-theme-switch")?.setAttribute("aria-checked",String(isDark));
   setText("lbl-theme-row",t().themeDark);
   const rowIco=$("theme-row-ico");if(rowIco)rowIco.innerHTML=ico(isDark?"sun":"moon",17);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",isDark?"#120e1f":"#f8f7fc");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",isDark?"#2e1065":"#6d28d9");
   refreshIcons();
 }
 const toggleTheme=()=>{theme=theme==="light"?"dark":"light";localStorage.setItem(KEYS.theme,theme);applyTheme();};
@@ -1193,9 +1208,7 @@ function setAmountFormValues(l){
 
 const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText("lbl-f-"+k.slice(1).toLowerCase(),fieldLabel(k)));
 function updateTrashCount(){
-  const cnt=trashLogs().length;
-  setText("trash-count-val",String(cnt));
-  $("bnav-trash-dot").classList.toggle("hidden",cnt===0);
+  setText("trash-count-val",String(trashLogs().length));
 }
 
 function refreshLiveViews(){
@@ -1459,12 +1472,15 @@ document.querySelectorAll(".js-lang").forEach(b=>b.onclick=()=>{lang=pdfLang=lan
 
 $("login-form").addEventListener("submit",async e=>{
   e.preventDefault();$("login-error").classList.add("hidden");
-  const btn=$("login-btn");setBtn(btn,t().loginWait,true);
-  try{await signInWithEmailAndPassword(auth,$("login-email").value.trim(),$("login-password").value);}
-  catch{setText("login-error",t().loginErr);$("login-error").classList.remove("hidden");}
+  const btn=$("login-btn"),pass=$("login-password").value;
+  setBtn(btn,t().loginWait,true);
+  try{
+    await signInWithEmailAndPassword(auth,$("login-email").value.trim(),pass);
+    localStorage.setItem(KEYS.curPass,pass);
+  }catch{setText("login-error",t().loginErr);$("login-error").classList.remove("hidden");}
   finally{setBtn(btn,t().loginBtn,false,"log-in");}
 });
-$("btn-logout").onclick=()=>signOut(auth);
+$("btn-logout").onclick=()=>{localStorage.removeItem(KEYS.curPass);signOut(auth);};
 
 const renderSkeletons=()=>$("logs-container").innerHTML=[0,1,2].map(i=>`<div class="skeleton-card" style="animation-delay:${i*80}ms" aria-hidden="true"><div class="skel-head">${logoHtml(22,"skel-logo")}<div class="skel-line"></div></div><div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div></div></div>`).join("");
 
@@ -1514,6 +1530,7 @@ onAuthStateChanged(auth,user=>{
   }else{
     ["password-modal","lang-modal","trash-modal","view-modal","log-modal","pdf-modal"].forEach(closeModalById);
     closeAllCardMenus();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();currentView="home";
+    localStorage.removeItem(KEYS.curPass);
     $("app-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");
   }
 });
