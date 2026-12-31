@@ -14,11 +14,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
-@font-face{font-family:'Speda';src:local('Speda'),local('Speda Regular'),url('Speda-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Speda';src:local('Speda'),local('Speda Regular'),url('Speda-Regular.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'Speda';src:local('Speda Bold'),url('Speda-Bold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'Speda';src:local('Speda Bold'),url('Speda-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Speda';src:local('Speda Bold'),url('Speda-Bold.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Speda';src:url('Speda-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Speda';src:url('Speda-Regular.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Speda';src:url('Speda-Bold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Speda';src:url('Speda-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Speda';src:url('Speda-Bold.ttf') format('truetype');font-weight:800;font-style:normal;font-display:swap}
 
 :root{
   --bg:#f8f7fc;--surface:#ffffff;--surface-2:#f1eef9;--border:#ddd6fe;--text:#1e1b4b;--muted:#5b547a;
@@ -63,7 +63,7 @@ body.dark-mode{
 body{background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;transition:background-color .25s ease,color .25s ease}
 .hidden{display:none!important}
 .auto-dir{unicode-bidi:plaintext;text-align:start}
-bdi.date-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+bdi.date-ltr,bdi.phone-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .ui-ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;vertical-align:middle}
 .ui-ico svg{stroke-width:2}
 .btn-content{display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -114,7 +114,7 @@ textarea{resize:vertical;min-height:90px}
 .pay-add-row select{width:105px;flex-shrink:0;padding:7px 8px;font-size:.84rem;border-radius:8px}
 .pay-add-actions{display:flex;justify-content:flex-end;gap:6px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:transform .15s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:10px;border:none;font-size:.92rem;font-weight:600;cursor:pointer;transition:transform .15s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;white-space:nowrap;text-decoration:none}
 .btn:active:not(:disabled){transform:scale(.97)}
 .btn:disabled{opacity:.65;cursor:not-allowed}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}.btn-primary:hover:not(:disabled){background:var(--accent-hover);box-shadow:0 6px 18px rgba(124,58,237,.24)}
@@ -168,21 +168,19 @@ header{
 
 .bottom-nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;z-index:25;max-width:760px;margin:0 auto;background:var(--header-bg);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:26px;box-shadow:0 12px 30px rgba(76,29,149,.16);padding:6px 8px}
 .bottom-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.bnav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;min-width:0;padding:6px 4px;border-radius:18px;border:none;background:transparent;color:var(--muted);font-size:.69rem;font-weight:700;cursor:pointer;position:relative;transition:color .18s ease,background-color .2s ease,transform .14s ease}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;min-width:0;padding:7px 4px;border-radius:18px;border:none;background:transparent;color:var(--muted);font-size:.69rem;font-weight:700;cursor:pointer;position:relative;transition:color .18s ease,background-color .2s ease,transform .14s ease}
 .bnav-btn svg{width:20px;height:20px;stroke-width:1.9;flex-shrink:0}
 .bnav-btn:hover{color:var(--text);background:var(--section-bg)}
 .bnav-btn:active{transform:scale(.95)}
-.bnav-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.bnav-btn.active{color:var(--accent)}
-.bnav-btn.active::after{content:"";position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.bnav-btn.active svg{stroke-width:2.4}
+.bnav-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.2}
+.bnav-btn.active{color:var(--accent);background:var(--lang-bg)}
+.bnav-btn.active svg{stroke-width:2.35}
 .bnav-plus{flex:0 0 54px;width:54px;height:54px;border-radius:50%;padding:0;background:var(--accent);color:var(--accent-ink);transform:translateY(-12px);box-shadow:0 10px 22px rgba(124,58,237,.38)}
-.bnav-plus::after{display:none!important}
 .bnav-plus svg{width:25px;height:25px;stroke-width:2.5}
 .bnav-plus:hover{background:var(--accent-hover);color:var(--accent-ink);transform:translateY(-14px)}
 .bnav-plus:active{transform:translateY(-10px) scale(.95)}
 
-main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
+main{max-width:1120px;margin:0 auto;padding:12px 16px 108px}
 .view-panel{animation:fadeUp .2s ease}
 .view-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:4px;margin-bottom:10px}
 .view-head h2{font-size:1.12rem;font-weight:800}
@@ -253,24 +251,44 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .lang-choice-btn.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 8px 20px rgba(124,58,237,.26)}
 .account-logout-btn{margin-top:4px;padding:13px 16px;border-radius:16px;font-size:.96rem;font-weight:700;width:100%;box-shadow:0 6px 16px rgba(220,38,38,.08)}
 
-.status-tabs-bar{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
-.status-tabs-bar::-webkit-scrollbar{height:5px}
-.status-tabs-bar::-webkit-scrollbar-thumb{background:var(--border);border-radius:999px}
-.status-tab{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0}
+/* Status tabs: smooth touch scroll with hidden scrollbar */
+.status-tabs-bar{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px;scrollbar-width:none;-ms-overflow-style:none}
+.status-tabs-bar::-webkit-scrollbar{display:none}
+.status-tab{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .16s ease}
 .status-tab:hover{border-color:var(--accent);color:var(--text)}
 .status-tab.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.status-tab-count{background:var(--surface-2);color:var(--text);border:1px solid var(--border);font-size:.74rem;font-weight:700;padding:1px 7px;border-radius:999px;line-height:1.35}
+.status-tab-count{background:var(--surface-2);color:var(--text);border:1px solid var(--border);font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;line-height:1.35}
 .status-tab.active .status-tab-count{background:rgba(255,255,255,.22);color:inherit;border-color:transparent}
 
-.logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-.log-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;z-index:1;transition:transform .16s ease,border-color .2s ease,box-shadow .2s ease;animation:fadeUp .24s cubic-bezier(.22,1,.36,1) both}
-.log-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(76,29,149,.14)}
-.log-card.menu-open{z-index:45;transform:none}
-.log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.log-title{font-size:1rem;font-weight:700;flex:1;min-width:0}
+/* Mini summary & sort bar */
+.home-subbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:7px 11px;margin-bottom:11px;font-size:.78rem}
+.mini-sum-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.mini-sum-pill{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.mini-sum-rem{color:var(--iss-fg)}
+.mini-sum-ok{color:var(--done-fg)}
+.sort-inline-wrap{display:inline-flex;align-items:center;gap:5px;color:var(--muted);flex-shrink:0}
+.sort-select{width:auto;padding:4px 8px;font-size:.77rem;font-weight:600;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);cursor:pointer}
+
+/* Redesigned sleek job cards */
+.logs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.log-card{position:relative;background:var(--surface);border:1px solid var(--border);border-inline-start:4px solid var(--accent);border-radius:var(--radius);padding:12px 14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;z-index:1;transition:transform .16s ease,border-color .2s ease,box-shadow .2s ease;animation:fadeUp .22s cubic-bezier(.22,1,.36,1) both}
+.log-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(76,29,149,.13)}
+.log-card.menu-open{z-index:55;transform:none}
+.log-card.card-done{border-inline-start-color:var(--done-fg)}
+.log-card.card-progress{border-inline-start-color:var(--prog-fg)}
+.log-card.card-waiting{border-inline-start-color:var(--wait-fg)}
+.log-card.card-payment{border-inline-start-color:var(--pay-fg)}
+.log-card.card-issue{border-inline-start-color:var(--iss-fg)}
+
+.log-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.log-title{font-size:.98rem;font-weight:800;flex:1;min-width:0;line-height:1.4}
 .log-top-right{position:relative;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.status-quick-wrap{position:relative;display:inline-flex}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.73rem;font-weight:700;white-space:nowrap}
 .badge .ui-ico svg{width:12px;height:12px;stroke-width:2.3}
+.status-quick-btn{cursor:pointer;transition:filter .15s ease,transform .12s ease}
+.status-quick-btn:hover{filter:brightness(.95)}
+.status-quick-btn:active{transform:scale(.95)}
 .status-done{background:var(--done-bg);color:var(--done-fg);border:1px solid var(--done-bd)}
 .status-progress{background:var(--prog-bg);color:var(--prog-fg);border:1px solid var(--prog-bd)}
 .status-waiting{background:var(--wait-bg);color:var(--wait-fg);border:1px solid var(--wait-bd)}
@@ -279,25 +297,63 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 
 .card-menu-btn{width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .card-menu-btn:hover{background:var(--surface-2);color:var(--text);border-color:var(--border)}
-.card-menu-pop{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:60;min-width:162px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 16px 36px rgba(18,14,31,.28);padding:5px;display:flex;flex-direction:column;gap:2px;animation:fadeUp .14s ease}
-.card-menu-pop.flip-up{top:auto;bottom:calc(100% + 6px)}
-.card-menu-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 11px;border:none;border-radius:8px;background:transparent;color:var(--text);font-size:.84rem;font-weight:600;cursor:pointer;text-align:start}
+.card-menu-pop,.status-quick-pop{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:65;min-width:162px;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 16px 36px rgba(18,14,31,.28);padding:5px;display:flex;flex-direction:column;gap:2px;animation:fadeUp .14s ease}
+.card-menu-pop.flip-up,.status-quick-pop.flip-up{top:auto;bottom:calc(100% + 6px)}
+.card-menu-item{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;border:none;border-radius:8px;background:transparent;color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;text-align:start}
 .card-menu-item:hover{background:var(--surface-2)}
+.card-menu-item.active-st{background:var(--lang-bg);color:var(--accent);font-weight:800}
 .card-menu-item.danger{color:var(--del-fg)}.card-menu-item.danger:hover{background:var(--del-bg)}
 
-.log-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.78rem;color:var(--muted)}
-.meta-pill{display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);color:var(--text);padding:3px 9px;border-radius:7px;border:1px solid var(--border);font-weight:500}
-.compact-footer{padding-top:6px;margin-top:2px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted)}
-.compact-tags{display:flex;flex-wrap:wrap;gap:5px}
-.mini-flag{display:inline-flex;align-items:center;gap:4px;background:var(--section-bg);border:1px solid var(--border);color:var(--muted);padding:2px 7px;border-radius:6px;font-size:.72rem;font-weight:600}
-.mini-flag-green{background:var(--done-bg);border-color:var(--done-bd);color:var(--done-fg)}
-.mini-flag-red{background:var(--iss-bg);border-color:var(--iss-bd);color:var(--iss-fg)}
+/* Cleaner inline metadata without heavy boxes */
+.log-meta-clean{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:.79rem;color:var(--muted)}
+.meta-inline{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.meta-inline .ui-ico{color:var(--accent);opacity:.85}
+.meta-inline strong{color:var(--text);font-weight:600}
+.meta-pill{display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);color:var(--text);padding:3px 9px;border-radius:7px;border:1px solid var(--border);font-weight:500;font-size:.78rem}
+
+/* Financial strip & progress bar inside card */
+.card-fin-box{background:var(--section-bg);border:1px solid var(--border);border-radius:10px;padding:7px 10px;display:flex;flex-direction:column;gap:5px}
+.card-fin-paid{background:var(--done-bg);border-color:var(--done-bd);flex-direction:row;align-items:center;justify-content:space-between;padding:6px 10px}
+.card-fin-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:700}
+.card-fin-fee{display:inline-flex;align-items:center;gap:5px;color:var(--text)}
+.card-fin-right{display:inline-flex;align-items:center;gap:6px}
+.card-fin-pct{font-size:.73rem;font-weight:800;color:var(--muted)}
+.card-quick-pay-btn{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;border:1px solid var(--done-bd);background:var(--done-bg);color:var(--done-fg);font-size:.72rem;font-weight:800;cursor:pointer;transition:transform .12s ease,filter .15s ease}
+.card-quick-pay-btn:hover{filter:brightness(.94)}
+.card-quick-pay-btn:active{transform:scale(.94)}
+.card-prog-track{height:5px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.card-prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .3s ease}
+.card-fin-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.74rem;font-weight:700}
+.fin-txt-green{color:var(--done-fg)}
+.fin-txt-red{color:var(--iss-fg)}
+.fin-txt-muted{color:var(--muted)}
+
+/* Bottom card utility row: content indicators + call/whatsapp */
+.card-bottom-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--border)}
+.card-indicators{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.ind-chip{display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:.71rem;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--surface-2)}
+.ind-chip .ui-ico{opacity:.8}
+.card-contact-acts{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;margin-inline-start:auto}
+.card-ico-act{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--border);background:var(--surface-2);color:var(--text);transition:transform .14s ease,background-color .18s ease}
+.card-ico-act:hover{transform:translateY(-1px)}
+.card-ico-act.act-call{background:var(--lang-bg);border-color:var(--lang-bd);color:var(--lang-fg)}
+.card-ico-act.act-wa{background:var(--share-bg);border-color:var(--share-bd);color:var(--share-fg)}
 
 .detail-section{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--border);padding:10px 12px;border-radius:8px;font-size:.88rem;white-space:pre-wrap;word-break:break-word;margin-bottom:10px}
 .detail-section strong{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:3px}
 .detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .detail-pay-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .detail-pay-pill{padding:5px 10px;border-radius:8px;font-size:.83rem;font-weight:700}
+.detail-contact-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:8px 11px;margin-bottom:10px}
+.detail-contact-num{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:700}
+
+.qp-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.qp-box{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:.8rem}
+.qp-box span{display:block;color:var(--muted);font-size:.74rem;margin-bottom:2px}
+.qp-box strong{font-size:.88rem}
+.qp-fill-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qp-fill-chip{padding:4px 9px;border-radius:999px;border:1px solid var(--done-bd);background:var(--done-bg);color:var(--done-fg);font-size:.75rem;font-weight:700;cursor:pointer}
+.qp-fill-chip:hover{filter:brightness(.95)}
 
 .trash-card{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;animation:fadeUp .2s ease}
 .trash-top,.trash-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -317,7 +373,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 .report-kpi-num{font-size:1.18rem;font-weight:800}
 .report-kpi-sub{font-size:.78rem;font-weight:700;margin-top:3px;display:flex;flex-direction:column;gap:1px}
 .report-kpi-usd{color:var(--accent)}.report-kpi-iqd{color:var(--purple)}.report-kpi-green{color:var(--done-fg)}.report-kpi-red{color:var(--iss-fg)}
-.report-tabs{display:flex;gap:8px;overflow-x:auto;flex-wrap:nowrap;margin-bottom:12px;padding-bottom:4px}
+.report-tabs{display:flex;gap:8px;overflow-x:auto;flex-wrap:nowrap;margin-bottom:12px;padding-bottom:4px;scrollbar-width:none}
+.report-tabs::-webkit-scrollbar{display:none}
 .tab-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .tab-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .report-compare-bar{background:var(--section-bg);border:1px solid var(--border);border-right:3px solid var(--accent);border-radius:9px;padding:8px 12px;font-size:.82rem;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
@@ -407,15 +464,16 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
   .top-actions{gap:2px}
   .top-search-input{height:35px;font-size:.82rem}
   .bottom-nav{left:10px;right:10px;border-radius:24px;padding:5px 6px}
-  .bnav-btn{font-size:.64rem;padding:5px 2px}
+  .bnav-btn{font-size:.64rem;padding:6px 2px}
   .bnav-plus{flex:0 0 50px;width:50px;height:50px;transform:translateY(-11px)}
-  .profile-hero{border-radius:0 0 30px 30px;margin:-14px -16px 0;padding:34px 20px 54px}
+  .profile-hero{border-radius:0 0 30px 30px;margin:-12px -16px 0;padding:34px 20px 54px}
   .account-stack{padding:0}
+  .logs-grid{grid-template-columns:1fr}
 }
 @media print{
   @page{size:A4;margin:0}
   html,body{margin:0;padding:0;background:#fff!important;height:auto!important;overflow:visible!important}
-  #login-screen,#app-screen,.modal-backdrop:not(#pdf-modal),#pdf-modal .modal-header,.bottom-nav,.card-menu-btn,.card-menu-pop{display:none!important}
+  #login-screen,#app-screen,.modal-backdrop:not(#pdf-modal),#pdf-modal .modal-header,.bottom-nav,.card-menu-btn,.card-menu-pop,.status-quick-pop{display:none!important}
   #pdf-modal:not(.hidden){position:static!important;display:block!important;padding:0!important;margin:0!important;background:#fff!important;backdrop-filter:none!important;overflow:visible!important}
   #pdf-modal .modal,#pdf-modal .modal-body{position:static!important;display:block!important;max-width:none!important;max-height:none!important;width:100%!important;padding:0!important;margin:0!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
   #pdf-paper,#pdf-paper *{visibility:visible!important;color:#000!important}
@@ -473,6 +531,13 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
 
     <section id="view-home" class="view-panel">
       <div id="status-tabs-bar" class="status-tabs-bar" role="tablist"></div>
+      <div id="home-subbar" class="home-subbar hidden">
+        <div id="mini-summary" class="mini-sum-wrap"></div>
+        <div class="sort-inline-wrap">
+          <i data-lucide="arrow-up-down" style="width:14px;height:14px"></i>
+          <select id="sort-select" class="sort-select"></select>
+        </div>
+      </div>
       <div id="logs-container" class="logs-grid"></div>
     </section>
 
@@ -568,12 +633,34 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
     <div class="modal-header"><h3 id="password-modal-title"></h3><button type="button" class="btn btn-secondary btn-sm js-close-modal" data-close="password-modal"><i data-lucide="x" style="width:15px;height:15px"></i></button></div>
     <form id="password-form" class="modal-body">
       <div id="password-feedback" class="alert hidden"></div>
-      <div class="form-group"><label id="lbl-cur-pass" for="cur-password"></label><input type="text" id="cur-password" dir="ltr" required autocomplete="off"/></div>
+      <div class="form-group"><label id="lbl-cur-pass" for="cur-password"></label><input type="password" id="cur-password" dir="ltr" required autocomplete="current-password"/></div>
       <div class="form-group"><label id="lbl-new-pass" for="new-password"></label><input type="password" id="new-password" dir="ltr" required minlength="6" autocomplete="new-password"/></div>
       <div class="form-group"><label id="lbl-confirm-pass" for="confirm-password"></label><input type="password" id="confirm-password" dir="ltr" required minlength="6" autocomplete="new-password"/></div>
       <div class="modal-footer modal-footer-inline">
         <button type="button" id="btn-cancel-password" class="btn btn-secondary btn-sm" data-close="password-modal"></button>
         <button type="submit" id="btn-save-password" class="btn btn-primary btn-sm"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="quick-pay-modal" class="modal-backdrop hidden" data-backdrop-close>
+  <div class="modal modal-sm">
+    <div class="modal-header"><h3 id="qp-modal-title"></h3><button type="button" class="btn btn-secondary btn-sm js-close-modal" data-close="quick-pay-modal"><i data-lucide="x" style="width:15px;height:15px"></i></button></div>
+    <form id="quick-pay-form" class="modal-body">
+      <div id="qp-job-name" class="auto-dir" style="font-weight:800;font-size:.95rem;margin-bottom:10px"></div>
+      <div id="qp-summary" class="qp-summary-grid"></div>
+      <div class="form-group">
+        <label id="lbl-qp-amount" for="qp-amount"></label>
+        <div class="pay-add-row">
+          <input type="number" step="any" min="0.01" dir="ltr" id="qp-amount" required/>
+          <select id="qp-currency" class="hidden"></select>
+        </div>
+        <div id="qp-fill-row" class="qp-fill-row"></div>
+      </div>
+      <div class="modal-footer modal-footer-inline">
+        <button type="button" id="btn-cancel-qp" class="btn btn-secondary btn-sm" data-close="quick-pay-modal"></button>
+        <button type="submit" id="btn-save-qp" class="btn btn-primary btn-sm"></button>
       </div>
     </form>
   </div>
@@ -614,6 +701,10 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 108px}
       <div class="form-grid-2">
         <div class="form-group"><label id="lbl-f-brand" for="f-brand"></label><input type="text" id="f-brand" class="auto-dir"/></div>
         <div class="form-group"><label id="lbl-f-status" for="f-status"></label><select id="f-status"></select></div>
+      </div>
+      <div class="form-group">
+        <label id="lbl-f-phone" for="f-phone"></label>
+        <input type="tel" id="f-phone" dir="ltr" autocomplete="tel"/>
       </div>
       <div class="form-group">
         <label id="lbl-f-amount" for="f-currency-mode"></label>
@@ -700,16 +791,20 @@ const esc=s=>s?String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt
 const todayISO=()=>new Date().toISOString().split("T")[0];
 const TRASH_MS=30*864e5;
 
-const FIELDS=["title","site","date","brand","materials","details","solution","notes"];
-const FIELD_KEYS=["fTitle","fSite","fDate","fSystem","fBrand","fStatus","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
-const FIELD_ICONS={fTitle:"target",fSite:"building-2",fDate:"calendar",fSystem:"cpu",fBrand:"smartphone",fStatus:"activity",fAmount:"wallet",fPayment:"credit-card",fMaterials:"package",fDetails:"file-text",fSolution:"check-circle-2",fNotes:"sticky-note"};
-const PDF_SEC_KEYS=["fSite","fDate","fSystem","fBrand","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
+const FIELDS=["title","site","date","brand","phone","materials","details","solution","notes"];
+const FIELD_KEYS=["fTitle","fSite","fDate","fSystem","fBrand","fStatus","fPhone","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
+const FIELD_ICONS={fTitle:"target",fSite:"building-2",fDate:"calendar",fSystem:"cpu",fBrand:"smartphone",fStatus:"activity",fPhone:"phone",fAmount:"wallet",fPayment:"credit-card",fMaterials:"package",fDetails:"file-text",fSolution:"check-circle-2",fNotes:"sticky-note"};
+const PDF_SEC_KEYS=["fSite","fDate","fSystem","fBrand","fPhone","fAmount","fPayment","fMaterials","fDetails","fSolution","fNotes"];
 const DEFAULT_SYSTEMS=["PLC","HMI / SCADA","Inverter / VFD","تابڵۆی کارەبا","هەستەوەر و وایەرینگ","ماتۆڕ و ستارتەر","چاککردنەوە و سێرڤس"];
 const DEFAULT_STATUSES=["تەواوبوو","لە کاردایە","چاوەڕێی پارچە","کێشەی پارە","کێشەی هەیە"];
 const SC={"تەواوبوو":"status-done","لە کاردایە":"status-progress","چاوەڕێی پارچە":"status-waiting","کێشەی پارە":"status-payment","کێشەی هەیە":"status-issue"};
+const CARD_SC={"تەواوبوو":"card-done","لە کاردایە":"card-progress","چاوەڕێی پارچە":"card-waiting","کێشەی پارە":"card-payment","کێشەی هەیە":"card-issue"};
 const STATUS_ICONS={"تەواوبوو":"check","لە کاردایە":"loader","چاوەڕێی پارچە":"hourglass","کێشەی پارە":"wallet","کێشەی هەیە":"alert-triangle"};
 const BAR_COLORS=["#059669","#7c3aed","#d97706","#6b21a8","#dc2626","#2563eb","#0d9488"];
-const KEYS={sysList:"managed_systems_v1",stList:"managed_statuses_v1",theme:"app_theme_v1",lang:"app_lang",labels:"custom_field_labels_v1",contract:"custom_contract_v1",curPass:"saved_cur_pass_v1"};
+const KEYS={sysList:"managed_systems_v1",stList:"managed_statuses_v1",theme:"app_theme_v1",lang:"app_lang",labels:"custom_field_labels_v1",contract:"custom_contract_v1",sort:"app_sort_v1"};
+
+// Clean up any legacy plaintext password saved from older versions
+localStorage.removeItem("saved_cur_pass_v1");
 
 let icoQueued=false;
 const refreshIcons=()=>{if(icoQueued||!window.lucide)return;icoQueued=true;queueMicrotask(()=>{icoQueued=false;lucide.createIcons();});};
@@ -731,6 +826,24 @@ const fmtDate=raw=>{
 };
 const dateTag=raw=>`<bdi class="date-ltr">${esc(fmtDate(raw))}</bdi>`;
 const appendColon=s=>{const v=String(s||"").trim();return(!v||/[:：]$/.test(v))?v:`${v}:`;};
+
+const cleanTelPhone=raw=>String(raw||"").replace(/[^\d+]/g,"");
+const normalizeWaPhone=raw=>{
+  let p=String(raw||"").replace(/[\s\-().]/g,"");
+  if(p.startsWith("00"))p=p.slice(2);
+  if(p.startsWith("+"))p=p.slice(1);
+  if(/^07\d{9}$/.test(p))p="964"+p.slice(1);
+  return p.replace(/\D/g,"");
+};
+const buildWaUrl=(l,targetLang=lang)=>{
+  const num=normalizeWaPhone(l.phone);if(!num)return"";
+  const d=t(targetLang),pay=getLogPaymentSummary(l,targetLang),fee=formatFeeDisplay(l,targetLang);
+  const lines=[`${d.waGreeting}`,`${appendColon(d.fTitle)} ${l.title||""}`];
+  if(l.site)lines.push(`${appendColon(d.lblSite)} ${l.site}`);
+  if(fee)lines.push(`${appendColon(d.lblAmount)} ${fee}`);
+  if(pay.hasRem)lines.push(`${appendColon(d.lblRem)} ${pay.remText}`);
+  return `https://wa.me/${num}?text=${encodeURIComponent(lines.join("\n"))}`;
+};
 
 const readJson=(k,fb)=>{try{const r=localStorage.getItem(k);return r===null?fb:JSON.parse(r);}catch{return fb;}};
 const loadManagedList=(k,fb)=>{const a=readJson(k,fb);return Array.isArray(a)?a.map(x=>String(x||"").trim()).filter(Boolean):[...fb];};
@@ -769,12 +882,26 @@ const formatFeeDisplay=(l,targetLang=lang)=>{
   return items.length?items.map(it=>fmtMoney(it.amount,it.currency,targetLang)).join(" + "):String(l?.amount??"").trim();
 };
 const sumHistory=arr=>arr.reduce((s,it)=>{const c=normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD";s[c]+=Math.max(0,parseNum(it.amount));return s;},{USD:0,IQD:0});
+const getPaidHistoryFromLog=l=>{
+  if(Array.isArray(l?.paidHistory)&&l.paidHistory.length)
+    return l.paidHistory.map(it=>({amount:parseNum(it.amount),currency:normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD"})).filter(it=>it.amount>0);
+  const ps=getPaidSumsFromLog(l);
+  return[...(ps.USD>0?[{amount:ps.USD,currency:"USD"}]:[]),...(ps.IQD>0?[{amount:ps.IQD,currency:"IQD"}]:[])];
+};
 const getPaidSumsFromLog=l=>l?.paidAmounts&&typeof l.paidAmounts==="object"
   ?{USD:Math.max(0,parseNum(l.paidAmounts.USD)),IQD:Math.max(0,parseNum(l.paidAmounts.IQD))}
   :Array.isArray(l?.paidHistory)?sumHistory(l.paidHistory):{USD:0,IQD:0};
 const getRemainingSums=(feeItems,paidSums)=>{
   const tot=sumHistory(feeItems);
   return{USD:Math.max(0,tot.USD-(paidSums.USD||0)),IQD:Math.max(0,tot.IQD-(paidSums.IQD||0))};
+};
+const getPaymentPct=(feeItems,paidSums)=>{
+  const tot=sumHistory(feeItems);
+  const ratios=[];
+  if(tot.USD>0)ratios.push(Math.min(1,(paidSums.USD||0)/tot.USD));
+  if(tot.IQD>0)ratios.push(Math.min(1,(paidSums.IQD||0)/tot.IQD));
+  if(!ratios.length)return 0;
+  return Math.round((ratios.reduce((a,b)=>a+b,0)/ratios.length)*100);
 };
 const formatMoneyPairText=(sums,mode="USD",targetLang=lang)=>{
   const parts=[];
@@ -786,11 +913,13 @@ const getLogPaymentSummary=(l,targetLang=lang)=>{
   const d=t(targetLang),feeItems=normalizeFeeItems(l),mode=detectFeeMode(l);
   const paidSums=getPaidSumsFromLog(l),remSums=getRemainingSums(feeItems,paidSums);
   const hasPaid=paidSums.USD>0||paidSums.IQD>0,hasRem=remSums.USD>0||remSums.IQD>0;
-  const hasStruct=Boolean((l?.paidAmounts&&typeof l.paidAmounts==="object")||l?.paidHistory?.length||feeItems.length);
+  const hasFee=feeItems.length>0;
+  const pct=getPaymentPct(feeItems,paidSums);
+  const hasStruct=Boolean((l?.paidAmounts&&typeof l.paidAmounts==="object")||l?.paidHistory?.length||hasFee);
   const legacyText=!hasStruct&&l?.payment?String(l.payment).trim():"";
   const paidText=hasPaid?formatMoneyPairText(paidSums,mode,targetLang):d.nothingPaid;
   const remText=formatMoneyPairText(remSums,mode,targetLang);
-  return{hasPaid,hasRem,paidSums,remSums,paidText,remText,legacyText,fullText:legacyText||`${d.lblPaid}: ${paidText} | ${d.lblRem}: ${remText}`};
+  return{hasFee,hasPaid,hasRem,pct,mode,feeItems,paidSums,remSums,paidText,remText,legacyText,fullText:legacyText||`${d.lblPaid}: ${paidText} | ${d.lblRem}: ${remText}`};
 };
 
 const I18N={
@@ -801,6 +930,13 @@ const I18N={
     ownerName:"شێرزاد ئەبوبەکر",ownerRole:"ئەندازیاری ئۆتۆمەیشن",
     langRowLbl:"زمان",langNameCkb:"کوردی",langNameAr:"عەرەبی",langModalTitle:"زمان هەڵبژێرە",
     accountTrashLbl:"سڕدراوەکان",lblPaid:"دراوە",lblRem:"ماوە",nothingPaid:"هیچ نەدراوە",
+    paidFullShort:"تەواو دراوە",quickPayBtn:"+ پارە",quickPayTitle:"زیادکردنی پارەی دراو",
+    quickPayAmountLbl:"بڕی پارەی وەرگیراو",quickPayFillRem:"تەواوکردنی ماوە",
+    quickPaySaved:"بڕی پارەکە بە سەرکەوتوویی زیاد کرا.",quickStatusSaved:"دۆخی کارەکە گۆڕدرا.",
+    quickStatusAria:"گۆڕینی خێرای دۆخ",
+    sortDateDesc:"نوێترین بەروار",sortDateAsc:"کۆنترین بەروار",sortCreatedDesc:"کاتی تۆمارکردن",sortRemDesc:"زۆرترین ماوە",
+    miniRemLabel:"کۆی ماوە:",miniAllPaid:"هەموو پارەکان دراون",miniCountSuffix:"کار",
+    callAria:"پەیوەندیکردن",waAria:"ناردن لە واتسئەپ",waGreeting:"سڵاو بەڕێز، سەبارەت بە کارەکەتان:",
     addPaidBtn:"زیادکردن",paidPh:"بڕی دراو بنووسە...",undoPaidTitle:"گەڕاندنەوە",addPaidAria:"زیادکردنی پارەی دراو",
     closeAria:"داخستن",cancelAria:"پاشگەزبوونەوە",appNameTitle:"تۆماری کاری ئۆتۆمەیشن",
     contractSingle:x=>`عەقدی کاری تەکنیکی - ${x}`,contractAll:"لیستی کارەکانی ئەندازیاری ئۆتۆمەیشن",
@@ -852,18 +988,19 @@ const I18N={
     reportByStatus:"ئامار بەپێی دۆخ",reportBySystem:"ئامار بەپێی جۆری سیستەم",
     showAll:"پیشاندانی هەموو ▾",showLess:"پیشاندانی کەمتر ▴",
     reportNoItems:"هیچ کارێک بۆ ئەم فلتەرە نییە.",
-    searchPh:"گەڕان بەدوای کارگە، ناونیشان، PLC...",allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
+    searchPh:"گەڕان بەدوای کارگە، ناونیشان، ژمارە، PLC...",allSystems:"هەموو سیستەمەکان",allStatuses:"هەموو دۆخەکان",
     allYears:"هەموو ساڵەکان",clearFilters:"پاککردنەوە",loadErr:"نەتوانرا زانیارییەکان بهێنرێن.",
     permErr:"کێشەی مۆڵەتی بنکەدراوە (Rules): تکایە لە Firebase بەشی Firestore > Rules دڵنیابە لەوەی allow read, write: if request.auth != null; دانراوە.",
     connErr:"کێشەیەک لە پەیوەندی بە بنکەدراوە ڕوویدا: ",
     emptyAll:"هێشتا هیچ کارێک تۆمار نەکراوە. کلیک لە (+) بکە بۆ دەستپێکردن.",emptyFilter:"هیچ تۆمارێک لەگەڵ گەڕانەکەت ناگونجێت.",
-    flagMaterials:"مەوادی کڕدراو",flagDetails:"وردەکاری",flagSolution:"چارەسەر",flagNotes:"تێبینی",
-    lblSite:"شوێن / کارگە",lblDate:"بەروار",lblSystem:"جۆری سیستەم",lblBrand:"براند و مۆدێل",
+    flagMaterials:"مەواد",flagDetails:"وردەکاری",flagSolution:"چارەسەر",flagNotes:"تێبینی",
+    lblSite:"شوێن / کارگە",lblDate:"بەروار",lblSystem:"جۆری سیستەم",lblBrand:"براند و مۆدێل",lblPhone:"ژمارە تەلەفۆن",
     lblAmount:"حەقدەست",lblPayment:"دۆخی پارەدان",lblMaterials:"مەوادی کڕدراو",lblDetails:"وردەکاری و کێشە",lblSolution:"چارەسەر",lblNotes:"تێبینی",
     btnPdf:"PDF",btnEdit:"دەستکاری",btnDel:"سڕینەوە",modalAdd:"تۆمارکردنی کاری نوێ",modalEdit:"دەستکاریکردنی تۆمار",
     fTitle:"ناونیشانی کار / پڕۆژە",fTitlePh:"نموونە: بەرنامەڕێژیی PLCـی هۆڵی ١",
     fSite:"ناوی کارگە / شوێن / کڕیار",fSitePh:"نموونە: کارگەی ئاسن - هەولێر",fDate:"بەروار",fSystem:"جۆری سیستەم",
     fBrand:"براند و مۆدێلی ئامێر",fBrandPh:"نموونە: Siemens S7-1200 / Delta VFD",fStatus:"دۆخی کار",
+    fPhone:"ژمارە تەلەفۆنی کڕیار (ئارەزوومەندانە)",fPhonePh:"نموونە: 07501234567",
     fAmount:"حەقدەست / بڕی پارەی کار",fDualUsdPh:"دۆلار (500)",fDualIqdPh:"دینار (600000)",
     fPayment:"دۆخی پارەدان (دراوە و ماوە)",fMaterials:"مەوادی کڕدراو بۆ کڕیار",fMaterialsPh:"وایر، کێبڵ ترەی، ئەشیا...",
     fDetails:"وردەکاری و کێشە تەکنیکییەکان",fDetailsPh:"I/O، IP، کۆدی هەڵە...",
@@ -886,6 +1023,13 @@ const I18N={
     ownerName:"شيرزاد أبوبكر",ownerRole:"مهندس أتمتة",
     langRowLbl:"اللغة",langNameCkb:"کوردی",langNameAr:"العربية",langModalTitle:"اختر اللغة",
     accountTrashLbl:"المحذوفات",lblPaid:"المدفوع",lblRem:"المتبقي",nothingPaid:"لم يُدفع شيء",
+    paidFullShort:"مدفوع بالكامل",quickPayBtn:"+ دفعة",quickPayTitle:"إضافة مبلغ مدفوع",
+    quickPayAmountLbl:"المبلغ المستلم",quickPayFillRem:"تسديد المتبقي",
+    quickPaySaved:"تمت إضافة المبلغ المدفوع بنجاح.",quickStatusSaved:"تم تحديث حالة العمل.",
+    quickStatusAria:"تغيير سريع للحالة",
+    sortDateDesc:"أحدث تاريخ",sortDateAsc:"أقدم تاريخ",sortCreatedDesc:"وقت التسجيل",sortRemDesc:"أكبر متبقي",
+    miniRemLabel:"إجمالي المتبقي:",miniAllPaid:"جميع المبالغ مدفوعة",miniCountSuffix:"عمل",
+    callAria:"اتصال هاتفي",waAria:"إرسال عبر واتساب",waGreeting:"مرحباً، بخصوص عملكم:",
     addPaidBtn:"إضافة",paidPh:"اكتب المبلغ المدفوع...",undoPaidTitle:"تراجع",addPaidAria:"إضافة مبلغ مدفوع",
     closeAria:"إغلاق",cancelAria:"إلغاء",appNameTitle:"سجل أعمال الأتمتة",
     contractSingle:x=>`عقد عمل فني - ${x}`,contractAll:"قائمة أعمال هندسة الأتمتة",
@@ -938,18 +1082,19 @@ const I18N={
     reportByStatus:"الإحصاء حسب الحالة",reportBySystem:"الإحصاء حسب نوع النظام",
     showAll:"عرض الكل ▾",showLess:"عرض أقل ▴",
     reportNoItems:"لا توجد أعمال مطابقة لهذا الفلتر.",
-    searchPh:"بحث عن مصنع، عنوان، PLC...",allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
+    searchPh:"بحث عن مصنع، عنوان، هاتف، PLC...",allSystems:"جميع الأنظمة",allStatuses:"جميع الحالات",
     allYears:"جميع السنوات",clearFilters:"مسح",loadErr:"تعذر جلب البيانات.",
     permErr:"مشكلة في صلاحيات قاعدة البيانات (Rules): يرجى التأكد في Firebase ضمن Firestore > Rules من وجود allow read, write: if request.auth != null;.",
     connErr:"حدث خطأ في الاتصال بقاعدة البيانات: ",
     emptyAll:"لم يتم تسجيل أي عمل بعد. اضغط على (+) للبدء.",emptyFilter:"لا توجد سجلات مطابقة لبحثك.",
-    flagMaterials:"مواد مشتراة",flagDetails:"التفاصيل",flagSolution:"الحل",flagNotes:"ملاحظات",
-    lblSite:"الموقع / المصنع",lblDate:"التاريخ",lblSystem:"نوع النظام",lblBrand:"الماركة والموديل",
+    flagMaterials:"مواد",flagDetails:"التفاصيل",flagSolution:"الحل",flagNotes:"ملاحظات",
+    lblSite:"الموقع / المصنع",lblDate:"التاريخ",lblSystem:"نوع النظام",lblBrand:"الماركة والموديل",lblPhone:"رقم الهاتف",
     lblAmount:"الأجور",lblPayment:"حالة الدفع",lblMaterials:"المواد المشتراة",lblDetails:"التفاصيل والأعطال",lblSolution:"الحل",lblNotes:"ملاحظات",
     btnPdf:"PDF",btnEdit:"تعديل",btnDel:"حذف",modalAdd:"تسجيل عمل جديد",modalEdit:"تعديل السجل",
     fTitle:"عنوان العمل / المشروع",fTitlePh:"مثال: برمجة PLC",
     fSite:"اسم المصنع / الموقع / العميل",fSitePh:"مثال: مصنع أربيل",fDate:"التاريخ",fSystem:"نوع النظام",
     fBrand:"الماركة وموديل الجهاز",fBrandPh:"Siemens S7-1200",fStatus:"حالة العمل",
+    fPhone:"رقم هاتف العميل (اختياري)",fPhonePh:"مثال: 07501234567",
     fAmount:"الأجور / مبلغ العمل",fDualUsdPh:"دولار (500)",fDualIqdPh:"دينار (600000)",
     fPayment:"حالة الدفع (المدفوع والمتبقي)",fMaterials:"المواد المشتراة للعميل",fMaterialsPh:"واير، كيبل تري...",
     fDetails:"التفاصيل والأعطال الفنية",fDetailsPh:"I/O، IP، كود الخطأ...",
@@ -969,7 +1114,8 @@ const I18N={
 
 let lang=localStorage.getItem(KEYS.lang)==="ar"?"ar":"ckb";
 let theme=localStorage.getItem(KEYS.theme)==="dark"?"dark":"light";
-let currentView="home",pdfLang=lang,allLogs=[],unsub=null,pdfState=null,alertTimer=null,activeViewLogId=null;
+let sortBy=localStorage.getItem(KEYS.sort)||"date_desc";
+let currentView="home",pdfLang=lang,allLogs=[],unsub=null,pdfState=null,alertTimer=null,activeViewLogId=null,quickPayLogId=null;
 let draftSys=[],draftSt=[],formPaidHistory=[],reportTab="overview",showAllSysBars=false;
 let reportFilters={year:"",status:"",system:"",site:"",payFilter:""};
 const purgedIds=new Set();
@@ -986,16 +1132,17 @@ const closeModalById=id=>{
   const el=$(id);if(!el)return;
   el.classList.add("hidden");
   if(id==="view-modal")activeViewLogId=null;
+  if(id==="quick-pay-modal")quickPayLogId=null;
 };
 const closeAllCardMenus=()=>{
-  document.querySelectorAll(".card-menu-pop").forEach(el=>el.classList.add("hidden"));
+  document.querySelectorAll(".card-menu-pop,.status-quick-pop").forEach(el=>el.classList.add("hidden"));
   document.querySelectorAll(".log-card.menu-open").forEach(el=>el.classList.remove("menu-open"));
 };
 document.addEventListener("click",e=>{
   const closeBtn=e.target.closest("[data-close]");
   if(closeBtn)return closeModalById(closeBtn.dataset.close);
   if(e.target.matches(".modal-backdrop[data-backdrop-close]"))return closeModalById(e.target.id);
-  if(!e.target.closest(".log-top-right")&&!e.target.closest(".card-menu-pop"))closeAllCardMenus();
+  if(!e.target.closest(".log-top-right")&&!e.target.closest(".card-menu-pop")&&!e.target.closest(".status-quick-pop"))closeAllCardMenus();
 });
 window.addEventListener("scroll",closeAllCardMenus,{passive:true});
 window.addEventListener("resize",closeAllCardMenus);
@@ -1071,7 +1218,6 @@ document.querySelectorAll(".lang-choice-btn").forEach(btn=>btn.onclick=()=>{
 const showPassFeedback=(msg,type="error")=>{const fb=$("password-feedback");fb.textContent=msg;fb.className=`alert alert-${type}`;};
 $("btn-open-password").onclick=()=>{
   $("password-form").reset();
-  $("cur-password").value=localStorage.getItem(KEYS.curPass)||"";
   $("password-feedback").className="alert hidden";
   $("password-modal").classList.remove("hidden");
 };
@@ -1085,9 +1231,7 @@ $("password-form").addEventListener("submit",async e=>{
   try{
     await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,cur));
     await updatePassword(user,nw);
-    localStorage.setItem(KEYS.curPass,nw);
     $("password-form").reset();
-    $("cur-password").value=nw;
     showPassFeedback(d.passUpdated,"success");
     setTimeout(()=>{closeModalById("password-modal");showAlert(d.passUpdated);},1100);
   }catch(err){
@@ -1128,6 +1272,11 @@ function populateSelects(){
   $("f-status").innerHTML=opts(statuses,trSt);
   $("f-currency-mode").innerHTML=opts(["USD","IQD","DUAL"],currencyLabel);
   $("paid-add-currency").innerHTML=opts(["USD","IQD"],currencyLabel);
+  $("qp-currency").innerHTML=opts(["USD","IQD"],currencyLabel);
+  $("sort-select").innerHTML=[
+    ["date_desc",d.sortDateDesc],["date_asc",d.sortDateAsc],["created_desc",d.sortCreatedDesc],["rem_desc",d.sortRemDesc]
+  ].map(([k,lbl])=>`<option value="${k}">${esc(lbl)}</option>`).join("");
+  $("sort-select").value=["date_desc","date_asc","created_desc","rem_desc"].includes(sortBy)?sortBy:"date_desc";
   $("filter-system").value=systems.includes(pfSys)?pfSys:"";
   $("filter-status").value=statuses.includes(pfSt)?pfSt:"";
   $("filter-year").value=years.includes(pfYr)?pfYr:"";
@@ -1136,6 +1285,7 @@ function populateSelects(){
   $("f-currency-mode").value=["USD","IQD","DUAL"].includes(pmCur)?pmCur:"USD";
   syncCurrencyInputs();syncSearchAndFilterUI();
 }
+$("sort-select").onchange=e=>{sortBy=e.target.value;localStorage.setItem(KEYS.sort,sortBy);renderLogs();};
 
 function readAmountFormValues(){
   const mode=normalizeCurrencyCode($("f-currency-mode").value),items=[];
@@ -1206,19 +1356,12 @@ function setAmountFormValues(l){
   $("f-currency-mode").value=mode;
   if(mode==="DUAL"){$("f-amount-usd").value=usd;$("f-amount-iqd").value=iqd;}
   else $("f-amount-single").value=mode==="IQD"?iqd:usd;
-  if(Array.isArray(l.paidHistory)&&l.paidHistory.length)
-    formPaidHistory=l.paidHistory.map(it=>({amount:parseNum(it.amount),currency:normalizeCurrencyCode(it.currency)==="IQD"?"IQD":"USD"})).filter(it=>it.amount>0);
-  else{
-    const ps=getPaidSumsFromLog(l);
-    formPaidHistory=[...(ps.USD>0?[{amount:ps.USD,currency:"USD"}]:[]),...(ps.IQD>0?[{amount:ps.IQD,currency:"IQD"}]:[])];
-  }
+  formPaidHistory=getPaidHistoryFromLog(l);
   syncCurrencyInputs();
 }
 
 const applyFormFieldLabels=()=>FIELD_KEYS.forEach(k=>setText("lbl-f-"+k.slice(1).toLowerCase(),fieldLabel(k)));
-function updateTrashCount(){
-  setText("trash-count-val",String(trashLogs().length));
-}
+function updateTrashCount(){setText("trash-count-val",String(trashLogs().length));}
 
 function refreshLiveViews(){
   applyFormFieldLabels();populateSelects();renderStatsAndLogs();
@@ -1227,9 +1370,60 @@ function refreshLiveViews(){
   if(currentView==="settings")renderSettingsTabs();
   if(!$("trash-modal").classList.contains("hidden"))renderTrashModal();
   if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){const cur=activeLogs().find(x=>x.id===activeViewLogId);if(cur)openViewModal(cur);}
+  if(!$("quick-pay-modal").classList.contains("hidden")&&quickPayLogId){const cur=activeLogs().find(x=>x.id===quickPayLogId);if(cur)openQuickPayModal(cur);}
   if(!$("pdf-modal").classList.contains("hidden")&&pdfState)renderPdfContent();
   if(!$("lang-modal").classList.contains("hidden"))syncLangModalUI();
 }
+
+/* Quick Payment Modal */
+function openQuickPayModal(l){
+  quickPayLogId=l.id;
+  const d=t(),pay=getLogPaymentSummary(l,lang),fee=formatFeeDisplay(l,lang)||"-";
+  setText("qp-modal-title",d.quickPayTitle);
+  setText("qp-job-name",l.title||"");
+  setText("lbl-qp-amount",d.quickPayAmountLbl);
+  $("qp-summary").innerHTML=`
+    <div class="qp-box"><span>${esc(d.lblAmount)}</span><strong>${esc(fee)}</strong></div>
+    <div class="qp-box"><span>${esc(d.lblRem)}</span><strong class="${pay.hasRem?"fin-txt-red":"fin-txt-green"}">${esc(pay.remText)}</strong></div>
+  `;
+  $("qp-amount").value="";
+  $("qp-amount").placeholder=d.paidPh;
+  const isDual=pay.mode==="DUAL";
+  $("qp-currency").classList.toggle("hidden",!isDual);
+  $("qp-currency").value=pay.remSums.IQD>0&&pay.remSums.USD<=0?"IQD":(pay.mode==="IQD"?"IQD":"USD");
+
+  const chips=[];
+  if(pay.remSums.USD>0)chips.push(`<button type="button" class="qp-fill-chip" data-amt="${pay.remSums.USD}" data-cur="USD">${esc(d.quickPayFillRem)}: ${esc(fmtMoney(pay.remSums.USD,"USD"))}</button>`);
+  if(pay.remSums.IQD>0)chips.push(`<button type="button" class="qp-fill-chip" data-amt="${pay.remSums.IQD}" data-cur="IQD">${esc(d.quickPayFillRem)}: ${esc(fmtMoney(pay.remSums.IQD,"IQD"))}</button>`);
+  $("qp-fill-row").innerHTML=chips.join("");
+  $("qp-fill-row").querySelectorAll(".qp-fill-chip").forEach(ch=>ch.onclick=()=>{
+    $("qp-amount").value=ch.dataset.amt;
+    if(isDual)$("qp-currency").value=ch.dataset.cur;
+  });
+  $("quick-pay-modal").classList.remove("hidden");
+  requestAnimationFrame(()=>$("qp-amount").focus());
+}
+
+$("quick-pay-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const l=activeLogs().find(x=>x.id===quickPayLogId);if(!l)return;
+  const amt=parseNum($("qp-amount").value);if(amt<=0)return;
+  const mode=detectFeeMode(l);
+  const cur=mode==="DUAL"?(normalizeCurrencyCode($("qp-currency").value)==="IQD"?"IQD":"USD"):(mode==="IQD"?"IQD":"USD");
+  const nextHistory=[...getPaidHistoryFromLog(l),{amount:amt,currency:cur}];
+  const feeItems=normalizeFeeItems(l),paidSums=sumHistory(nextHistory),remSums=getRemainingSums(feeItems,paidSums);
+  const hasPaid=paidSums.USD>0||paidSums.IQD>0;
+  const btn=$("btn-save-qp");setBtn(btn,t().saving,true);
+  try{
+    await updateDoc(doc(db,"automation_logs",l.id),{
+      paidHistory:nextHistory,paidAmounts:paidSums,remainingAmounts:remSums,
+      payment:`${I18N.ckb.lblPaid}: ${hasPaid?formatMoneyPairText(paidSums,mode,"ckb"):I18N.ckb.nothingPaid} | ${I18N.ckb.lblRem}: ${formatMoneyPairText(remSums,mode,"ckb")}`,
+      updatedAt:Date.now()
+    });
+    closeModalById("quick-pay-modal");showAlert(t().quickPaySaved);
+  }catch(err){showAlert(t().saveErr+err.message,"error");}
+  finally{setBtn(btn,t().addPaidBtn,false,"check");}
+});
 
 function computeReportData(list,targetLang=lang){
   const fee={USD:0,IQD:0},paid={USD:0,IQD:0},rem={USD:0,IQD:0},siteMap=new Map(),brandMap=new Map(),debtors=[];
@@ -1450,14 +1644,15 @@ function applyLang(){
     "lbl-pass-row":d.passBtn,"lbl-lang-row":d.langRowLbl,"current-lang-val":lang==="ar"?d.langNameAr:d.langNameCkb,
     "account-trash-lbl":d.accountTrashLbl,"password-modal-title":d.passTitle,"lbl-cur-pass":d.lblCurPass,
     "lbl-new-pass":d.lblNewPass,"lbl-confirm-pass":d.lblConfirmPass,"btn-cancel-password":d.cancel,
-    "login-title":d.loginTitle,"login-sub":d.loginSub,"lbl-login-email":d.loginEmail,"lbl-login-pass":d.loginPass,
-    "trash-modal-title":d.trashTitle,"lbl-dual-usd":d.curDollar,"lbl-dual-iqd":d.curDinar,
+    "btn-cancel-qp":d.cancel,"login-title":d.loginTitle,"login-sub":d.loginSub,"lbl-login-email":d.loginEmail,
+    "lbl-login-pass":d.loginPass,"trash-modal-title":d.trashTitle,"lbl-dual-usd":d.curDollar,"lbl-dual-iqd":d.curDinar,
     "lbl-paid-title":d.lblPaid,"lbl-rem-title":d.lblRem,"btn-clear-filters":d.clearFilters,
     "btn-cancel-modal":d.cancel,"pdf-modal-title":d.pdfModalTitle
   }).forEach(([id,v])=>setText(id,v));
 
   [
-    ["btn-save-password","save",d.savePass,14],["login-btn","log-in",d.loginBtn,15],["btn-logout","log-out",d.logout,16],
+    ["btn-save-password","save",d.savePass,14],["btn-save-qp","check",d.addPaidBtn,14],
+    ["login-btn","log-in",d.loginBtn,15],["btn-logout","log-out",d.logout,16],
     ["btn-confirm-add-paid","check",d.addPaidBtn,13],["btn-save-log","cloud-upload",d.save,15],
     ["btn-view-pdf","file-down",d.btnPdf,14],["btn-view-edit","pencil",d.btnEdit,14],["btn-view-delete","trash-2",d.btnDel,14],
     ["btn-download-pdf","download",d.pdfDownload,14],["btn-share-pdf","share-2",d.pdfShare,14],["btn-print-pdf","printer",d.pdfPrint,14]
@@ -1465,7 +1660,7 @@ function applyLang(){
 
   Object.entries({
     "search-input":d.searchPh,"paid-add-input":d.paidPh,"f-amount-usd":d.fDualUsdPh,"f-amount-iqd":d.fDualIqdPh,
-    "f-title":d.fTitlePh,"f-site":d.fSitePh,"f-brand":d.fBrandPh,"f-materials":d.fMaterialsPh,
+    "f-title":d.fTitlePh,"f-site":d.fSitePh,"f-brand":d.fBrandPh,"f-phone":d.fPhonePh,"f-materials":d.fMaterialsPh,
     "f-details":d.fDetailsPh,"f-solution":d.fSolutionPh,"f-notes":d.fNotesPh
   }).forEach(([id,v])=>{if($(id))$(id).placeholder=v;});
 
@@ -1485,11 +1680,11 @@ $("login-form").addEventListener("submit",async e=>{
   setBtn(btn,t().loginWait,true);
   try{
     await signInWithEmailAndPassword(auth,$("login-email").value.trim(),pass);
-    localStorage.setItem(KEYS.curPass,pass);
+    $("login-password").value="";
   }catch{setText("login-error",t().loginErr);$("login-error").classList.remove("hidden");}
   finally{setBtn(btn,t().loginBtn,false,"log-in");}
 });
-$("btn-logout").onclick=()=>{localStorage.removeItem(KEYS.curPass);signOut(auth);};
+$("btn-logout").onclick=()=>signOut(auth);
 
 const renderSkeletons=()=>$("logs-container").innerHTML=[0,1,2].map(i=>`<div class="skeleton-card" style="animation-delay:${i*80}ms" aria-hidden="true"><div class="skel-head">${logoHtml(22,"skel-logo")}<div class="skel-line"></div></div><div class="skel-row"><div class="skel-pill"></div><div class="skel-pill"></div></div></div>`).join("");
 
@@ -1532,78 +1727,147 @@ onAuthStateChanged(auth,user=>{
       if(!$("view-modal").classList.contains("hidden")&&activeViewLogId){
         const upd=activeLogs().find(x=>x.id===activeViewLogId);upd?openViewModal(upd):closeModalById("view-modal");
       }
+      if(!$("quick-pay-modal").classList.contains("hidden")&&quickPayLogId){
+        const upd=activeLogs().find(x=>x.id===quickPayLogId);upd?openQuickPayModal(upd):closeModalById("quick-pay-modal");
+      }
     },err=>{
       showAlert(err.code==="permission-denied"?t().permErr:t().connErr+err.message,"error");
       $("logs-container").innerHTML=`<div class="empty-state">${esc(t().loadErr)}</div>`;
     });
   }else{
-    ["password-modal","lang-modal","trash-modal","view-modal","log-modal","pdf-modal"].forEach(closeModalById);
+    ["password-modal","lang-modal","trash-modal","view-modal","log-modal","pdf-modal","quick-pay-modal"].forEach(closeModalById);
     closeAllCardMenus();if(unsub){unsub();unsub=null;}allLogs=[];purgedIds.clear();currentView="home";
-    localStorage.removeItem(KEYS.curPass);
     $("app-screen").classList.add("hidden");$("login-screen").classList.remove("hidden");
   }
 });
 
 const getFiltered=()=>{
   const q=$("search-input").value.trim().toLowerCase(),sys=$("filter-system").value,st=$("filter-status").value,yr=$("filter-year").value;
-  return activeLogs().filter(l=>{
+  const list=activeLogs().filter(l=>{
     if((sys&&l.system!==sys)||(st&&l.status!==st)||(yr&&!(l.date||"").startsWith(yr+"-")))return false;
     if(!q)return true;
-    return [l.title,l.site,l.brand,formatFeeDisplay(l,"ckb"),formatFeeDisplay(l,"ar"),getLogPaymentSummary(l,"ckb").fullText,getLogPaymentSummary(l,"ar").fullText,l.payment,l.materials,l.details,l.solution,l.notes,l.date,fmtDate(l.date),trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
+    return [l.title,l.site,l.brand,l.phone,formatFeeDisplay(l,"ckb"),formatFeeDisplay(l,"ar"),getLogPaymentSummary(l,"ckb").fullText,getLogPaymentSummary(l,"ar").fullText,l.payment,l.materials,l.details,l.solution,l.notes,l.date,fmtDate(l.date),trSys(l.system),trSt(l.status)].join(" ").toLowerCase().includes(q);
+  });
+  return list.sort((a,b)=>{
+    if(sortBy==="date_asc")return fmtDate(a.date||"").localeCompare(fmtDate(b.date||""))||(a.createdAt||0)-(b.createdAt||0);
+    if(sortBy==="created_desc")return(b.createdAt||0)-(a.createdAt||0);
+    if(sortBy==="rem_desc"){
+      const ra=getLogPaymentSummary(a).remSums,rb=getLogPaymentSummary(b).remSums;
+      const sa=ra.USD*1500+ra.IQD,sb=rb.USD*1500+rb.IQD;
+      return sb-sa||fmtDate(b.date||"").localeCompare(fmtDate(a.date||""));
+    }
+    return fmtDate(b.date||"").localeCompare(fmtDate(a.date||""))||(b.createdAt||0)-(a.createdAt||0);
   });
 };
+
 const metaPills=l=>`<span class="meta-pill auto-dir">${ico("map-pin",12)} ${esc(l.site)}</span><span class="meta-pill">${ico("calendar",12)} ${dateTag(l.date)}</span><span class="meta-pill auto-dir">${ico("cpu",12)} ${esc(trSys(l.system))}</span>${l.brand?`<span class="meta-pill auto-dir">${ico("wrench",12)} ${esc(l.brand)}</span>`:""}`;
+
+function renderMiniSummary(list){
+  const subbar=$("home-subbar");
+  if(!activeLogs().length){subbar.classList.add("hidden");return;}
+  subbar.classList.remove("hidden");
+  const d=t();
+  const rem={USD:0,IQD:0};
+  list.forEach(l=>{const r=getLogPaymentSummary(l).remSums;rem.USD+=r.USD;rem.IQD+=r.IQD;});
+  const remParts=[];
+  if(rem.USD>0)remParts.push(fmtMoney(rem.USD,"USD"));
+  if(rem.IQD>0)remParts.push(fmtMoney(rem.IQD,"IQD"));
+  const remHtml=remParts.length
+    ?`<span class="mini-sum-pill mini-sum-rem">${ico("wallet",13)}<span>${esc(d.miniRemLabel)} ${esc(remParts.join(" + "))}</span></span>`
+    :`<span class="mini-sum-pill mini-sum-ok">${ico("check-circle-2",13)}<span>${esc(d.miniAllPaid)}</span></span>`;
+  $("mini-summary").innerHTML=remHtml;
+}
 
 function renderLogs(){
   closeAllCardMenus();
-  const list=getFiltered(),d=t();
+  const list=getFiltered(),d=t(),allStatuses=getStatuses();
+  renderMiniSummary(list);
   if(!list.length){$("logs-container").innerHTML=`<div class="empty-state">${esc(activeLogs().length?d.emptyFilter:d.emptyAll)}</div>`;return;}
+
   $("logs-container").innerHTML=list.map((l,idx)=>{
-    const fee=formatFeeDisplay(l,lang),pay=getLogPaymentSummary(l,lang),flags=[];
-    if(fee)flags.push(`<span class="mini-flag" dir="auto">${ico("wallet",11)} ${esc(fee)}</span>`);
-    if(fee||pay.hasPaid||pay.legacyText){
-      if(pay.legacyText)flags.push(`<span class="mini-flag" dir="auto">${ico("credit-card",11)} ${esc(pay.legacyText)}</span>`);
-      else{
-        flags.push(`<span class="mini-flag ${pay.hasPaid?"mini-flag-green":"mini-flag-red"}" dir="auto">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span>`);
-        if(pay.hasRem)flags.push(`<span class="mini-flag mini-flag-red" dir="auto">${esc(d.lblRem)}: ${esc(pay.remText)}</span>`);
-      }
+    const fee=formatFeeDisplay(l,lang),pay=getLogPaymentSummary(l,lang);
+    const cardCls=CARD_SC[l.status]||"card-progress";
+
+    // Financial block
+    let finHtml="";
+    if(pay.legacyText){
+      finHtml=`<div class="card-fin-box"><div class="card-fin-top"><span class="card-fin-fee">${ico("credit-card",13)} ${esc(pay.legacyText)}</span></div></div>`;
+    }else if(pay.hasFee&&!pay.hasRem){
+      finHtml=`<div class="card-fin-box card-fin-paid"><span class="card-fin-fee fin-txt-green">${ico("check-circle-2",14)} <span>${esc(fee)}</span></span><span class="fin-txt-green" style="font-size:.75rem;font-weight:800">${esc(d.paidFullShort)}</span></div>`;
+    }else if(pay.hasFee||pay.hasPaid){
+      const qpBtn=pay.hasRem?`<button type="button" class="card-quick-pay-btn" data-act="quickpay">${esc(d.quickPayBtn)}</button>`:"";
+      finHtml=`<div class="card-fin-box">
+        <div class="card-fin-top">
+          <span class="card-fin-fee">${ico("wallet",13)} <span>${esc(fee||"-")}</span></span>
+          <span class="card-fin-right">${pay.hasFee?`<span class="card-fin-pct">${pay.pct}%</span>`:""}${qpBtn}</span>
+        </div>
+        ${pay.hasFee?`<div class="card-prog-track"><div class="card-prog-fill" style="width:${pay.pct}%"></div></div>`:""}
+        <div class="card-fin-sub">
+          <span class="${pay.hasPaid?"fin-txt-green":"fin-txt-muted"}">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span>
+          ${pay.hasRem?`<span class="fin-txt-red">${esc(d.lblRem)}: ${esc(pay.remText)}</span>`:""}
+        </div>
+      </div>`;
     }
+
+    // Content indicators & quick contact actions
+    const indChips=[];
     [["materials","package",d.flagMaterials],["details","file-text",d.flagDetails],["solution","check-circle-2",d.flagSolution],["notes","sticky-note",d.flagNotes]].forEach(([k,ic,lbl])=>{
-      if(l[k])flags.push(`<span class="mini-flag" dir="auto">${ico(ic,11)} ${esc(lbl)}</span>`);
+      if((l[k]||"").trim())indChips.push(`<span class="ind-chip">${ico(ic,11)}<span>${esc(lbl)}</span></span>`);
     });
-    return `<article class="log-card" style="animation-delay:${Math.min(idx,8)*35}ms" data-id="${esc(l.id)}">
+    const tel=cleanTelPhone(l.phone),wa=buildWaUrl(l,lang);
+    const contactHtml=(tel||wa)?`<div class="card-contact-acts">
+      ${tel?`<a href="tel:${esc(tel)}" class="card-ico-act act-call" aria-label="${esc(d.callAria)}" title="${esc(d.callAria)}">${ico("phone",13)}</a>`:""}
+      ${wa?`<a href="${esc(wa)}" target="_blank" rel="noopener noreferrer" class="card-ico-act act-wa" aria-label="${esc(d.waAria)}" title="${esc(d.waAria)}">${ico("message-circle",13)}</a>`:""}
+    </div>`:"";
+
+    const statusOptionsHtml=allStatuses.map(st=>`<button type="button" class="card-menu-item${st===l.status?" active-st":""}" data-quick-status="${esc(st)}">${ico(STATUS_ICONS[st]||"tag",13)}<span>${esc(trSt(st))}</span></button>`).join("");
+
+    return `<article class="log-card ${cardCls}" style="animation-delay:${Math.min(idx,8)*30}ms" data-id="${esc(l.id)}">
       <div class="log-top">
         <div class="log-title auto-dir">${esc(l.title)}</div>
         <div class="log-top-right">
-          ${statusBadge(l.status)}
+          <div class="status-quick-wrap">
+            <button type="button" class="badge ${SC[l.status]||"status-progress"} status-quick-btn" aria-label="${esc(d.quickStatusAria)}" title="${esc(d.quickStatusAria)}">${ico(STATUS_ICONS[l.status]||"tag",12)}<span>${esc(trSt(l.status))}</span>${ico("chevron-down",11)}</button>
+            <div class="status-quick-pop hidden" role="menu">${statusOptionsHtml}</div>
+          </div>
           <button type="button" class="card-menu-btn" aria-label="${esc(d.moreActionsAria)}" title="${esc(d.moreActionsAria)}">${ico("more-vertical",15)}</button>
           <div class="card-menu-pop hidden" role="menu">
+            ${pay.hasRem?`<button type="button" class="card-menu-item" data-act="quickpay">${ico("plus-circle",14)}<span>${esc(d.quickPayTitle)}</span></button>`:""}
             <button type="button" class="card-menu-item" data-act="edit">${ico("pencil",14)}<span>${esc(d.btnEdit)}</span></button>
             <button type="button" class="card-menu-item" data-act="pdf">${ico("file-down",14)}<span>${esc(d.btnPdf)}</span></button>
             <button type="button" class="card-menu-item danger" data-act="delete">${ico("trash-2",14)}<span>${esc(d.btnDel)}</span></button>
           </div>
         </div>
       </div>
-      <div class="log-meta">${metaPills(l)}</div>
-      ${flags.length?`<div class="compact-footer"><div class="compact-tags">${flags.join("")}</div></div>`:""}
+      <div class="log-meta-clean">
+        <span class="meta-inline auto-dir">${ico("map-pin",13)}<strong>${esc(l.site)}</strong></span>
+        <span class="meta-inline">${ico("calendar",13)}${dateTag(l.date)}</span>
+        <span class="meta-inline auto-dir">${ico("cpu",13)}<span>${esc(trSys(l.system))}</span></span>
+        ${l.brand?`<span class="meta-inline auto-dir">${ico("wrench",13)}<span>${esc(l.brand)}</span></span>`:""}
+      </div>
+      ${finHtml}
+      ${(indChips.length||contactHtml)?`<div class="card-bottom-row"><div class="card-indicators">${indChips.join("")}</div>${contactHtml}</div>`:""}
     </article>`;
   }).join("");
   refreshIcons();
 }
 
-function positionCardMenu(btn,pop){
+function positionPopover(btn,pop){
   pop.classList.remove("hidden","flip-up");
-  const r=btn.getBoundingClientRect(),h=pop.offsetHeight||126;
+  const r=btn.getBoundingClientRect(),h=pop.offsetHeight||140;
   if(r.bottom+h+16>window.innerHeight&&r.top>h+16)pop.classList.add("flip-up");
 }
 
 function openViewModal(l){
   activeViewLogId=l.id;setText("view-modal-title",l.title||"");
   const d=t(),fee=formatFeeDisplay(l,lang),pay=getLogPaymentSummary(l,lang);
+  const tel=cleanTelPhone(l.phone),wa=buildWaUrl(l,lang);
+  const contactBar=(l.phone||"").trim()?`<div class="detail-contact-bar"><span class="detail-contact-num">${ico("phone",14)}<bdi class="phone-ltr">${esc(l.phone)}</bdi></span><div style="display:flex;gap:6px">${tel?`<a href="tel:${esc(tel)}" class="btn btn-lang btn-sm">${btnContent("phone",d.callAria,13)}</a>`:""}${wa?`<a href="${esc(wa)}" target="_blank" rel="noopener noreferrer" class="btn btn-share btn-sm">${btnContent("message-circle","WhatsApp",13)}</a>`:""}</div></div>`:"";
   const sec=(ok,col,ic,lbl,body)=>ok?`<div class="detail-section"${col?` style="border-right-color:${col}"`:""}><strong${col?` style="color:${col}"`:""}>${ico(ic,13)}${esc(lbl)}:</strong><span class="auto-dir">${body}</span></div>`:"";
   const payHtml=pay.legacyText?`\n${esc(fieldLabel("fPayment"))}: ${esc(pay.legacyText)}`
     :(fee||pay.hasPaid)?`<div class="detail-pay-pills"><span class="detail-pay-pill ${pay.hasPaid?"pay-val-green":"pay-val-red"}">${esc(d.lblPaid)}: ${esc(pay.paidText)}</span><span class="detail-pay-pill ${pay.hasRem?"pay-val-red":"pay-val-green"}">${esc(d.lblRem)}: ${esc(pay.remText)}</span></div>`:"";
   $("view-modal-body").innerHTML=`<div class="detail-meta">${statusBadge(l.status)}${metaPills(l)}</div>`
+    +contactBar
     +sec(fee||pay.hasPaid||pay.legacyText,"var(--accent)","wallet",fieldLabel("fAmount"),`${esc(fee||"-")}${payHtml}`)
     +sec(l.materials,"var(--purple)","package",fieldLabel("fMaterials"),esc(l.materials))
     +sec(l.details,"","file-text",fieldLabel("fDetails"),esc(l.details))
@@ -1685,25 +1949,50 @@ $("log-form").addEventListener("submit",async e=>{
   finally{setBtn(btn,t().save,false,"cloud-upload");}
 });
 
-$("logs-container").onclick=e=>{
+$("logs-container").onclick=async e=>{
+  if(e.target.closest("a.card-ico-act")){e.stopPropagation();return;}
   const card=e.target.closest(".log-card"),l=card&&activeLogs().find(x=>x.id===card.dataset.id);
   if(!l)return;
+
+  const stBtn=e.target.closest(".status-quick-btn");
+  if(stBtn){
+    e.stopPropagation();
+    const pop=stBtn.nextElementSibling,willOpen=pop?.classList.contains("hidden");
+    closeAllCardMenus();
+    if(pop&&willOpen){card.classList.add("menu-open");positionPopover(stBtn,pop);}
+    return;
+  }
+
+  const quickStItem=e.target.closest("[data-quick-status]");
+  if(quickStItem){
+    e.stopPropagation();closeAllCardMenus();
+    const nextSt=quickStItem.dataset.quickStatus;
+    if(nextSt&&nextSt!==l.status){
+      try{await updateDoc(doc(db,"automation_logs",l.id),{status:nextSt,updatedAt:Date.now()});showAlert(t().quickStatusSaved);}
+      catch(err){showAlert(t().saveErr+err.message,"error");}
+    }
+    return;
+  }
+
   const menuBtn=e.target.closest(".card-menu-btn");
   if(menuBtn){
     e.stopPropagation();
     const pop=menuBtn.nextElementSibling,willOpen=pop?.classList.contains("hidden");
     closeAllCardMenus();
-    if(pop&&willOpen){card.classList.add("menu-open");positionCardMenu(menuBtn,pop);}
+    if(pop&&willOpen){card.classList.add("menu-open");positionPopover(menuBtn,pop);}
     return;
   }
-  const item=e.target.closest(".card-menu-item");
-  if(item){
+
+  const actEl=e.target.closest("[data-act]");
+  if(actEl){
     e.stopPropagation();closeAllCardMenus();
-    if(item.dataset.act==="edit")openModal(l);
-    else if(item.dataset.act==="pdf")openPdf([l],"single");
-    else if(item.dataset.act==="delete")moveLogToTrash(l);
+    if(actEl.dataset.act==="quickpay")openQuickPayModal(l);
+    else if(actEl.dataset.act==="edit")openModal(l);
+    else if(actEl.dataset.act==="pdf")openPdf([l],"single");
+    else if(actEl.dataset.act==="delete")moveLogToTrash(l);
     return;
   }
+
   closeAllCardMenus();openViewModal(l);
 };
 
@@ -1759,6 +2048,7 @@ function renderPdfContent(){
     if((l.date||"").trim())addF("fDate",dateTag(l.date));
     if((l.system||"").trim())addF("fSystem",`<span class="auto-dir">${esc(trSys(l.system,pdfLang))}</span>`);
     if((l.brand||"").trim())addF("fBrand",`<span class="auto-dir">${esc(l.brand)}</span>`);
+    if((l.phone||"").trim())addF("fPhone",`<bdi class="phone-ltr">${esc(l.phone)}</bdi>`);
     if(fee)addF("fAmount",`<span class="auto-dir">${esc(fee)}</span>`);
     if(pay.legacyText)addF("fPayment",`<span class="auto-dir">${esc(pay.legacyText)}</span>`);
     else if(pay.hasPaid||(fee&&pay.hasRem)){
